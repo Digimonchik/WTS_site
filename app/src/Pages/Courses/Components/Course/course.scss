@@ -1,0 +1,171 @@
+.course {
+  width: 350px;
+  min-height: 500px;
+  margin-top: 40px;
+  margin-left: 10px;
+  margin-right: 10px;
+  padding-bottom: 5px;
+  color: white;
+  background-color: var(--main-color);
+  display: flex;
+  flex-direction: column;
+  box-shadow: rgba(0, 0, 0, 0.07) 0px 1px 1px, rgba(0, 0, 0, 0.07) 0px 2px 2px,
+    rgba(0, 0, 0, 0.07) 0px 4px 4px, rgba(0, 0, 0, 0.07) 0px 8px 8px,
+    rgba(0, 0, 0, 0.07) 0px 16px 16px;
+
+  //  &__image {
+  //   width: 100%;
+  //   height: 200px;
+  //   background-size: cover;
+  //   background-repeat: no-repeat;
+  //  }
+
+  &__type {
+    padding-top: 5px;
+    padding-left: 10px;
+  }
+
+  &__info {
+    padding-left: 10px;
+    margin-top: 10px;
+    width: 100%;
+    min-height: 80px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    position: relative;
+    
+    &_header {
+      font-size: 20px;
+      font-weight: 200;
+
+      display: flex;
+      align-items: center;
+      width: 75%;
+    }
+    &_duration {
+      width: 25%;
+      display: flex;
+      align-items: center;
+      text-align: center;
+      padding: 15px;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    &:after {
+      content: "";
+      position: absolute;
+      display: flex;
+      align-self: center;
+      bottom: -5px;
+      height: 2px;
+      width: 80%;
+      background-color: white;
+      @include for-extra-small {
+        display: none;
+      }
+    }
+
+
+  }
+  &__description {
+    min-width: 200px;
+    min-height: 70px;
+    font-size: 15px;
+    margin-top: 10px;
+    padding: 20px;
+    color: inherit; 
+    &_section {
+        margin-top: 5px;
+        color: inherit;
+    }
+  }
+
+  &__prof {
+    margin: auto 0 0;
+    width: 100%;
+    height: 30px;
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+
+
+    &_name {
+      margin-left: 10px;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  @include for-extra-small {
+    min-height: 600px;
+    color: white;
+    padding: 20px;
+    font-size: 20px;
+    background-color: var(--main-color);
+    border: 1px solid white;
+    position: relative;
+
+    &__type {
+      font-size: 0.8em;
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+    &__prof {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+    }
+    &__info {
+      padding: 10px;
+      flex-direction: column;
+
+      &_header {
+        width: 100%;
+        font-size: 1.5em;
+        margin: 20px 0;
+        text-align: center;
+        font-weight: 800;
+       justify-content: center;
+       position: relative;
+       &::after {
+        content: "";
+        position: absolute;
+        display: flex;
+        align-self: center;
+        bottom: -20px;
+        height: 2px;
+        width: 80%;
+        background-color: white
+       }
+      }
+      &_duration {
+        width: 100%;
+        text-align: center;
+        align-self: center;
+        justify-content: center;
+        font-size: 1.7em;
+      }
+      &_container {
+            flex-direction: column;
+      }
+    }
+    &__description {
+      width: 100%;
+      padding: 10px 0px;
+      font-size: 18px;
+      text-align: center;
+      &_section {
+        font-size: 14px;
+      }
+    }
+  }
+  @include for-small {
+    width: 400px;
+  }
+  @include for-large {
+    width: 350px;
+  }
+}

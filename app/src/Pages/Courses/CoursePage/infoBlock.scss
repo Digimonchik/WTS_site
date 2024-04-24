@@ -1,0 +1,81 @@
+.info-block {
+  min-height: 50px;
+    &__container {
+    width: 90%;
+    min-height: 50px;
+    padding: 0px;
+    }
+    &__header {
+        margin: 0px;
+        width: 100%;
+        min-height: 50px;
+        border-bottom: 1px solid lightgray;
+        margin-top: 10px;
+        display: flex;
+        align-items:center;
+        justify-content: center;
+        font-weight: 400;
+        font-size: 20px;
+    }
+    &__description {
+      padding: 0px;
+      display: flex;
+      flex-wrap: wrap;
+
+      &_section {
+        padding: 10px;
+        margin: 20px;
+        flex-grow: 1;
+        line-height: 30px;
+        color: white;
+        background-color: var(--main-color);
+        width: 45%;
+
+      }
+    }
+    &__text {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        visibility: 1;
+        min-height: 150px;
+        box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+        animation: fadeIn 0.5s ease-in-out;
+        
+
+        
+        &.hidden {
+         
+          display: none;
+        }
+
+    }
+    @keyframes fadeIn {
+        from {
+        height: 0px;
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+        to {
+        height: 150px;
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    
+      @keyframes fadeOut {
+        from {
+          min-height: 150px;
+          height: 150px;
+          opacity: 1;       
+          transform: translateY(0);
+        }
+        to {
+          height: 0px;
+          min-height: 0px;
+          opacity: 0;
+          transform: translateY(-10px);
+        }
+      }
+}

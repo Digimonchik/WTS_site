@@ -1,0 +1,28 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+
+const About = () => {
+    return (
+        <div className='about'>
+            <div className='about__info'>
+                <div className='about__info_img'></div>
+                <h1 className='about__info_header'>Семінар-тренінг школа WTS</h1>
+               
+               <div>
+                <div className='about__info_text'>Усе про харчову безпеку і ресторанне господарство</div>
+                <div className='about__info_text'>Допомагаємо впроваджувати HACCP легко і без зусиль</div>
+                <div className='about__info_text'>Веб-сайт зараз знаходиться на етапі альфа-тесту</div>
+                </div> 
+            </div>
+            <div className='about__navigation'>
+                <div className='about__navigation_block'></div>
+                <Link to ='./courses' className='about__navigation_block'>Онлайн-курси</Link>
+                <Link to ='./tests' className='about__navigation_block'>Тестування</Link>
+                <Link to ='./articles' className='about__navigation_block'>Статті і корисні матеріали</Link>
+            </div>
+
+        </div>
+    );
+};
+
+export default About;

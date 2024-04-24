@@ -1,0 +1,87 @@
+@import './Components/course/course.scss';
+@import './CoursePage/coursePage.scss';
+
+.courses {
+    min-height: 100vh;
+ 
+
+
+    &__info {
+        background-color: rgb(48, 45, 77);
+        height: 300px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        width: 100%;
+        color: white;
+        position: relative;
+
+        &:before {
+            content: '';
+            position: absolute;
+            top: 50px;
+            height:50px;
+            width: 50%;
+            z-index: 1;
+            background-color: rgb(48, 45, 77);
+
+        
+           
+    }
+        &:after {
+            content: '';
+            position: absolute;
+            top: 60px;
+            height: 200px;
+            width: 80%;
+            border: 1px solid white;
+    }
+
+        &_header {
+          font-weight: 700;
+          font-size: 4vh;
+        
+        }
+        &_description {
+            font-size: 3vh;
+            position: relative;
+        
+    }
+    }
+
+
+    &__container {
+        display: grid;
+        grid-template-columns: (1fr 1fr 1fr);
+        gap: 20px;
+        justify-content: center;
+        padding: 100px;
+        width:100%;
+        }
+
+
+@include for-extra-small {
+
+    &__info {
+        justify-content: space-between;
+        height: 500px;
+        
+        &_header {
+            padding: 100px 50px 20px;
+            text-align: center;
+            font-size: 20px;
+        }
+        &_description {
+            padding: 30px;
+            text-align: center;
+
+        }
+    }
+    &__container {
+        padding-top: 0px;
+        grid-template-columns: (1fr);
+    }
+}
+}

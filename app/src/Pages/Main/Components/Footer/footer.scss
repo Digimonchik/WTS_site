@@ -1,0 +1,136 @@
+    @import '../../../../mixins.scss';
+
+    .footer {
+        padding: 0 60px;
+        position: relative;
+        width: 100%;
+        height: 50px;
+        display: flex;
+        flex-direction: column;
+        margin: auto 0px 0px;
+        background-color: var(--main-color);
+        color: white;
+
+
+        
+        
+        &__header {
+            height: 70px;
+            width: 100%;
+            padding: 5px;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            // background-color: rgb(160, 133, 160);
+
+            &_logo {
+                background-image: url('../../../../images/logo.svg');
+                width: 60px;
+                height: 35px;
+                background-repeat: no-repeat;
+                background-size: cover;
+            
+            }
+
+
+
+        }
+        &__images {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            width: 120px;
+            justify-content: space-between;
+        }
+
+        &__image {
+                width: 70px;
+                height: 30px;
+                background-repeat: no-repeat;
+                background-size: contain;
+
+            &:first-child {
+                width: 45px;
+                background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/2/2a/Mastercard-logo.svg/618px-Mastercard-logo.svg.png');
+            }
+            &:nth-child(2) {
+            height: 25px;
+                width: 60px;
+                background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Visa_2021.svg/2560px-Visa_2021.svg.png');
+            }
+        }
+
+        &__links {
+            padding: 10px 20px;
+            height: 70px;
+            width: 100%;
+            padding: 5px;
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+
+            
+            &_telegram {
+                background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Telegram_logo.svg/2048px-Telegram_logo.svg.png');
+                background-repeat: no-repeat;
+                background-size: contain;
+                width: 30px;
+                height: 30px;
+            }
+
+            &_container {
+                min-width: 100px;
+                height: 30px;
+                display: flex;
+
+                justify-content: space-between;
+            }
+
+            &_link {
+                margin-left: 20px;
+                width: 30px;
+                height: 30px;
+                background-repeat: no-repeat;
+                background-size: contain;
+                &:first-child {
+                    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOEAAADhCAMAAAAJbSJIAAAAclBMVEU7V53///8yUZrf5O8jR5aDkr45VZwrTJhFYaTY3eo1U5tqfbNOZqb4+vzJ0ONkebCtuNSJmMFBXaDq7fS7w9t8jbuNnMKksM/l6fLb4OzS1+fGzeC9xdyzvNegrM2TocZbcatwg7Xw8/hUa6kfRZUGOpHhj9NWAAAEF0lEQVR4nO3d6XKbMBSGYSGIJOQYMLbxltRL0vu/xXqJm3baYAER50jzvX8yk5kQnjG7AIvko6IpaxFLdTkr7jBx+1GZTFpFPWPflrIyM9UfwrTU8ejuKV2md2FuJPXseEma/CZMIwUKYU16FZaxAs+fYnkRVpp6Pjymq7PQxLeR+UyZRGwz6rnwWlaIJt618JJsRGmpZ8JrthR1zKvheUWM51AUIYQQQgghhBBCCPnt80KZUpFdNFNWaq3l74ud6vyLy28uSSlt2F51ppjJbLUo8nT+0TpNN/m22L28rn7sZ8vJ4VnoQIc9ldbPs0U6TdqbTk/rraGe2R5JfVilD3CfyufQPkSlbePMC1CotFk9WjZDFipZd/QFJlT6ad3RF5ZQml1nX1BCfTz1AIYjVNm+jy8gYVb1AwYj1C89gaEI9WtfYCBCveoNDEOoZ/2BQQjtoetxTGhC2f1AJiyh7rufCEVoD4OAAQj1JnKhfBoGZC9Utsv5fIjCwR8hd6GS28iFcjIUyF044Ig7DKGq55EL5XIwkLlQL2IXqkHH3AEI1cBD0luchbLbme9pnW+Lf9pxHnvqsBrOF8u32t5HR/+KWtGWdD2t2CyvI8GMF8evcrvIPW20DBB3zr65ASeBDmSfhUcn4ZH1mtaa26a0CvjRQafrwNMQty/3nHYWr+Euo0JkLgOik5Cf/swczu9P1DM5qCx/LMxDXkhF5nBI8xK20OFC4ip64T7kDY2TcBa98AlC1kEIIf8ghJB/EELIPwgh5B+EEPIPQgj5F4dQtfTuJGybAodHu01L0uVqYusULtEa7fBbDx+1ob0oPoJwF72Q+BXIIwiJBzZGEB6jF77RviHYv3BK6htDOCceQfUvzInvJ/Iv3EUvpB7n9y+kHgX3L5wQv07ev5D6Nnbvwin1+aF34Zr6hiLvwm30wkX0wh/RC5fUl+K8C8m/XcW7kHp36F1If4+0b+GG/Gkh38KCelPqXUj/MIZv4T56Ifnu0LuQfHfoW8jgMW7Pwjm1z7swJ98d+hYSj6xdUmWaf93W4TVt65a/33B4oEb97wH6ez8dRrmX7y0TYABsz+1OBeq5HFIcd5u0BSGE/IMQQv5BCCH/IISQfxBCyD8IIeQfhBDyD0II+QchhPyDEEL+QQgh/yCEkH8QQsg/CCHkH4QQ8g9CCPkHIYT8gxBC/kEIIf8ghJB/EELIPwgh5B+EEPIPQgg7VNO8ImQsoaoF0at6xhLaUjQ0C/tYQtmILc0ro8cSZoVIaL7oYyShMokg+pKIkYS6OguTkmJNHEcoy+QiTA3B5nQUoTXpVZjkZvxPcQyhNHlyEyZpqcfe3PgXKl1e/4e4TawyWtoxlX6FykptqttUxH1yRVPW30l4kF9hXTbFfSq/AEUxTy1Jf882AAAAAElFTkSuQmCC');
+                }
+                &:nth-child(2) {
+                    background-image: url('https://icones.pro/wp-content/uploads/2021/02/instagram-logo-icone4.png');
+                }
+                
+            }
+
+            
+
+            &_contact-us {
+                display: flex;
+            }
+        }
+        @include for-extra-small {
+            &__links {
+                &_link {
+                    margin-left: 0px;
+                    margin-right: 20px;
+                    }
+            }
+            
+            border: 1px solid darkgray;
+            color: white;
+            font-weight: 700;
+            padding: 20px 0px;
+            height: 280px;
+            &__header {
+            height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+
+
+            }
+        }
+    }
