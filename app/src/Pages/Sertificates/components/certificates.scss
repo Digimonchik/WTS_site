@@ -4,14 +4,15 @@
 
 .certificates {
   &__container {
-
+    min-height: 100vh;
+    display: flex; 
+    flex-direction: column;
   }
 }
 .certificate-list {
   &__container {
     max-width: 100%;
     margin: 0 auto;
-    min-height: 100VH
   }
   &__header {
     text-align: center;
@@ -39,10 +40,14 @@
   border: 1px solid transparent;
   box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px;
 
-  @include for-small {
+  @include for-extra-small {
     flex-direction: column;
     margin: 20px 0;
     border: 1px solid black;
+  }
+  @include for-extra-small {
+    flex-direction: column; 
+
   }
 
   }
@@ -54,7 +59,7 @@
     padding: 10px;
     flex-wrap: wrap;
     flex-grow: 0;
-     @include for-small {
+     @include for-extra-small {
        text-align: center;
      }
 
@@ -64,7 +69,8 @@
       color: white;
       min-width: 30%;
       max-width: 30%;
-       @include for-small {
+
+       @include for-extra-small {
         max-width: 100%;
        }
     
@@ -72,7 +78,7 @@
      &:nth-child(3) {
       background-color: rgb(48, 45, 77);
       color: white;
-      @include for-small {
+      @include for-extra-small {
         background-color: unset;
         color: rgb(48, 45, 77);
         font-weight: 700;
