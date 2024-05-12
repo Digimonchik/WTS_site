@@ -19,6 +19,7 @@ import ArticleOne from './Pages/Articles/Pages/ArticleOne';
 import ArticleTwo from './Pages/Articles/Pages/ArticleTwo';
 import ArticleThree from './Pages/Articles/Pages/ArticleThree';
 import Sertificates from './Pages/Sertificates/Sertificates';
+import Programs from './Pages/Main/Components/Programs/Programs';
 
 
 function App() {
@@ -64,6 +65,7 @@ function App() {
     <Route path = '/articles/article-advanced' element = {<ArticleTwo/>}/>
     <Route path = 'about' element = {<AboutPage/>}/>
     <Route path = 'cabinet' element = {<Cabinet/>}/>
+    <Route path = 'programs' element = {<Programs/>}/>
     <Route path = 'sertificates' element = {<Sertificates></Sertificates>}></Route>
     <Route path ='tests' element = {<Tests/>}/>
     <Route path = 'createPdf' element = {<PDFPage/>}></Route>

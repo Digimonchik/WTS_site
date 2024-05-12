@@ -56,7 +56,7 @@ function Header() {
             <div className='header__navigation'>
                 <Link className='header__navigation_link' to='/courses'>Актуальні курси</Link>
                 <Link className='header__navigation_link' to='/articles'>Корисні посилання</Link>
-                <Link className='header__navigation_link' to='/tests'>Тестування</Link>
+                {/* <Link className='header__navigation_link' to='/tests'>Тестування</Link> */}
                 <Link className='header__navigation_link' to='/sertificates'>Сертифікати</Link>
                 <Link className='header__navigation_link' to='/programs'>Програми курсів</Link>
                 <Link className='header__navigation_link' to='/about'>Про нас</Link>
