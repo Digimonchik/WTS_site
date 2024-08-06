@@ -19,7 +19,7 @@ import ArticleOne from './Pages/Articles/Pages/ArticleOne';
 import ArticleTwo from './Pages/Articles/Pages/ArticleTwo';
 import ArticleThree from './Pages/Articles/Pages/ArticleThree';
 import Sertificates from './Pages/Sertificates/Sertificates';
-import Programs from './Pages/Main/Components/Programs/Programs';
+import Programs from './Pages/Programs/Programs';
 
 
 function App() {

@@ -25,6 +25,7 @@
     "react-scripts": "5.0.1",
     "react-transition-group": "^4.4.5",
     "sass": "^1.63.6",
+    "styled-components": "^6.1.12",
     "typescript": "^5.0.1",
     "web-vitals": "^2.1.4"
   },
