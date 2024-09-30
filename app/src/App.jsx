@@ -3,6 +3,7 @@ import React, {useEffect, useContext} from 'react'
 import Main from './Pages/Main/Components/Main/Main'
 import { Route, Routes } from 'react-router';
 import Courses from './Pages/Courses/Courses';
+// import PDFViewer from './CommonComponents/PDFViewer/PDFViewer';
 import { observer } from 'mobx-react';
 import Articles from './Pages/Articles/Articles';
 import Tests from './Pages/Tests/Tests';
@@ -66,6 +67,7 @@ function App() {
     <Route path = 'about' element = {<AboutPage/>}/>
     <Route path = 'cabinet' element = {<Cabinet/>}/>
     <Route path = 'programs' element = {<Programs/>}/>
+    {/* <Route path="/pdf/:filename" element={<PDFViewer />} /> */}
     <Route path = 'sertificates' element = {<Sertificates></Sertificates>}></Route>
     <Route path ='tests' element = {<Tests/>}/>
     <Route path = 'createPdf' element = {<PDFPage/>}></Route>

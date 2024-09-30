@@ -10,7 +10,7 @@ const Carousel = () => {
     return (
     <div className="carousel">
     <div className="carousel__container">
-    <h2 className="carousel__header">Актуальні лекціії і онлайн-семінари</h2>
+    <h3 className="carousel__header">Окрім лекцій по HACCP ми пропонуємо широкий спектр курсів і майстер-классів для підвищення кваліфікації працівників сфери харчової промисловості</h3>
     <Flickity 
     options={{
         wrapAround: true,

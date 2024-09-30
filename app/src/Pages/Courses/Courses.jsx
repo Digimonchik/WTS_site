@@ -13,7 +13,7 @@ console.log(courses)
         <div className='courses'>
             <Header></Header>
             <div className='courses__info'>
-                    <h5 className='courses__info_header'>АКТУАЛЬНІ КУРСИ, ЛЕКЦІЇ І ВЕБІНАРИ</h5>
+                    <h5 className='courses__info_header'>Актуальні курси, лекції і вебінари</h5>
                     <div className='courses__info_description'>На цій сторінці ви знайдете список всіх акуальних заходів в нашій школі</div>
             </div>
             <div className='courses__container'>

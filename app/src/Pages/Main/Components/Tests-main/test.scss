@@ -31,7 +31,7 @@
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        background-color: var(--main-color);
+        background: var(--radial-gradient);
         &_header {
             box-shadow: var(white) 0px 3px 8px;  
             font-size: 17px;

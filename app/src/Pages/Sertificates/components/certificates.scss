@@ -64,7 +64,7 @@
 
 
     &:first-child {
-      background-color: rgb(48, 45, 77);
+      background: var(--linear-gradient);
       color: white;
       min-width: 30%;
       max-width: 30%;
@@ -75,11 +75,10 @@
     
      }
      &:nth-child(3) {
-      background-color: rgb(48, 45, 77);
+      background: var(--linear-gradient);
       color: white;
       @include for-extra-small {
         background-color: unset;
-        color: rgb(48, 45, 77);
         font-weight: 700;
         text-transform: uppercase;
       }

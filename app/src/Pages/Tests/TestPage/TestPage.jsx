@@ -21,26 +21,26 @@ const TestPage = () => {
 
   const handleWarning = () => {
     alert('функція ще у розробці')
-    // showWarning(!warning)
-    // console.log(warning)
+    showWarning(!warning)
+    console.log(warning)
   }
   
 
   const handleClick = () => {
-    //  console.log(authStore.isAuth)
-    // const newBalance = balanceStore.balance - testsStore.testObj.price;
-    // if (newBalance > 999999999999) {
-    //   const id = localStorage.getItem("user");
-    //   balanceStore.updateBalance(id, newBalance);
+     console.log(authStore.isAuth)
+    const newBalance = balanceStore.balance - testsStore.testObj.price;
+    if (newBalance > 999999999999) {
+      const id = localStorage.getItem("user");
+      balanceStore.updateBalance(id, newBalance);
       setBought(!isBought);
-    // } else alert("функція ще у розробці");
+    } else alert("функція ще у розробці");
   };
 
   useEffect(() => {
     testsStore.setUser(authStore.userInfo);
     testsStore.setArray(id.id);
-    // if(localStorage.getItem('isBought') != null && id.id == localStorage.getItem('isBought')[0])
-    // {setBought(true)}
+    if(localStorage.getItem('isBought') != null && id.id == localStorage.getItem('isBought')[0])
+    {setBought(true)}
   }, [authStore.userInfo]);
 
   return (

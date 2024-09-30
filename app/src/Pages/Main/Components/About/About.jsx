@@ -10,8 +10,9 @@ const About = () => {
                
                <div>
                 <div className='about__info_text'>Усе про харчову безпеку і ресторанне господарство</div>
+                <div className='about__info_text'>Широкий спектр програм підвищення кваліфікації</div>
+                <div className='about__info_text'>Співпрацюємо з провідними навчальними закладами України</div>
                 <div className='about__info_text'>Допомагаємо впроваджувати HACCP легко і без зусиль</div>
-                <div className='about__info_text'>Веб-сайт зараз знаходиться на етапі альфа-тесту</div>
                 </div> 
             </div>
             <div className='about__navigation'>

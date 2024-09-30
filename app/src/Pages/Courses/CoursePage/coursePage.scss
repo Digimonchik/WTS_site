@@ -10,7 +10,6 @@
     }
     &__main {
         width: 100%;
-        min-height: 100vh;
     }
     &__info {   
         width: 100%;
@@ -37,7 +36,7 @@
         }
         &_block {
             box-shadow: rgba(0, 0, 0, 0.16) 0px 10px 36px 0px, rgba(0, 0, 0, 0.06) 0px 0px 0px 1px;
-            background-color: var(--main-color);
+            background: var(--radial-gradient);
             color: white;
                 text-align: center;
                 display: flex;
@@ -61,10 +60,10 @@
         }
     &_image {
         background-image: url('../../../images/bigLogo.svg');
-        background-size: cover;
+        background-size: 90%;
         background-position: center;
         background-repeat: no-repeat;
-        background-position-y: 65px;
+        background-position-y: 30px;
         width: 40%;
         height: 100%;
         background-repeat: no-repeat;
@@ -88,7 +87,7 @@
 
     &__button {
         width: 80%;
-        background-color: var(--main-color);
+        background: var(--linear-gradient);
         border: none;
         color: white;
         outline: none;

@@ -1,16 +1,29 @@
 import React from 'react';
 import Header from '../Main/Components/Header/Header';
 import Footer from '../Main/Components/Footer/Footer';
-import program from '../Programs/program.pdf'
+import equipmentPDF from '../Programs/PDF/Equipment.pdf';
+import nationalCuisinePDF from '../Programs/PDF/national_cuisine.pdf'
+import procOrganizationPDF from '../Programs/PDF/Proc_organization.pdf'
+import prodTechnologyPDF from '../Programs/PDF/Prod_technology.pdf'
+import restaurantsBasicsPDF from '../Programs/PDF/restaurants_basics.pdf'
 import Program from './Program';
+// import { ProgramsArray } from '../../Arrays/ProgramsArray';
 
 import styled from 'styled-components'
 
 const StyledHeader = styled.h1`
+
     width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
     text-align: center;
-    margin: 20px;
-    font-size: 2.4rem;
+    height: 200px;
+    font-size: 2rem;
+    background: var(--linear-gradient)
+    
+    
     
 
 `
@@ -20,9 +33,13 @@ const Programs = () => {
     return (
         <div className='programs__container'>
             <Header></Header>
-            <StyledHeader> Список навчальних програм </StyledHeader>
+            <StyledHeader> Список програм підвищення кваліфікації </StyledHeader>
             <div className='programs__list'>
-            <Program program={program} header ='Это название учебной программы' description='Это небольшой короткий текст с описанием программы курса'/>
+           <Program program = {equipmentPDF} header = {'Особливості експлуатації і технічного сервісу технологічного обладнання харчових виробництв'}/>
+           <Program program = {nationalCuisinePDF} header = {'Особливості кухонь народів світу'}/>
+           <Program program = {procOrganizationPDF} header = {'Організація виробництва, сервісу та обслуговування в закладах ресторанного господарства'}/>
+           <Program program = {prodTechnologyPDF} header = {'Технологія виробництва кулінарної продукції'}/>
+           <Program program = {restaurantsBasicsPDF} header = {'Основи ресторанної справи'}/>
                 
             </div>
             <Footer></Footer>

@@ -2,12 +2,12 @@
     width: 100%;
     margin-top: 10px;
     min-height: 550px;
+    
     display: flex;
     flex-direction: row;
     align-items: center;
 
     justify-content: space-around;
-    box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px;
 
     // background-image: url('../../images/blurred-corridor-with-chairs-tables.jpg');
 
@@ -17,7 +17,7 @@
         border-radius: 2%;
         display: flex;
         flex-direction: column;
-        padding-top: 70px;
+        padding-top: 27px;
 
 
         &_header {
@@ -28,7 +28,7 @@
         }
 
         &_text {
-            background-color: var(--main-color);
+            background: var(--linear-gradient);
             padding-left: 5px;
             color: white;
             height: 30px;
@@ -37,12 +37,13 @@
             align-items: center;
             margin-top: 30px;
             margin-left: 50px;
-            &:nth-child(3) {
-                color: brown;
-                background-color: unset;
-                font-weight: 700;
+            &:nth-child(2) {
+                color: rgb(48, 45, 77);
+                background: unset;
+
             
             }
+            
         }
     }
 
@@ -59,7 +60,7 @@
             &:nth-child(1) {
                 font-size: 0px;
                 content: '';
-                background-color: unset;
+                background: unset;
             }
             height: 70%;
             color: white;
@@ -70,7 +71,7 @@
             justify-content: center;
             text-align: center;
             font-size: 18px;
-            background-color: var(--main-color);
+            background: var(--radial-gradient);
             
         }
     }
@@ -82,7 +83,7 @@
 
         &__info {
             width: 100%;
-            height: 400px;
+            height: 500px;
             border-radius: 2%;
             display: flex;
             flex-direction: column;
@@ -115,24 +116,35 @@
             }
 
             &_text {
-                background-color: rgb(48, 45, 77);
-                height: 50px;
+                background: var(--linear-gradient-reverse);
+                height: 60px;
                 color: white;
                 width: 70%;
                 margin: 0px;
+                margin-left: 5px;
                 padding: 5px;
+                border-radius: 4px;
                 text-align: start;
                 &:first-child {
+                    background: var(--linear-gradient);
                     align-self: end;
+                    margin-right: 5px;
                     margin-left: auto;
                     margin-bottom: 20px;
                 }
-                &:nth-child(3) {
-                    margin: 0px auto;
-                    text-align: center;
-                    margin-top: 20px;
+                &:nth-child(2) {
+                    align-self: end;
+                    color: white;
+                    background: var(--linear-gradient-reverse);
                     margin-bottom: 20px;
-                   
+                }
+                &:nth-child(3) {
+                    align-self: end;
+                    background: var(--linear-gradient);
+                    margin-right: 5px;
+                    margin-left: auto;
+                    color: white;
+                    margin-bottom: 20px;
                 }
             }
         }
@@ -162,9 +174,9 @@
                 align-items: center;
                 justify-content: center;
                 font-weight: 100;
-                font-size: 15px;
+                font-size: 20px;
                 padding: 10px;
-                background-color: rgb(48, 45, 77);
+                background: radial-gradient(circle, rgba(96,107,162,1) 0%, rgba(42,44,77,1) 100%);
                 width: 40%;
                 height: 160px;
 
