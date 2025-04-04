@@ -190,7 +190,6 @@
     align-items: center;
     height: 50%;
     @include for-extra-small {
-      margin-left: 20px;
     }
 
     &_header {
@@ -202,6 +201,7 @@
     }
     &_type {
       height: 50px;
+      margin-left: 10px;
       display: flex;
       align-items: center;
       margin-top: 30px;

@@ -35,7 +35,7 @@ const LegalInfo = () => {
         <div className="legal-info__adress">
           <h3 className="legal-info__adress_header">Юридична адреса</h3>
           <p className="legal-info__adress_text">
-            Україна, місто Київ, Дніпровський район, вул. Регенератора 4, 02160
+            Україна, місто Київ, Дніпровський район, вул. Регенераторна 4, 02160
           </p>
         </div>
 
