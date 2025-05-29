@@ -1,6 +1,7 @@
 @import "./Pages/Main/Components/Header/header.scss";
 @import "./styles/buttons.scss";
 @import "./mixins.scss";
+@import "./CommonComponents/Modals/Modal_certificate/modal.scss";
 @import "./Pages/Main/Components/Main/main.scss";
 @import "./Pages/About/about.scss";
 @import "./Pages/Main/Components/Sertificate-example/example.scss";
@@ -22,41 +23,34 @@
 @import "./Pages/Cabinet//cabinet.scss";
 @import "./CommonComponents/ContactForm/SorryPopup/sorryPopup.scss";
 @import "./CommonComponents/ContactForm/contactForm.scss";
-@import "./CommonComponents//WarningPopup//warning.scss";
 @import "./CommonComponents/PaymentPopup/paymentPopup.scss";
 @import "./Pages/Programs/programs.scss";
+@import "./Pages//AddCertificate/addcertificate.scss";
 
 * {
   --main-color: rgb(48, 45, 77);
   // --main-color: rgb(144,51,104);
   box-sizing: border-box;
-  --radial-gradient: radial-gradient(
-    circle,
-    rgba(96, 107, 162, 1) 0%,
-    rgba(42, 44, 77, 1) 100%
-  );
+  --radial-gradient: radial-gradient(circle,
+      rgba(96, 107, 162, 1) 0%,
+      rgba(42, 44, 77, 1) 100%);
   // --radial-gradient: radial-gradient(circle, rgba(188,133,166,1) 0%, .rgba(75,4,64,1) 100%);
   // --linear-gradient: linear-gradient(90deg, rgba(188,133,166,1) 0%, rgba(75,4,64,1) 100%);
   // --linear-gradient-reverse: linear-gradient(90deg, rgba(75,4,64,1) 0%, rgba(188,133,166,1) 100%);
-  --linear-gradient: linear-gradient(
-    90deg,
-    rgba(42, 44, 77, 1) 0%,
-    rgba(96, 107, 162, 1) 100%
-  );
-  --linear-gradient-reverse: linear-gradient(
-    90deg,
-    rgba(96, 107, 162, 1) 0%,
-    rgba(42, 44, 77, 1) 100%
-  );
-  --gradient-mobile: linear-gradient(
-    90deg,
-    rgb(165, 177, 236) 0%,
-    rgb(93, 100, 238) 100%
-  );
+  --linear-gradient: linear-gradient(90deg,
+      rgba(42, 44, 77, 1) 0%,
+      rgba(96, 107, 162, 1) 100%);
+  --linear-gradient-reverse: linear-gradient(90deg,
+      rgba(96, 107, 162, 1) 0%,
+      rgba(42, 44, 77, 1) 100%);
+  --gradient-mobile: linear-gradient(90deg,
+      rgba(96, 107, 162, 1) 0%,
+      rgba(42, 44, 77, 1) 100%);
 }
 
 * {
   font-family: Arial, Helvetica, sans-serif;
+
   // font-family: Georgia, "Times New Roman", Times, serif;
   // font-family: "Courier New", Courier, monospace;
   @include for-extra-small {
@@ -96,6 +90,7 @@ a {
   // background-size: cover;
   // background-repeat: no-repeat;
 }
+
 .page {
   width: 100%;
   max-width: 1800px;
@@ -110,15 +105,18 @@ a {
   @include for-extra-small {
     width: 375px;
   }
+
   @include for-small {
     width: 600px;
   }
+
   // @include for-small {
   //   width: 640px;
   // }
   @include for-large {
     width: 800px;
   }
+
   // background-image: url('./Styles/images/header_gradient.jpg');
   // background-size: contain;
   // background-repeat: no-repeat;

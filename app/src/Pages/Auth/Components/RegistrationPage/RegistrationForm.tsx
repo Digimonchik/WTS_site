@@ -1,6 +1,7 @@
 import React, { useState, useContext, useEffect } from "react";
 import { authContext } from "../../../../index";
 import { observer } from "mobx-react-lite";
+import PopupForm from "../../../../CommonComponents/PopupForm/PopupForm";
 
 interface RegistrationFormData {
   login: string;
@@ -30,26 +31,27 @@ const RegistrationForm: React.FC = () => {
 
   const { authStore } = useContext(authContext);
 
-  useEffect(() => setError(authStore.error), [authStore.error]);
+  // useEffect(() => setError(authStore.error), [authStore.error]);
 
-  console.log(error);
+  // console.log(error);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value, type, checked } = e.target;
 
     if (type === "checkbox") {
       setFormData((prevData) => ({ ...prevData, [name]: checked }));
-    } 
+    }
     else if (name === 'login') {
-      setFormData((prevData) => ({ ...prevData, [name]: value.toLowerCase()}));
+      setFormData((prevData) => ({ ...prevData, [name]: value.toLowerCase() }));
     }
     else {
       setFormData((prevData) => ({ ...prevData, [name]: value }));
     }
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+
 
     const newValidationErrors: Partial<RegistrationFormData> = {};
 
@@ -66,120 +68,149 @@ const RegistrationForm: React.FC = () => {
       return;
     }
 
-    console.log(formData);
-    authStore.setError('')
-    authStore.registration(formData);
+    await authStore.registration(formData);
+
+    if (authStore.error.length > 0) {
+      setHidden(!isHidden)
+    }
 
   };
 
+
+  const [isHidden, setHidden] = useState<boolean>(true)
+  const handleClick = (): void => {
+    setHidden(!isHidden)
+  }
+
+
+
   return (
-    <div className="form__wrapper">
-      <div className="form__header">Форма реєстрації нового користувача</div>
-      <form className="form" onSubmit={handleSubmit}>
-        <div className="form__inputs">
-          <div className="form__personal-info">
-            <div className="form__personal-info_header">
-              Обов'язково перевірте інформацію, бо вона буде відображатися на
-              ваших сертифікатах
-            </div>
-            <label className="form__label user">Ім'я</label>
-            <input
-              type="text"
-              name="firstName"
-              value={formData.firstName}
-              onChange={handleChange}
-              placeholder="Ім'я"
-              className="form__input name"
-              required
-            />
-
-            <label className="form__label user">Прізвище</label>
-            <input
-              type="text"
-              name="lastName"
-              value={formData.lastName}
-              onChange={handleChange}
-              placeholder="Прізвище"
-              className="form__input lastname"
-              required
-            />
-
-            <label className="form__label user">По батькові</label>
-            <input
-              type="text"
-              name="patronymic"
-              value={formData.patronymic}
-              onChange={handleChange}
-              placeholder="По батькові"
-              className="form__input surname"
-              required
-            />
-          </div>
-          <div className="form__auth-info">
-            <div className="form__input-container">
-              {validationErrors.login && (
-                <div className="form__error-message">
-                  {validationErrors.login}
-                </div>
-              )}
-
-              <label className="form__label user">Логін</label>
-              <input
-                type="text"
-                name="login"
-                value={formData.login}
-                onChange={handleChange}
-                placeholder="Логін"
-                className="form__input"
-                required
-              />
-            </div>
-            <label className="form__label ">Електронна пошта</label>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="Електронна пошта"
-              className="form__input"
-              required
-            />
-            <div className="form__input-container">
-              {validationErrors.password && formData.password?.length < 8 && (
-                <div className="form__error-message">
-                  {validationErrors.password}
-                </div>
-              )}
-              <label className="form__label lock">Пароль</label>
-              <input
-                type="password"
-                name="password"
-                value={formData.password}
-                onChange={handleChange}
-                placeholder="Пароль"
-                className="form__input"
-                required
-              />
-            </div>
+    <div className="page">
+      {!isHidden ?
+        <div
+          className="error-form__container"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) {
+              handleClick();
+            }
+          }}
+        >
+          <div className="error-form">
+            <h2 className="error-form__header">Помилка реєстрації</h2>
+            <div className="error-form__text">{authStore.error}</div>
+            <button className="button" style={{ background: 'white', color: 'black' }} onClick={() => handleClick()}>Закрити</button>
           </div>
         </div>
-        {error.length > 0 && <div className="form__error">{error}</div>}
-        <div className="form__checkbox">
-          <label>
-            <input
-              type="checkbox"
-              name="checked"
-              required
-              checked={formData.checked}
-              onChange={handleChange}
-            />
-            Я погоджуюсь з умовами обробки персональних данних
-          </label>
-        </div>
-        <button type="submit" className="form__submit">
-          Зареєструватися
-        </button>
-      </form>
+        :
+        <div className="form-container">
+          <div className="form__header">Форма реєстрації нового користувача</div>
+
+          <form className="form" onSubmit={handleSubmit}>
+            <div className="form__inputs">
+              <div className="form__personal-info">
+                <div className="form__personal-info_header">
+                  Обов'язково перевірте інформацію, бо вона буде відображатися на
+                  ваших сертифікатах
+                </div>
+                <label className="form__label user">Ім'я</label>
+                <input
+                  type="text"
+                  name="firstName"
+                  value={formData.firstName}
+                  onChange={handleChange}
+                  placeholder="Ім'я"
+                  className="form__input name"
+                  required
+                />
+
+                <label className="form__label user">Прізвище</label>
+                <input
+                  type="text"
+                  name="lastName"
+                  value={formData.lastName}
+                  onChange={handleChange}
+                  placeholder="Прізвище"
+                  className="form__input lastname"
+                  required
+                />
+
+                <label className="form__label user">По батькові</label>
+                <input
+                  type="text"
+                  name="patronymic"
+                  value={formData.patronymic}
+                  onChange={handleChange}
+                  placeholder="По батькові"
+                  className="form__input surname"
+                  required
+                />
+              </div>
+              <div className="form__auth-info">
+                <div className="form__input-container">
+                  {validationErrors.login && (
+                    <div className="form__error-message">
+                      {validationErrors.login}
+                    </div>
+                  )}
+
+                  <label className="form__label user">Логін</label>
+                  <input
+                    type="text"
+                    name="login"
+                    value={formData.login}
+                    onChange={handleChange}
+                    placeholder="Логін"
+                    className="form__input"
+                    required
+                  />
+                </div>
+                <label className="form__label ">Електронна пошта</label>
+                <input
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder="Електронна пошта"
+                  className="form__input"
+                  required
+                />
+                <div className="form__input-container">
+                  {validationErrors.password && formData.password?.length < 8 && (
+                    <div className="form__error-message">
+                      {validationErrors.password}
+                    </div>
+                  )}
+                  <label className="form__label lock">Пароль</label>
+                  <input
+                    type="password"
+                    name="password"
+                    value={formData.password}
+                    onChange={handleChange}
+                    placeholder="Пароль"
+                    className="form__input"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+            {error.length > 0 && <div className="form__error">{error}</div>}
+            <div className="form__checkbox">
+              <label>
+                <input
+                  type="checkbox"
+                  name="checked"
+                  required
+                  checked={formData.checked}
+                  onChange={handleChange}
+                />
+                Я погоджуюсь з умовами обробки персональних данних
+              </label>
+            </div>
+            <button type="submit" className="form__submit">
+              Зареєструватися
+            </button>
+          </form>
+        </div>}
     </div>
   );
 };

@@ -136,11 +136,13 @@
     padding: 80px;
     display: flex;
     justify-content: space-between;
+
     @include for-extra-small {
       flex-direction: column;
       padding: 5px;
     }
   }
+
   &__bottom {
     color: white;
     bottom: 20px;
@@ -151,6 +153,7 @@
     line-height: 20.83px;
     letter-spacing: 0.01em;
     text-align: left;
+
     @include for-extra-small {
       position: relative;
       margin-top: 20px;
@@ -168,6 +171,7 @@
       position: absolute;
       right: 50px;
       top: -60px;
+
       @include for-extra-small {
         right: 20%;
         top: -30px;
@@ -176,6 +180,7 @@
         display: none;
       }
     }
+
     &_image {
       font-family: "Questrial";
       font-size: 40px;
@@ -184,9 +189,11 @@
       text-align: left;
       color: white;
     }
+
     &_description {
       color: white;
       font-size: 18px;
+
       @include for-extra-small {
         text-align: center;
       }
@@ -199,6 +206,7 @@
       justify-content: space-between;
       width: 230px;
       height: 161px;
+
       @include for-extra-small {
         align-items: center;
         width: 100%;
@@ -211,10 +219,12 @@
       display: flex;
       justify-content: start;
       flex-direction: row;
+
       @include for-extra-small {
         justify-content: center;
       }
     }
+
     &_link {
       width: 34px;
       height: 34px;
@@ -222,6 +232,7 @@
       background-repeat: no-repeat;
       background-size: cover;
       margin-right: 20px;
+
       @include for-extra-small {
         margin: 0px;
       }
@@ -229,9 +240,11 @@
       &.facebook {
         background-image: url("./facebook.png");
       }
+
       &.instagram {
         background-image: url("./instagram.png");
       }
+
       // &.youtube {
       //   background-image: url("./youtube.png");
       // }
@@ -252,27 +265,33 @@
       display: flex;
       flex-direction: row;
       justify-content: space-between;
+
       @include for-extra-small {
         flex-direction: column;
         width: 100%;
       }
     }
+
     &_group {
       width: 30%;
       display: flex;
       flex-direction: column;
       height: 100%;
       margin: 0;
+
       @include for-extra-small {
-        width: 90%;
+        width: 100%;
         justify-content: center;
+        padding: 0;
         align-items: center;
       }
+
       &.mail {
         width: 315px;
         height: 111px;
         list-style: none;
       }
+
       :first-child {
         font-family: "DM Sans";
         font-size: 24px;
@@ -283,6 +302,7 @@
         color: white;
       }
     }
+
     &_link {
       font-family: "DM Sans";
       font-size: 18px;

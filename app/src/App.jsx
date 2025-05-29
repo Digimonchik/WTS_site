@@ -19,11 +19,12 @@ import PDFPage from "./Pages/CreatePDF/PDFPage";
 import ArticleOne from "./Pages/Articles/Pages/ArticleOne";
 import ArticleTwo from "./Pages/Articles/Pages/ArticleTwo";
 import ArticleThree from "./Pages/Articles/Pages/ArticleThree";
-import Sertificates from "./Pages/Sertificates/Sertificates";
+import Certificates from "./Pages/Certificates/Certificates";
 import Programs from "./Pages/Programs/Programs";
 import LegalInfo from "./Pages/About/Components/LegalInfo/LegalInfo";
 import Offer from "./Pages/About/Components/Offer/Offer";
 import Payment from "./Pages/About/Components/Payment/Payment";
+import AddCertificatePage from "./Pages/AddCertificate/AddCertificatePage";
 
 function App() {
   const { authStore } = useContext(authContext);
@@ -69,7 +70,11 @@ function App() {
           {/* <Route path="/pdf/:filename" element={<PDFViewer />} /> */}
           <Route
             path="sertificates"
-            element={<Sertificates></Sertificates>}
+            element={<Certificates></Certificates>}
+          ></Route>
+          <Route
+            path="/certificates/add"
+            element={<AddCertificatePage></AddCertificatePage>}
           ></Route>
           <Route path="tests" element={<Tests />} />
           <Route path="createPdf" element={<PDFPage />}></Route>

@@ -77,7 +77,7 @@ const Footer = () => {
         </ul>
       </div>
       <div className="footer-second__bottom">
-        ©2024 Cемінар-тренінг школа WTS
+        ©2025 Cемінар-тренінг школа WTS
       </div>
     </div>
   );

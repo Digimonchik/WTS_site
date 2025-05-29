@@ -100,30 +100,32 @@ const CoursePage = () => {
           <InfoBlock format={format} content="" header={"Формат"}></InfoBlock>
         </div>
       </div>
-      <button
-        onClick={() => handleClick()}
-        style={{
-          marginLeft: "auto",
-          marginRight: "auto",
-          marginTop: "20px",
-          marginBottom: "30px",
-        }}
-        className="course-page__button"
-      >
-        Записатись
-      </button>
-      <button
-        onClick={() => handlePaymentClick()}
-        style={{
-          marginLeft: "auto",
-          marginRight: "auto",
-          marginTop: "20px",
-          marginBottom: "30px",
-        }}
-        className="course-page__button"
-      >
-        Реквізити для оплати
-      </button>
+      <div>
+        <button
+          onClick={() => handleClick()}
+          style={{
+            marginLeft: "auto",
+            marginRight: "auto",
+            marginTop: "20px",
+            marginBottom: "30px",
+          }}
+          className="course-page__button"
+        >
+          Записатись
+        </button>
+        <button
+          onClick={() => handlePaymentClick()}
+          style={{
+            marginLeft: "auto",
+            marginRight: "auto",
+            marginTop: "20px",
+            marginBottom: "30px",
+          }}
+          className="course-page__button"
+        >
+          Реквізити для оплати
+        </button>
+      </div>
       <Footer></Footer>
     </div>
   );

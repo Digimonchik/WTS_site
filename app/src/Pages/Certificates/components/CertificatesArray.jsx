@@ -1,19 +1,4 @@
-import React, { useEffect, useState } from "react";
-import "./certificates.scss";
-import CertificateItem from "./CertificateItem";
-import ErrorPopup from "./ErrorPopup";
-
-// Интерфейс для описания данных сертификата
-interface Certificate {
-  id: number;
-  seria: string;
-  name: string;
-  number: string;
-  date: string;
-  bearer?: string;
-  description: string;
-}
-const initialCertificates: Certificate[] = [
+export const CertificatesArray = [
   {
     id: 2127429,
     seria: "АА",
@@ -102,7 +87,7 @@ const initialCertificates: Certificate[] = [
     date: "02.08.2023",
     bearer: "Ф. Наталія Іванівна",
     description: "12.07-02.08.2023 р., 30 год., 1 кредит (ЄКТС)",
-    name: '"Устаткування закладів ресторанногогосподарства"',
+    name: '"Устаткування закладів ресторанного господарства"',
   },
   {
     id: 2127365,
@@ -186,97 +171,3 @@ const initialCertificates: Certificate[] = [
     name: '"Курс для керівників та членів групи НАССР(ХАССП)"',
   },
 ];
-
-const CertificatesTable: React.FC = () => {
-  const [seria, setSeria] = useState<string>("");
-  const [number, setNumber] = useState<string>("");
-  const [certificate, setCertificate] = useState<Certificate[]>([]);
-  const [error, setError] = useState<Boolean>(false);
-
-  // useEffect(() => {
-  //   console.log(seria);
-  // }, [seria]);
-
-  const FindCertificate = (event: any) => {
-    console.log("отправлено");
-    event.preventDefault();
-    const newArray = initialCertificates.filter((obj) =>
-      obj.seria.toString().startsWith(seria)
-    );
-    const sortedNewArray = newArray.filter((obj) =>
-      obj.id.toString().startsWith(number)
-    );
-    seria.length > 0 ? setCertificate(sortedNewArray) : setCertificate([]);
-
-    sortedNewArray.length === 0 && setError(!error);
-
-    console.log(error);
-  };
-
-  const onClose = () => {
-    setError(!error);
-  };
-
-  return (
-    <div className="certificate-list__container">
-      {error && <ErrorPopup onClick={onClose}></ErrorPopup>}
-      <h1 className="certificate-list__header">Перевірка сертифікату</h1>
-      <form className="certificate__inputs">
-        <div className="input__container">
-          <div className="input_name">Серія</div>
-          <input
-            placeholder="АА"
-            maxLength={2}
-            onChange={(event) => setSeria(event.target.value.toUpperCase())}
-            value={seria}
-            required
-            className="input seria"
-          ></input>
-        </div>
-
-        <div className="input__container">
-          <div className="input__name">Номер</div>
-          <input
-            placeholder="1234567"
-            minLength={7}
-            required
-            onChange={(event) => setNumber(event.target.value)}
-            value={number}
-            className="input"
-          ></input>
-        </div>
-        {number.length < 7 ? (
-          <button
-            type="submit"
-            className="certificate__button disabled"
-            disabled
-          >
-            Перевірити
-          </button>
-        ) : (
-          <button
-            type="submit"
-            className="certificate__button"
-            onClick={(event) => FindCertificate(event)}
-          >
-            Перевірити
-          </button>
-        )}
-      </form>
-      <div className="certificate-list__table">
-        {certificate.map((el) => (
-          <CertificateItem
-            id={el.id}
-            name={el.name}
-            number={el.number}
-            date={el.date}
-            bearer={el.bearer}
-            description={el.description}
-          ></CertificateItem>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-export default CertificatesTable;
