@@ -1,7 +1,7 @@
 import axios from "axios";
 
-const API_URL = "http://localhost:5000/server";
-// const API_URL = `https://w-ts.com.ua/server`;
+// const API_URL = "http://localhost:5000/server";
+const API_URL = `https://w-ts.com.ua/server`;
 
 const api = axios.create({
   withCredentials: true,

@@ -29,6 +29,7 @@ const EditCertificatePage: React.FC<CertificateProp> = ({ certificate, onClose }
     const [name, setTitle] = useState<string>(certificate.name);
     const [bearer, setBearer] = useState<string>(certificate.bearer);
     const [id, setId] = useState<number | string>(certificate.id);
+    const [number, setNumber] = useState<string>(certificate.number);
     const [seria, setSeria] = useState<string>(certificate.seria);
     const [date, setDate] = useState<string>(certificate.date);
     const [description, setDescription] = useState<string>(certificate.description);
@@ -36,7 +37,7 @@ const EditCertificatePage: React.FC<CertificateProp> = ({ certificate, onClose }
 
 
     const HandleSubmit = async () => {
-        const number = `${seria} ${id}`;
+        // Приводим к строке, если это число
         const certificate = { name, bearer, id, seria, number, date, description };
         const responce = await dispatch(updateCertificate(certificate))
         console.log(responce)
@@ -53,7 +54,7 @@ const EditCertificatePage: React.FC<CertificateProp> = ({ certificate, onClose }
         return (
             name.trim() !== "" &&
             bearer.trim() !== "" &&
-            id.toString().trim() !== "" &&
+            number.toString().trim() !== "" &&
             seria.trim() !== "" &&
             date.trim() !== "" &&
             description.trim() !== ""
@@ -102,15 +103,15 @@ const EditCertificatePage: React.FC<CertificateProp> = ({ certificate, onClose }
                     <label htmlFor="id" className="addcertificate__form_label">
                         Номер:
                         <input
-                            id="id"
+                            id="number"
                             className="addcertificate__form_field"
-                            placeholder="123456"
-                            value={id}
+                            placeholder=""
+                            value={number}
                             onChange={(e) => {
                                 const value = e.target.value;
-                                if (/^\d*$/.test(value)) {
-                                    setId(value);
-                                }
+
+                                setNumber(value);
+
                             }}
                             onInvalid={(e) => {
                                 (e.target as HTMLInputElement).setCustomValidity(

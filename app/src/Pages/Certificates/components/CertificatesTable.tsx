@@ -158,6 +158,7 @@ const CertificatesTable: React.FC = () => {
             date={el.date}
             bearer={el.bearer}
             description={el.description}
+            seria={el.seria}
           ></CertificateItem>
         ))}
       </div>

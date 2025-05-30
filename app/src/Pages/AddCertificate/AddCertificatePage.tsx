@@ -66,7 +66,7 @@ const AddCertificatePage: React.FC = () => {
   };
 
   const HandleSubmit = async () => {
-    const number = `${seria} ${id}`;
+    const number = `${id}`;
     const certificate = { name, bearer, id, seria, number, date, description };
 
     const resultAction = await dispatch(addCertificate(certificate));
@@ -165,7 +165,7 @@ const AddCertificatePage: React.FC = () => {
               onClick={() => setSelectedCertificate(el)}
               style={{ cursor: "pointer" }}
             >
-              {el.number}
+              {`${el.seria}  ${el.number}`}
             </div>
           ))}
         </div>
@@ -197,7 +197,7 @@ const AddCertificatePage: React.FC = () => {
               <b>Серія:</b> {selectedCertificate.seria}
             </p>
             <p>
-              <b>Номер:</b> {selectedCertificate.id}
+              <b>Номер:</b> {selectedCertificate.number}
             </p>
             <p>
               <b>Дата:</b> {selectedCertificate.date}
