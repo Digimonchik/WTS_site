@@ -1,16 +1,16 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import img2 from "./img_2.png";
 
 const About = () => {
   return (
     <div className="about">
-      <div className="about__background left"></div>
-      <div className="about__background right"></div>
+      {/* <div className="about__background left"></div>
+      <div className="about__background right"></div> */}
       <div className="about__info">
-        <div className="about__info_img"></div>
         <h1 className="about__info_header">Семінар-тренінг школа WTS</h1>
-
-        <div>
+        <img src={img2} className="about__info_img" />
+        {/* <div>
           <div className="about__info_text">
             Усе про харчову безпеку і ресторанне господарство
           </div>
@@ -23,9 +23,9 @@ const About = () => {
           <div className="about__info_text">
             Допомагаємо впроваджувати HACCP легко і без зусиль
           </div>
-        </div>
+        </div> */}
       </div>
-      <div className="about__navigation">
+      {/* <div className="about__navigation">
         <div className="about__navigation_block"></div>
         <Link to="./courses" className="about__navigation_block">
           Онлайн-курси
@@ -36,7 +36,7 @@ const About = () => {
         <Link to="./articles" className="about__navigation_block">
           Статті і корисні матеріали
         </Link>
-      </div>
+      </div> */}
     </div>
   );
 };

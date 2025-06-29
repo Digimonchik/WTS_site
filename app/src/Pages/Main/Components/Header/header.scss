@@ -1,9 +1,13 @@
 @import "../../../../mixins.scss";
 
+
+
+
 .header {
   width: 100%;
   padding-top: 10px;
-  height: 60px;
+  padding-bottom: 10px;
+  height: 70px;
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -13,18 +17,25 @@
   background-color: white;
   z-index: 2;
   border-radius: 0, 5%;
+  background: var(--main-color);
+  box-sizing: border-box;
+  color: white;
   box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px,
     rgba(0, 0, 0, 0.06) 0px 2px 4px -1px;
+
   &__logo {
-    background-image: url("../../../../images/logo.svg");
+    background-image: url("../../../../images/logo-2.png");
     background-repeat: no-repeat;
-    background-size: auto;
-    width: 90px;
-    height: 60px;
+    background-size: contain;
+    min-width: 90px;
+    min-height: 60px;
+
   }
+
   &__burger {
     display: none;
   }
+
   &__navigation {
     width: 50%;
     display: flex;
@@ -39,9 +50,11 @@
       width: 300px;
       display: flex;
       justify-content: space-evenly;
+      align-items: center;
       flex-direction: row;
     }
   }
+
   @include for-extra-small {
     flex-direction: row;
     align-items: flex-start;
@@ -56,10 +69,12 @@
       width: 100%;
       margin-top: 10px;
       justify-content: flex-start;
+
       &_link {
         width: 100px;
       }
     }
+
     &__burger {
       display: flex;
       width: 50px;
@@ -69,11 +84,13 @@
       align-items: center;
       justify-content: center;
     }
+
     &__auth {
       &_balance {
         width: 50px;
         display: none;
       }
+
       &__buttons {
         width: 230px;
         flex-direction: row;

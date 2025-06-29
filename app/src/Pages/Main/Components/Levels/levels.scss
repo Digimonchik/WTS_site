@@ -1,54 +1,73 @@
 .levels {
     width: 100%;
-    height: 650px;
+    min-height: 650px;
     display: flex;
+    margin-top: 100px;
     flex-direction: column;
     align-items: center;
     padding: 20px;
     justify-content: space-around;
+    box-sizing: border-box;
+
     &__header {
         margin-top: 30px;
         margin-bottom: 30px;
         width: 80%;
         color: var(--main-color);
         font-size: 20px;
+        text-transform: uppercase;
         padding: 24px;
         text-align: center;
-        font-size: 25px;
+        font-size: 2.5rem;
         font-weight: 600;
         line-height: 33px;
         position: relative;
+
         &:after {
-                content: "";
-                height: 2px;
-                width: 50%;
-                justify-self: center;
-                align-self: center;
-                left: 25%;
-                right: auto;
-                top: 150px;
-                position: absolute;
-                background: var(--main-color);
-            }
+            content: "";
+            height: 2px;
+            width: 50%;
+            justify-self: center;
+            align-self: center;
+            left: 25%;
+            right: auto;
+            top: 100px;
+            position: absolute;
+            background: var(--main-color);
+        }
     }
+
     &__container {
         width: 90%;
         height: 450px;
         display: flex;
         flex-direction: row;
         justify-content: space-between;
-        
+
 
     }
+
+    &__buttons {
+        display: flex;
+        flex-direction: row;
+        width: 40%;
+
+        margin-top: 3rem;
+        justify-content: space-between;
+    }
+
     &__level {
-        height: 300px;
+        height: 25rem;
         display: flex;
         flex-direction: column;
         position: relative;
         width: 25%;
+        box-sizing: border-box;
+        border-radius: 25%;
 
         &:first-child {
-            top: -50px;
+            // top: -50px;
+
             &:after {
                 content: '';
                 border-bottom: 4px dashed var(--main-color);
@@ -60,6 +79,7 @@
                 height: 1px;
             }
         }
+
         &:nth-child(2) {
 
             &:after {
@@ -72,48 +92,86 @@
                 height: 1px;
             }
         }
+
         &:nth-child(3) {
-            margin-top: 50px;
+            // margin-top: 50px;
         }
+
         &_image {
             width: 50%;
             height: 50%;
             margin: 0px auto;
             background-repeat: no-repeat;
             background-position: center;
+
             &.first {
                 background-image: url('../../../../images/level-1.svg');
+                // background-image: url('../../../../images/level-1_2.png');
+                background-size: contain;
+
             }
+
             &.second {
                 background-image: url('../../../../images/level-2.svg');
 
             }
+
             &.third {
                 background-image: url('../../../../images/level-3.svg');
 
             }
         }
+
         &_container {
-            background: var(--radial-gradient);
+
+            box-sizing: border-box;
             width: 100%;
-            height: 50%;  
+            height: 50%;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: space-around;
             padding: 10px;
+
+            border-radius: 10%;
+
+            &.first {
+                background: #769D2A;
+
+                // &:before {
+                //     content: '';
+                //     position: absolute;
+                //     width: 30px;
+                //     height: 100px;
+                //     background: #769D2A;
+                //     top: 70px;
+                //     align-self: center;
+
+                // }
+            }
+
+            &.second {
+                background: #DB8518;
+            }
+
+            &.third {
+                background: #426A9A
+            }
         }
+
         &_header {
             background-color: white;
             width: 80%;
             min-height: 30px;
             padding: 5px;
-            font-size: 18px;
+            font-size: 1.2rem;
+            line-height: 1.5;
             text-align: center;
             color: var(--main-color);
             font-weight: 600;
-    
+
         }
+
         &_text {
             text-align: center;
             line-height: 25px;
@@ -125,52 +183,4 @@
         }
     }
 
-    @include for-extra-small {
-        height: 1300px;
-
-
-        &__header {
-            margin-top: 30px;
-            width: 100%;
-            color: var(--main-color);
-            font-size: 20px;
-            padding: 10px;
-            text-align: center;
-            font-size: 25px;
-            font-weight: 600;
-            line-height: 33px;
-            position: relative;
-            &:after {
-                    content: "";
-                    display: none;
-                }
-        }
-
-        &__container {
-            flex-direction: column;
-            justify-content: space-between;
-            height: 1000px;
-        }
-        &__level {
-            box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.06) 0px 2px 4px -1px;
-            width: 100%;
-            height: 300px;
-            &:first-child {
-                top: 0px;
-                &:after {
-                    content: '';
-                    display: none;
-                }
-            }
-            &:nth-child(2) {
-    
-                &:after {
-                   display: none;
-                }
-            }
-            &:nth-child(3) {
-                margin-top: 0px;
-            }
-        }
-    }
 }

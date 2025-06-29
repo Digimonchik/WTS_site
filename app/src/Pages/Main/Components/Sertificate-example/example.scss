@@ -1,11 +1,11 @@
 .example {
-  height: 700px;
+  min-height: 700px;
   width: 100%;
+  display: flex;
+  flex-direction: row;
   padding: 50px;
-  &__header {
-    width: 100%;
-    text-align: center;
-  }
+  margin-top: 100px;
+
 
   &__image {
     &_container {
@@ -13,9 +13,38 @@
       flex-direction: row;
       justify-content: space-around;
     }
-    width: 700px;
-    height: 500px;
-    background-image: url("./Sertificate.png");
+
+    width: 60%;
+    min-height: 700px;
+    background-image: url("./certificates.png");
+    background-repeat: no-repeat;
+    background-position: center;
     background-size: contain;
   }
+
+  &__text {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    text-align: center;
+    padding: 0px 100px;
+
+    &_header {
+      font-size: 3rem;
+      font-weight: 600;
+      width: 100%;
+      color: #844272;
+      text-align: end;
+      box-sizing: border-box;
+      margin-bottom: 20px;
+      justify-self: start;
+      align-self: start;
+      text-transform: uppercase;
+
+    }
+
+
+  }
+
 }

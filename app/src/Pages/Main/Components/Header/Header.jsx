@@ -80,11 +80,21 @@ function Header() {
 
       {!authStore.isAuth && (
         <div className="header__auth__buttons">
-          <button className="button" onClick={() => HandleClick()}>
+          <button
+            className="button-header button"
+            style={{ backgroundColor: "white", color: "var(--main-color)" }}
+            onClick={() => HandleClick()}
+          >
             Логін
           </button>
           <Link to="/auth/registration">
-            <button className="button">Реєстрація</button>
+            <button
+              className="button button-header"
+              style={{ backgroundColor: "white", color: "var(--main-color)" }}
+              onClick={() => HandleClick()}
+            >
+              Реєстрація
+            </button>
           </Link>
         </div>
       )}
