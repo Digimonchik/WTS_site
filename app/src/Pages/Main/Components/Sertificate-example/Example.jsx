@@ -1,10 +1,27 @@
-import React from "react";
+import React, { useRef, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 const Example = () => {
+  const imageRef = useRef();
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new window.IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setVisible(true);
+      },
+      { threshold: 0.2 }
+    );
+    if (imageRef.current) observer.observe(imageRef.current);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="example">
-      <div className="example__image"></div>
+      <div
+        ref={imageRef}
+        className={`example__image${visible ? " visible" : ""}`}
+      ></div>
       <div className="example__text">
         <p className="example__text_header">
           Наші <br />

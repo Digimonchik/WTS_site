@@ -1,7 +1,21 @@
-import React from "react";
+import React, { useRef, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 const Socials = () => {
+  const imageRef = useRef();
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const observer = new window.IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setVisible(true);
+      },
+      { threshold: 0.2 }
+    );
+    if (imageRef.current) observer.observe(imageRef.current);
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="socials">
       <div className="socials__text">
@@ -14,7 +28,10 @@ const Socials = () => {
           <p className="socials__text_text">wts_school</p>
         </div>
       </div>
-      <div className="socials__image"></div>
+      <div
+        ref={imageRef}
+        className={`socials__image${visible ? " visible" : ""}`}
+      ></div>
     </div>
   );
 };

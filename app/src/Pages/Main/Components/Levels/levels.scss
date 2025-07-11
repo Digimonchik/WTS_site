@@ -1,3 +1,15 @@
+@keyframes slideUpAppear {
+    from {
+        opacity: 0;
+        transform: translateY(60px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
 .levels {
     width: 100%;
     min-height: 650px;
@@ -51,9 +63,17 @@
         display: flex;
         flex-direction: row;
         width: 40%;
-
         margin-top: 3rem;
         justify-content: space-between;
+
+        &_button {
+            margin-right: 20px;
+            width: 20rem;
+            height: 4rem;
+            border-radius: 35px;
+            font-size: 1.5rem;
+            background-color: var(--orange-color);
+        }
     }
 
     &__level {
@@ -64,6 +84,9 @@
         width: 25%;
         box-sizing: border-box;
         border-radius: 25%;
+        opacity: 0;
+        transform: translateY(60px);
+        transition: opacity 0.6s, transform 0.6s;
 
         &:first-child {
             // top: -50px;
@@ -180,6 +203,12 @@
             min-height: 80px;
             padding: 5px;
             font-size: 16px;
+        }
+
+        &.visible {
+            opacity: 1;
+            transform: translateY(0);
+            animation: slideUpAppear 1s cubic-bezier(0.23, 1, 0.32, 1) forwards; // изменено время на 1s
         }
     }
 
