@@ -1,96 +1,151 @@
-@import './Pages/Main/Components/Header/header.scss';
-@import './styles/buttons.scss';
-@import './mixins.scss';
-@import './Pages/About/about.scss';
-@import './CommonComponents/PopupMenu/popupMenu.scss';
-@import './Pages/Main/Components/About/about.scss';
-@import './Pages/Main/Components/Information/Information.scss';
-@import './Pages/Main/Components/Carousel/flickity.scss';
-@import './Pages/Main/Components/Carousel/carousel.scss';
-@import './Pages/Main/Components/Tests-main/test.scss';
-@import './Pages/Main/Components/Footer/footer.scss';
-@import './Pages/Main/Components/Levels/levels.scss';
-@import './Pages/Courses/courses.scss';
-@import './Pages/CreatePDF/pdf.scss';
-@import './Pages/Articles/articles.scss';
-@import './Pages/Tests/tests.scss';
-@import './Pages/Auth/auth.scss';
-@import './CommonComponents/PopupForm/popup.scss';
-@import './Pages/MyTest/myTest.scss';
-@import './Pages/Cabinet//cabinet.scss';
-@import './CommonComponents/ContactForm/contactForm.scss';     
-@import './CommonComponents//WarningPopup//warning.scss';  
-@import './Pages/Programs/programs.scss';
+@import "./Pages/Main/Components/Header/header.scss";
+@import "./styles/buttons.scss";
+@import "./mixins.scss";
+@import "./CommonComponents/Modals/Modal_certificate/modal.scss";
+@import "./Pages/Main/Components/Main/main.scss";
+@import "./Pages/About/about.scss";
+@import "./Pages/Main/Components/Sertificate-example/example.scss";
+@import "./CommonComponents/PopupMenu/popupMenu.scss";
+@import "./Pages/Main/Components/About/about.scss";
+@import "./Pages/Main/Components/Information/Information.scss";
+@import "./Pages/Main/Components/Carousel/flickity.scss";
+@import "./Pages/Main/Components/Carousel/carousel.scss";
+@import "./Pages/Main/Components/Tests-main/test.scss";
+@import "./Pages/Main/Components/Footer/footer.scss";
+@import "./Pages/Main/Components/Levels/levels.scss";
+@import "./Pages/Courses/courses.scss";
+@import "./Pages/CreatePDF/pdf.scss";
+@import "./Pages/Articles/articles.scss";
+@import "./Pages/Tests/tests.scss";
+@import "./Pages/Auth/auth.scss";
+@import "./CommonComponents/PopupForm/popup.scss";
+@import "./Pages/MyTest/myTest.scss";
+@import "./Pages/Cabinet//cabinet.scss";
+@import "./CommonComponents/ContactForm/SorryPopup/sorryPopup.scss";
+@import "./CommonComponents/ContactForm/contactForm.scss";
+@import "./CommonComponents/PaymentPopup/paymentPopup.scss";
+@import "./Pages/Programs/programs.scss";
+@import "./Pages//AddCertificate/addcertificate.scss";
+
+// * {
+//   --main-color: rgb(48, 45, 77);
+//   // --main-color: rgb(144,51,104);
+//   box-sizing: border-box;
+//   --radial-gradient: radial-gradient(circle,
+//       rgba(96, 107, 162, 1) 0%,
+//       rgba(42, 44, 77, 1) 100%);
+//   // --radial-gradient: radial-gradient(circle, rgba(188,133,166,1) 0%, .rgba(75,4,64,1) 100%);
+//   // --linear-gradient: linear-gradient(90deg, rgba(188,133,166,1) 0%, rgba(75,4,64,1) 100%);
+//   // --linear-gradient-reverse: linear-gradient(90deg, rgba(75,4,64,1) 0%, rgba(188,133,166,1) 100%);
+//   --linear-gradient: linear-gradient(90deg,
+//       rgba(42, 44, 77, 1) 0%,
+//       rgba(96, 107, 162, 1) 100%);
+//   --linear-gradient-reverse: linear-gradient(90deg,
+//       rgba(96, 107, 162, 1) 0%,
+//       rgba(42, 44, 77, 1) 100%);
+//   --gradient-mobile: linear-gradient(90deg,
+//       rgba(96, 107, 162, 1) 0%,
+//       rgba(42, 44, 77, 1) 100%);
+// }
+
+* {
+  box-sizing: border-box;
+  // --main-color: rgb(48, 45, 77);
+  // --main-color: rgb(144,51,104);
+  // --radial-gradient: radial-gradient(circle,
+  //     rgba(96, 107, 162, 1) 0%,
+  //     rgba(42, 44, 77, 1) 100%);
+}
+
+* {
+  --linear-gradient: rgba(66, 106, 154);
+  --radial-gradient: rgba(66, 106, 154);
+  --main-color: rgba(66, 106, 154);
+  --orange-color: rgba(219, 133, 24);
+  --green-color: rgba(118, 157, 42);
+  --blue-color: rgba(66, 106, 154)
+}
+
+
+
+// * {
+//   font-family: Arial, Helvetica, sans-serif;
+
+//   // font-family: Georgia, "Times New Roman", Times, serif;
+//   // font-family: "Courier New", Courier, monospace;
+//   @include for-extra-small {
+//     font-family: "Courier New", Courier, monospace;
+//   }
+// }
 
 
 * {
-  --main-color: rgb(48, 45, 77);
-    box-sizing: border-box;
+  font-family: Gentium Plus, serif;
 }
 
-*{
-    font-family: Arial, Helvetica, sans-serif;
-    // font-family: Georgia, 'Times New Roman', Times, serif;
-    @include for-extra-small {
-      font-family: 'Courier New', Courier, monospace;
-    }
+html,
+body {
+  margin: 0;
+  padding: 0;
 }
-
-html, body {
-    margin: 0;
-    padding: 0;
-
-  }
 
 a {
-    all: unset;
-    cursor: pointer;
-    
+  all: unset;
+  cursor: pointer;
 }
 
 .loading {
-    margin: 0, auto;
+  margin: 0, auto;
 }
 
-#root{
-    background: radial-gradient(circle at 18.7% 37.8%, rgb(250, 250, 250) 0%, rgb(225, 234, 238) 90%);
-    background-repeat: no-repeat;
-    background-size: cover;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  
-    @include for-extra-small {
-    width: 100%;
-    }
-  
-    // background-image: url('./Styles/images/gradient_portfolio.webp');
-    // background-size: cover;
-    // background-repeat: no-repeat;
-  }
-  .page {
-    width: 100%;
-    max-width: 1800px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    margin: 0px auto;
-  
-    @include for-extra-small {
-      width: 375px;
-    }
-    @include for-small {
-      width: 600px;
-    }
-    // @include for-small {
-    //   width: 640px;
-    // }
-    @include for-large {
-      width: 800px;
+#root {
+  // background: radial-gradient(circle at 18.7% 37.8%, rgb(250, 250, 250) 0%, rgb(225, 234, 238) 90%);
+  // background: radial-gradient(circle at 18.7% 37.8%, rgb(250, 250, 250) 0%, rgb(106, 89, 116) 90%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 
-      
-    }
-    // background-image: url('./Styles/images/header_gradient.jpg');
-    // background-size: contain;
-    // background-repeat: no-repeat;
+  @include for-extra-small {
+    width: 100%;
   }
+
+  // background-image: url('./Styles/images/gradient_portfolio.webp');
+  // background-size: cover;
+  // background-repeat: no-repeat;
+}
+
+.page {
+  width: 100%;
+  max-width: 1800px;
+  border: 1px solid rgba(0, 0, 0, 0.171);
+  background: url('./background.png');
+  background-repeat: repeat;
+
+  // background: radial-gradient(circle at 18.7% 37.8%, rgb(250, 250, 250) 0%, rgb(195, 183, 202) 90%) ;
+  display: flex;
+  contain: paint;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 0px auto;
+
+  @include for-extra-small {
+    width: 375px;
+  }
+
+  @include for-small {
+    width: 600px;
+  }
+
+  // @include for-small {
+  //   width: 640px;
+  // }
+  @include for-large {
+    width: 800px;
+  }
+
+  // background-image: url('./Styles/images/header_gradient.jpg');
+  // background-size: contain;
+  // background-repeat: no-repeat;
+}
