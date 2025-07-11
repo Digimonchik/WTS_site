@@ -4,9 +4,10 @@
   margin-top: 40px;
   margin-left: 10px;
   margin-right: 10px;
+
   padding-bottom: 5px;
   color: white;
-  background-color: var(--main-color);
+  background: var(--radial-gradient);
   display: flex;
   flex-direction: column;
   box-shadow: rgba(0, 0, 0, 0.07) 0px 1px 1px, rgba(0, 0, 0, 0.07) 0px 2px 2px,
@@ -34,7 +35,7 @@
     flex-direction: row;
     justify-content: center;
     position: relative;
-    
+
     &_header {
       font-size: 20px;
       font-weight: 200;
@@ -65,8 +66,6 @@
         display: none;
       }
     }
-
-
   }
   &__description {
     min-width: 200px;
@@ -74,10 +73,14 @@
     font-size: 15px;
     margin-top: 10px;
     padding: 20px;
-    color: inherit; 
+    color: inherit;
+
+    &_sections {
+      padding-right: 20px;
+    }
     &_section {
-        margin-top: 5px;
-        color: inherit;
+      margin-top: 5px;
+      color: inherit;
     }
   }
 
@@ -88,7 +91,6 @@
     display: flex;
     flex-direction: row;
     justify-content: start;
-
 
     &_name {
       margin-left: 10px;
@@ -114,9 +116,9 @@
       left: 0;
     }
     &__prof {
-        position: absolute;
-        bottom: 0;
-        left: 0;
+      position: absolute;
+      bottom: 0;
+      left: 0;
     }
     &__info {
       padding: 10px;
@@ -128,18 +130,18 @@
         margin: 20px 0;
         text-align: center;
         font-weight: 800;
-       justify-content: center;
-       position: relative;
-       &::after {
-        content: "";
-        position: absolute;
-        display: flex;
-        align-self: center;
-        bottom: -20px;
-        height: 2px;
-        width: 80%;
-        background-color: white
-       }
+        justify-content: center;
+        position: relative;
+        &::after {
+          content: "";
+          position: absolute;
+          display: flex;
+          align-self: center;
+          bottom: -20px;
+          height: 2px;
+          width: 80%;
+          background-color: white;
+        }
       }
       &_duration {
         width: 100%;
@@ -149,7 +151,7 @@
         font-size: 1.7em;
       }
       &_container {
-            flex-direction: column;
+        flex-direction: column;
       }
     }
     &__description {

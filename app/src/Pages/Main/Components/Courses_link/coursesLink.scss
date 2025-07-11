@@ -1,0 +1,33 @@
+.courses-link {
+    display: flex;
+    flex-direction: row;
+    width: 90%;
+    margin: 0 auto;
+    height: 300px;
+    background: url('./background_2.png');
+
+    justify-content: space-between;
+    align-items: center;
+
+
+    &__header {
+        width: 70%;
+        display: flex;
+        align-items: center;
+        padding: 20px;
+        font-size: 3rem;
+        text-transform: uppercase;
+        letter-spacing: 1.1;
+        color: var(--main-color);
+        background-color: white;
+    }
+
+    &__button {
+        width: 20rem;
+        height: 6rem;
+        font-size: 2.5rem;
+        border-radius: 50px;
+
+
+    }
+}
