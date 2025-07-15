@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 const Information = () => {
   return (
@@ -41,19 +42,9 @@ const Information = () => {
           </div>
         </div>
       </div>
-      <div
-        className="button"
-        style={{
-          backgroundColor: "var(--blue-color)",
-          width: "400px",
-          fontSize: "1.5rem",
-          height: "100px",
-          borderRadius: "50px",
-          marginTop: "75px",
-        }}
-      >
-        Детальніше про законодавство
-      </div>
+      <Link to="/articles" className="button information__button">
+        <div>Детальніше про законодавство</div>
+      </Link>
     </div>
   );
 };

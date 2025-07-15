@@ -1,116 +1,65 @@
-import React, { useEffect, useRef, useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import "./levels.scss";
 
-const Levels = () => {
-  const levelRefs = [useRef(), useRef(), useRef()];
-  const [visible, setVisible] = useState([false, false, false]);
+const levelsData = [
+  {
+    class: "first",
+    header: "Базовий рівень",
+    text: "Для тих, хто бажає ознайомитись з поняттям харчової безпеки",
+  },
+  {
+    class: "second",
+    header: "Середній рівень",
+    text: "Підійде для тих, хто вже знайомий з основами і хоче поглибити свої знання.",
+  },
+  {
+    class: "third",
+    header: "Продвинутий рівень",
+    text: "Для тих, кто прагне самостійно впровадити HACCP на підприємстві з нуля",
+  },
+];
 
-  useEffect(() => {
-    const observer = new window.IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry, idx) => {
-          if (entry.isIntersecting) {
-            setVisible((prev) => {
-              const updated = [...prev];
-              updated[idx] = true;
-              return updated;
-            });
-          }
-        });
-      },
-      { threshold: 0.2 }
-    );
-    levelRefs.forEach((ref) => {
-      if (ref.current) observer.observe(ref.current);
-    });
-    return () => observer.disconnect();
-  }, []);
+const levelVariants = {
+  hidden: { opacity: 0, y: 60 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.8, ease: [0.23, 1, 0.32, 1] },
+  },
+};
 
-  return (
-    <div className="levels">
-      <div className="levels__header">
-        Індивідуальні програми навчання HACCP
-      </div>
-
-      <div className="levels__container">
-        {[0, 1, 2].map((i) => (
-          <div
-            key={i}
-            ref={levelRefs[i]}
-            className={`levels__level${
-              visible[i] ? " visible" : ""
-            }`}
-          >
-            <div className={`levels__level_image ${getLevelClass(i)}`}></div>
-            <div className={`levels__level_container ${getLevelClass(i)}`}>
-              <div className="levels__level_header">{getLevelHeader(i)}</div>
-              <div className="levels__level_text">
-                {getLevelText(i)}
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className="levels__buttons">
-        <Link to="/haccp" className="levels__buttons_button button">
-          Детальніше про HACCP
-        </Link>
-        <Link
-          className="button"
-          style={{
-            marginRight: "20px",
-            fontSize: "1.5rem",
-            borderRadius: "35px",
-            width: "20rem",
-            height: "4rem",
-            backgroundColor: "var(--blue-color)",
-          }}
+const Levels = () => (
+  <div className="levels">
+    <div className="levels__header">Індивідуальні програми навчання HACCP</div>
+    <div className="levels__container">
+      {levelsData.map((level, i) => (
+        <motion.div
+          key={i}
+          className={`levels__level ${level.class}`}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          variants={levelVariants}
         >
-          Обрати курс
-        </Link>
-      </div>
+          <div className={`levels__level_image ${level.class}`}></div>
+          <div className={`levels__level_container ${level.class}`}>
+            <div className="levels__level_header">{level.header}</div>
+            <div className="levels__level_text">{level.text}</div>
+          </div>
+        </motion.div>
+      ))}
     </div>
-  );
-};
-
-const getLevelClass = (index) => {
-  switch (index) {
-    case 0:
-      return "first";
-    case 1:
-      return "second";
-    case 2:
-      return "third";
-    default:
-      return "";
-  }
-};
-
-const getLevelHeader = (index) => {
-  switch (index) {
-    case 0:
-      return "Базовий рівень";
-    case 1:
-      return "Середній рівень";
-    case 2:
-      return "Продвинутий рівень";
-    default:
-      return "";
-  }
-};
-
-const getLevelText = (index) => {
-  switch (index) {
-    case 0:
-      return "Для тих, хто бажає ознайомитись з поняттям харчової безпеки";
-    case 1:
-      return "Підійде для тих, хто вже знайомий з основами і хоче поглибити свої знання.";
-    case 2:
-      return "Для тих, кто прагне самостійно впровадити HACCP на підприємстві з нуля";
-    default:
-      return "";
-  }
-};
+    <div className="levels__buttons">
+      <Link to="/articles" className="levels__buttons_button button">
+        Детальніше про HACCP
+      </Link>
+      <Link to="courses" className="button levels__buttons_button">
+        Обрати курс
+      </Link>
+    </div>
+  </div>
+);
 
 export default Levels;

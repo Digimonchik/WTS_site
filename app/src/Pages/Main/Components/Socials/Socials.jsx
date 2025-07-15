@@ -1,21 +1,8 @@
-import React, { useRef, useEffect, useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 
 const Socials = () => {
-  const imageRef = useRef();
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new window.IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) setVisible(true);
-      },
-      { threshold: 0.2 }
-    );
-    if (imageRef.current) observer.observe(imageRef.current);
-    return () => observer.disconnect();
-  }, []);
-
   return (
     <div className="socials">
       <div className="socials__text">
@@ -28,10 +15,13 @@ const Socials = () => {
           <p className="socials__text_text">wts_school</p>
         </div>
       </div>
-      <div
-        ref={imageRef}
-        className={`socials__image${visible ? " visible" : ""}`}
-      ></div>
+      <motion.div
+        className="socials__image"
+        initial={{ opacity: 0, x: 100 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.8, ease: "linear" }}
+      ></motion.div>
     </div>
   );
 };
