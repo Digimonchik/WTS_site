@@ -1,10 +1,23 @@
 .info-block {
   min-height: 50px;
+
   &__container {
     width: 90%;
     min-height: 50px;
     padding: 0px;
+    transition: height 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    overflow: hidden;
+    min-height: 0; // або ваша стандартна висота
+
+    &.collapsed {
+      height: 0;
+    }
+
+    &.expanded {
+      height: auto; // автоматично підлаштовується під контент
+    }
   }
+
   &__header {
     margin: 0px;
     width: 100%;
@@ -17,6 +30,7 @@
     font-weight: 400;
     font-size: 20px;
   }
+
   &__description {
     padding: 0px;
     display: flex;
@@ -32,26 +46,35 @@
       width: 45%;
     }
   }
+
   &__text {
     display: flex;
     align-items: center;
     justify-content: center;
     width: 100%;
-    visibility: 1;
     min-height: 150px;
     box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
-    animation: fadeIn 0.5s ease-in-out;
+
+    &.fade-in {
+      animation: fadeIn 0.5s ease-in-out forwards;
+    }
+
+    &.fade-out {
+      animation: fadeOut 0.5s ease-in-out forwards;
+    }
 
     &.hidden {
       display: none;
     }
   }
+
   @keyframes fadeIn {
     from {
       height: 0px;
       opacity: 0;
       transform: translateY(-10px);
     }
+
     to {
       height: 150px;
       opacity: 1;
@@ -61,14 +84,13 @@
 
   @keyframes fadeOut {
     from {
-      min-height: 150px;
       height: 150px;
       opacity: 1;
       transform: translateY(0);
     }
+
     to {
       height: 0px;
-      min-height: 0px;
       opacity: 0;
       transform: translateY(-10px);
     }
