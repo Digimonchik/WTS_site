@@ -9,8 +9,12 @@
   @include for-extra-small {
     flex-direction: column;
     align-items: center;
+    padding: 0;
   }
 
+  &__button {
+    order: 3;
+  }
 
   &__image {
     width: 60%;
@@ -19,15 +23,12 @@
     background-repeat: no-repeat;
     background-position: center;
     background-size: contain;
-    opacity: 0;
-    transform: translateX(-80px);
-    transition: opacity 0.8s, transform 0.8s;
 
     @include for-extra-small {
       width: 100%;
-      height: 400px;
+      min-height: 400px;
       margin-bottom: 20px;
-      order: 2
+      order: 2;
     }
   }
 
@@ -58,31 +59,12 @@
       justify-self: start;
       align-self: start;
       text-transform: uppercase;
+      order: 1;
 
       @include for-extra-small {
         text-align: center;
+        font-size: 2rem;
       }
     }
-
-
   }
-
-}
-
-@keyframes slideInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-80px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.example__image.visible {
-  opacity: 1;
-  transform: translateX(0);
-  animation: slideInLeft 0.8s cubic-bezier(0.23, 1, 0.32, 1) forwards;
 }

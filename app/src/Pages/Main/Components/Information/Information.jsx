@@ -5,7 +5,9 @@ const Information = () => {
   return (
     <div className="information">
       <div className="information__main">
-        <div className="levels__header">Корисні матеріали та законодавство</div>
+        <div className="information__header">
+          Корисні матеріали та законодавство
+        </div>
         <div className="information__main_text">
           З 20 вересня 2019 року дотримання НАССР є обов'язковим для всіх
           закладів громадського харчування
