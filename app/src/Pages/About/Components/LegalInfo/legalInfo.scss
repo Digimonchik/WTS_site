@@ -31,10 +31,12 @@
       font-size: 18px;
       align-items: center;
       justify-content: center;
+
       @include for-extra-small {
         height: 150px;
         text-align: center;
       }
+
       &::before {
         background: white;
         width: 80%;
@@ -45,10 +47,12 @@
       }
     }
   }
+
   &__container {
     display: flex;
     flex-direction: column;
   }
+
   &__adress {
     background: var(--radial-gradient);
     height: 200px;
@@ -64,6 +68,7 @@
       font-size: 25px;
       font-weight: 500;
     }
+
     &_text {
       width: 80%;
       color: white;
@@ -87,6 +92,7 @@
       font-weight: 500;
       color: var(--main-color);
     }
+
     &_container {
       width: 70%;
       margin: 0 auto;
@@ -133,6 +139,7 @@
           left: 20px;
         }
       }
+
       &.facebook {
         position: relative;
 
@@ -147,8 +154,10 @@
           left: 20px;
         }
       }
+
       &.mail {
         position: relative;
+
         &::before {
           content: "";
           width: 30px;
@@ -160,8 +169,10 @@
           left: 20px;
         }
       }
+
       &.phone {
         position: relative;
+
         &::before {
           content: "";
           width: 30px;
@@ -175,6 +186,7 @@
       }
     }
   }
+
   &__header {
     width: 100%;
     height: 100px;
@@ -182,6 +194,7 @@
     text-align: center;
     padding: 20px;
   }
+
   &__types {
     width: 100%;
     display: flex;
@@ -189,7 +202,10 @@
     flex-direction: column;
     align-items: center;
     height: 50%;
+
     @include for-extra-small {
+      align-items: start;
+
     }
 
     &_header {
@@ -199,6 +215,7 @@
       font-size: 24px;
       color: var(--main-color);
     }
+
     &_type {
       height: 50px;
       margin-left: 10px;
@@ -206,9 +223,13 @@
       align-items: center;
       margin-top: 30px;
       position: relative;
+      color: var(--main-color);
+
       @include for-extra-small {
         max-width: 300px;
+        margin-left: 75px;
       }
+
       &::before {
         width: 15px;
         height: 15px;
