@@ -8,7 +8,7 @@
   flex-direction: column;
 
   &__container {
-    min-height: 70vh;
+    min-height: 90vh;
 
     @include for-extra-small {
       padding-top: 20px;
