@@ -57,7 +57,8 @@
 
   @include for-extra-small {
     flex-direction: row;
-    align-items: flex-start;
+    align-items: center;
+    padding-left: 10px;
 
     &__logo {
       width: 70px;
@@ -83,6 +84,7 @@
       text-align: center;
       align-items: center;
       justify-content: center;
+
     }
 
     &__auth {
@@ -94,7 +96,8 @@
       &__buttons {
         width: 230px;
         flex-direction: row;
-        align-items: flex-start;
+        align-items: center;
+
       }
     }
   }

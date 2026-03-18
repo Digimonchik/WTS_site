@@ -1,24 +1,31 @@
 .payment {
   &__container {
-    min-height: 100vh;
+    min-height: 70vh;
     display: flex;
     flex-direction: column;
     justify-content: start;
+
     @include for-extra-small {
       min-height: 50vh;
     }
   }
+
   &__header {
     margin-top: 40px;
     width: 100%;
     text-align: center;
     font-weight: 600;
     height: 50px;
-    font-size: 24px;
+    font-size: 2.5rem;
     color: var(--main-color);
     display: flex;
     justify-content: center;
     position: relative;
+
+    @include for-extra-small {
+      font-size: 2rem;
+      margin-top: 20px;
+    }
 
     &:after {
       width: 80%;
@@ -40,6 +47,7 @@
     justify-content: center;
     height: 50%;
     box-sizing: border-box;
+
     @include for-extra-small {
       width: 90%;
       align-items: start;

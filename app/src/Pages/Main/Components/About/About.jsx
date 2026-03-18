@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import img2 from "./img_2.png";
+import img3 from "./img_3.png";
 
 const About = () => {
   return (
@@ -9,7 +10,7 @@ const About = () => {
       <div className="about__background right"></div> */}
       <div className="about__info">
         <h1 className="about__info_header">Семінар-тренінг школа WTS</h1>
-        <img src={img2} className="about__info_img" />
+        {/* <img src={img3} className="about__info_img" /> */}
         {/* <div>
           <div className="about__info_text">
             Усе про харчову безпеку і ресторанне господарство

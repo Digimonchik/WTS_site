@@ -7,35 +7,31 @@ const AboutPage = () => {
   return (
     <div className="about-page">
       <Header></Header>
-
-      <div className="about-page__header">
-        {/* <div className="about-page__header_image"></div> */}
-        <div className="about-page__header_text">СЕМІНАР-ТРЕНІНГ ШКОЛА WTS</div>
-        <div className="about-page__header_buttons-container">
-          <Link to="legal-info">
-            <button className="about-page__header_button">
-              Юридична інформація
-            </button>
-          </Link>
-          <Link to="offer">
-            <button className="about-page__header_button">
-              Публічна оферта
-            </button>
-          </Link>
-          <Link to="payment">
-            <button className="about-page__header_button">
-              Реквізити для оплати
-            </button>
-          </Link>
+      <div className="about-page__container">
+        <div className="about-page__header">
+          {/* <div className="about-page__header_image"></div> */}
+          <div className="about-page__header_text">
+            СЕМІНАР-ТРЕНІНГ ШКОЛА WTS
+          </div>
+          <div className="about-page__header_buttons-container">
+            <Link className="button about-page__header_button" to="legal-info">
+              <div>Юридична інформація</div>
+            </Link>
+            <Link className="button about-page__header_button" to="offer">
+              <div>Публічна оферта</div>
+            </Link>
+            <Link className="button about-page__header_button" to="payment">
+              <div>Реквізити для оплати</div>
+            </Link>
+          </div>
         </div>
-      </div>
-      {/* <div className="about-page__main-text">
+        {/* <div className="about-page__main-text">
         Ми раді вітати вас у нашому центрі, що спеціалізується на навчанні
         за принципами та практикою HACCP – системою аналізу небезпек та контролю
         критичних точок. Ми пропонуємо унікальні освітні програми, розроблені
         для тих, хто прагне досконалості в галузі безпеки харчових продуктів.
       </div> */}
-      <div className="about-page__sections">
+        {/* <div className="about-page__sections">
         <div className="about-page__section">
           <div className="about-page__section_number">1</div>
           <div className="about-page__section_text">
@@ -126,13 +122,14 @@ const AboutPage = () => {
             </ul>
           </div>
         </div>
-      </div>
+      </div> */}
 
-      {/* <div className="about-page__links">
+        {/* <div className="about-page__links">
         <div className="about-page__link">Публіча оферта</div>
         <div className="about-page__link">Умови доставки</div>
         <div className="about-page__link">Умови оплати</div>
       </div> */}
+      </div>
       <Footer></Footer>
     </div>
   );

@@ -98,7 +98,7 @@ const CertificatesTable: React.FC = () => {
       <h1 className="certificate-list__header">Перевірка сертифікату</h1>
       <form className="certificate__inputs">
         <div className="input__container">
-          <div className="input_name">Серія</div>
+          <div className="input__name">Серія</div>
           <input
             placeholder="АА"
             maxLength={2}

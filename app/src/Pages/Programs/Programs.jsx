@@ -22,6 +22,7 @@ const StyledHeader = styled.h1`
   height: 200px;
   font-size: 2rem;
   background: var(--linear-gradient);
+  padding: 0px 20px;
 `;
 
 const Programs = () => {

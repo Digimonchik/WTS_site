@@ -29,6 +29,8 @@
   -webkit-user-select: none;
   touch-action: manipulation;
 
+
+
   &.test {
     max-height: 50px;
     display: flex;
@@ -37,15 +39,17 @@
     justify-content: center;
     text-align: center;
   }
+
   &.button-header {
     padding: 0px;
     padding-left: 1.4em;
     padding-right: 1.4em;
-    }
+  }
 
 
   @include for-extra-small {
     font-size: 10px;
+
     &.test {
       height: 50px;
       max-height: 50px;
@@ -53,21 +57,21 @@
       align-items: center;
       margin: 0px;
       justify-content: center;
-      text-align: center;  
+      text-align: center;
       font-size: 15px;
-      
+
     }
-  
+
     min-width: 80px;
   }
 
 }
 
 .button:hover {
-  background-color: rgba(27, 20, 60);
-  box-shadow: rgba(51, 52, 100, 0.05) 0 5px 30px, rgba(0, 0, 0, .05) 0 1px 4px;
+  // background-color: rgba(27, 20, 60);
+  // box-shadow: rgba(51, 52, 100, 0.05) 0 5px 30px, rgba(0, 0, 0, .05) 0 1px 4px;
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1.05); // slightly increase size
   transition-duration: .35s;
 }
 
@@ -94,4 +98,3 @@
     width: 150x;
   }
 }
-
