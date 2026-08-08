@@ -1,6 +1,6 @@
 import React, { useState, useContext, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { authContext, balanceContext } from '../../index';
+import { authContext } from '../../index';
 import { observer } from 'mobx-react';
 
 

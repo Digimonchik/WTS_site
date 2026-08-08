@@ -2,15 +2,19 @@ import React, { useContext, useEffect } from "react";
 import Footer from "../Main/Components/Footer/Footer";
 import Header from "../Main/Components/Header/Header";
 import { Link, useNavigate } from "react-router-dom";
-import { authContext, balanceContext } from "../..";
+import { authContext } from "../..";
+import { useDispatch, useSelector } from "react-redux";
+import { setBalance, updateBalance } from "../../store/ReduxStore/balanceSlice";
 import { observer } from "mobx-react";
 import CreatePDF from "../CreatePDF/CreatePDF";
 import usePDF from "@react-pdf/renderer";
 import TestPDFHook from "../CreatePDF/TestPDFHook";
 
 const Cabinet = () => {
-  const { balanceStore } = useContext(balanceContext);
   const { authStore } = useContext(authContext);
+
+  const dispatch = useDispatch();
+  const balance = useSelector((state) => state.balance.balance);
 
   const navigate = useNavigate();
 
@@ -18,9 +22,9 @@ const Cabinet = () => {
 
   const ChangeBalance = () => {
     const newBalance = prompt("сумма", 0);
-    balanceStore.setBalance(newBalance);
+    dispatch(setBalance(newBalance));
     const id = localStorage.getItem("user");
-    balanceStore.updateBalance(id, newBalance);
+    dispatch(updateBalance({ id, balance: newBalance }));
   };
 
   console.log(localStorage.getItem("token"));
@@ -58,7 +62,7 @@ const Cabinet = () => {
         </div>
         <div className="cabinet__balance">
           <span className="cabinet__balance_header">
-            Ваш Баланс: {balanceStore.balance}
+            Ваш Баланс: {balance}
           </span>{" "}
         </div>
         <div className="cabinet__sertificates">

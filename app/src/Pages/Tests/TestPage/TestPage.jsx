@@ -2,10 +2,11 @@ import React, { useState, useEffect, useContext, useDebugValue } from "react";
 import { useParams } from "react-router";
 import { Link } from "react-router-dom";
 import TestForm from "./TestForm";
-import { authContext, balanceContext } from "../../../index";
+import { authContext } from "../../../index";
 import { useDispatch, useSelector } from "react-redux";
 import { toJS } from "mobx";
 import { selectTest, setTestUser } from "../../../store/ReduxStore/testsSlice";
+import { updateBalance } from "../../../store/ReduxStore/balanceSlice";
 import { observer } from "mobx-react";
 import Header from "../../Main/Components/Header/Header";
 import Footer from "../../Main/Components/Footer/Footer";
@@ -19,10 +20,10 @@ const TestPage = () => {
   const id = useParams();
 
   const { authStore } = useContext(authContext);
-  const { balanceStore } = useContext(balanceContext);
 
   const dispatch = useDispatch();
   const testObj = useSelector((state) => state.tests.testObj);
+  const balance = useSelector((state) => state.balance.balance);
 
   const handleWarning = () => {
     alert('функція ще у розробці')
@@ -33,10 +34,10 @@ const TestPage = () => {
 
   const handleClick = () => {
      console.log(authStore.isAuth)
-    const newBalance = balanceStore.balance - testObj.price;
+    const newBalance = balance - testObj.price;
     if (newBalance > 999999999999) {
       const id = localStorage.getItem("user");
-      balanceStore.updateBalance(id, newBalance);
+      dispatch(updateBalance({ id, balance: newBalance }));
       setBought(!isBought);
     } else alert("функція ще у розробці");
   };

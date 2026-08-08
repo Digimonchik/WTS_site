@@ -14,7 +14,9 @@ import TestPage from "./Pages/Tests/TestPage/TestPage";
 import CoursePage from "./Pages/Courses/CoursePage/CoursePage";
 import Cabinet from "./Pages/Cabinet/Cabinet";
 import AboutPage from "./Pages/About/AboutPage";
-import { authContext, balanceContext } from ".";
+import { authContext } from ".";
+import { useDispatch } from "react-redux";
+import { fetchBalance } from "./store/ReduxStore/balanceSlice";
 import PDFPage from "./Pages/CreatePDF/PDFPage";
 import ArticleOne from "./Pages/Articles/Pages/ArticleOne";
 import ArticleTwo from "./Pages/Articles/Pages/ArticleTwo";
@@ -28,12 +30,12 @@ import AddCertificatePage from "./Pages/AddCertificate/AddCertificatePage";
 
 function App() {
   const { authStore } = useContext(authContext);
-  const { balanceStore } = useContext(balanceContext);
+  const dispatch = useDispatch();
 
   useEffect(() => {
     if (localStorage.getItem("token")) {
       const id = localStorage.getItem("user");
-      balanceStore.getBalance(id);
+      dispatch(fetchBalance(id));
       authStore.checkAuth();
       authStore.setLoading(false);
     } else {

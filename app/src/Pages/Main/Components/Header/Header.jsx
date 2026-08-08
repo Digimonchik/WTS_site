@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useContext } from "react";
 import { Link } from "react-router-dom";
 import PopupForm from "../../../../CommonComponents/PopupForm/PopupForm";
-import { authContext, balanceContext } from "../../../../index";
+import { authContext } from "../../../../index";
+import { useSelector } from "react-redux";
 import { observer } from "mobx-react";
 import LoginForm from "../../../Login/LoginForm";
 import Cookies from "js-cookie";
@@ -13,7 +14,7 @@ function Header() {
   const [isOpen, setOpen] = useState(false);
 
   const { authStore } = useContext(authContext);
-  const { balanceStore } = useContext(balanceContext);
+  const balance = useSelector((state) => state.balance.balance);
 
   useEffect(() => setUser(authStore.user), [authStore.user]);
 
@@ -74,7 +75,7 @@ function Header() {
       {isOpen && <PopupMenu></PopupMenu>}
       {authStore.isAuth && (
         <div className="header__auth_balance">
-          Ваш баланс: {balanceStore.balance}
+          Ваш баланс: {balance}
         </div>
       )}
 

@@ -7,7 +7,6 @@ import { Provider } from "mobx-react";
 import { store } from "./store/ReduxStore";
 import { Provider as ReduxProvider } from "react-redux";
 import AuthStore from "./store/authStorage";
-import BalanceStore from "./store/balanceStorage";
 import "./index.scss";
 import { BrowserRouter } from "react-router-dom";
 
@@ -25,12 +24,10 @@ const root = ReactDOM.createRoot(document.getElementById("root"));
 
 export const authStore = new AuthStore();
 export const authContext = createContext({ authStore });
-export const balanceStore = new BalanceStore();
-export const balanceContext = createContext({ balanceStore });
 
 root.render(
   <ReduxProvider store={store}>
-    <Provider value={{ authStore, balanceStore }}>
+    <Provider value={{ authStore }}>
       <BrowserRouter>
         <Wrapper>
           <App />
