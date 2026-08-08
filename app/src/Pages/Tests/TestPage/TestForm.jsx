@@ -1,6 +1,8 @@
 import React, { useState, useContext} from 'react';
-import {testsContext, authContext, balanceContext} from '../../../index';
+import {authContext, balanceContext} from '../../../index';
 import { useParams, useNavigate} from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import { createCertificate } from '../../../store/ReduxStore/testsSlice';
 import { observer } from 'mobx-react';
 
 
@@ -10,10 +12,11 @@ const TestForm = () => {
 
   const id = useParams
   const {authStore} = useContext(authContext)
-  const {testsStore} = useContext(testsContext);
   const {balanceStore} = useContext(balanceContext)
 
-  const questions = testsStore.testArray;
+  const dispatch = useDispatch();
+  const questions = useSelector((state) => state.tests.testArray);
+  const testObj = useSelector((state) => state.tests.testObj);
 
   const navigate = useNavigate()
 
@@ -28,7 +31,7 @@ const TestForm = () => {
     setUserAnswers(newAnswers);
   };
   const handleSave = () => {
-  testsStore.createCertificate(authStore.user.id);
+  dispatch(createCertificate(authStore.user.id));
   navigate('/cabinet')
   }
 
@@ -47,7 +50,7 @@ const TestForm = () => {
   };;
 
   const handleRestart = () => {
-    const newBalance = balanceStore.balance - testsStore.testObj.price
+    const newBalance = balanceStore.balance - testObj.price
     const id = localStorage.getItem('user')
     if (newBalance > 0 )
     {

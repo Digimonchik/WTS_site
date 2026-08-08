@@ -2,7 +2,10 @@ import React, { useState, useEffect, useContext, useDebugValue } from "react";
 import { useParams } from "react-router";
 import { Link } from "react-router-dom";
 import TestForm from "./TestForm";
-import { testsContext, authContext, balanceContext } from "../../../index";
+import { authContext, balanceContext } from "../../../index";
+import { useDispatch, useSelector } from "react-redux";
+import { toJS } from "mobx";
+import { selectTest, setTestUser } from "../../../store/ReduxStore/testsSlice";
 import { observer } from "mobx-react";
 import Header from "../../Main/Components/Header/Header";
 import Footer from "../../Main/Components/Footer/Footer";
@@ -16,8 +19,10 @@ const TestPage = () => {
   const id = useParams();
 
   const { authStore } = useContext(authContext);
-  const { testsStore } = useContext(testsContext);
   const { balanceStore } = useContext(balanceContext);
+
+  const dispatch = useDispatch();
+  const testObj = useSelector((state) => state.tests.testObj);
 
   const handleWarning = () => {
     alert('функція ще у розробці')
@@ -28,7 +33,7 @@ const TestPage = () => {
 
   const handleClick = () => {
      console.log(authStore.isAuth)
-    const newBalance = balanceStore.balance - testsStore.testObj.price;
+    const newBalance = balanceStore.balance - testObj.price;
     if (newBalance > 999999999999) {
       const id = localStorage.getItem("user");
       balanceStore.updateBalance(id, newBalance);
@@ -37,8 +42,11 @@ const TestPage = () => {
   };
 
   useEffect(() => {
-    testsStore.setUser(authStore.userInfo);
-    testsStore.setArray(id.id);
+    // authStore пока на MobX: в Redux нельзя класть observable — RTK
+    // морозит состояние, а MobX это запрещает. toJS уйдёт вместе
+    // с authStore на последнем шаге миграции.
+    dispatch(setTestUser(toJS(authStore.userInfo)));
+    dispatch(selectTest(id.id));
     if(localStorage.getItem('isBought') != null && id.id == localStorage.getItem('isBought')[0])
     {setBought(true)}
   }, [authStore.userInfo]);
@@ -54,10 +62,10 @@ const TestPage = () => {
           <div className="testPage__header_container">
           
             <div className="testPage__header_text">
-              {testsStore.testObj.testName}
+              {testObj.testName}
             </div>
             <div className="testPage__header_description">
-              {testsStore.testObj.testDescription}
+              {testObj.testDescription}
             </div>
             {/* {authStore.isAuth ? (
               <button className="testPage__button" onClick={() => handleClick()}>
@@ -80,13 +88,13 @@ const TestPage = () => {
           </div>
           <div className="testPage__cards">
             <div className="testPage__card">
-              Орієнтовний час на прохоження: {testsStore.testObj.time}
+              Орієнтовний час на прохоження: {testObj.time}
             </div>
             <div className="testPage__card">
-              Вартість: {testsStore.testObj.price} грн.
+              Вартість: {testObj.price} грн.
             </div>
             <div className="testPage__card">
-              Рівень необхідних знань: {testsStore.testObj.level}
+              Рівень необхідних знань: {testObj.level}
             </div>
           </div>
         </div>
@@ -95,12 +103,12 @@ const TestPage = () => {
       {!isBought && (
         <div className="testPage__warning_container">
           <div>
-            {testsStore.testObj.articleLink && (
+            {testObj.articleLink && (
               <div className="testPage__warning_link">
                 Перед проходженням тесту радимо ознайомитись з матеріалами по
                 темі <Link
                   style={{ color: "blue" }}
-                  to={`${testsStore.testObj.articleLink}`}
+                  to={`${testObj.articleLink}`}
                 >за посиланням</Link>
               </div>
             )}
