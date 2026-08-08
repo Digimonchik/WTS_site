@@ -8,7 +8,6 @@ import { store } from "./store/ReduxStore";
 import { Provider as ReduxProvider } from "react-redux";
 import AuthStore from "./store/authStorage";
 import BalanceStore from "./store/balanceStorage";
-import MailStore from "./store/mailStorage";
 import TestsStore from "./store/testsStorage";
 import "./index.scss";
 import { BrowserRouter } from "react-router-dom";
@@ -29,14 +28,12 @@ export const authStore = new AuthStore();
 export const authContext = createContext({ authStore });
 export const balanceStore = new BalanceStore();
 export const balanceContext = createContext({ balanceStore });
-export const mailStore = new MailStore();
-export const mailContext = createContext({ mailStore });
 export const testsStore = new TestsStore();
 export const testsContext = createContext({ testsStore });
 
 root.render(
   <ReduxProvider store={store}>
-    <Provider value={{ authStore, mailStore, testsStore, balanceStore }}>
+    <Provider value={{ authStore, testsStore, balanceStore }}>
       <BrowserRouter>
         <Wrapper>
           <App />

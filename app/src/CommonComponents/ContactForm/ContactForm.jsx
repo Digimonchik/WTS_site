@@ -1,6 +1,7 @@
-import React, { useState, useContext } from "react";
+import React, { useState } from "react";
 import { useParams } from "react-router-dom";
-import { mailContext } from "../../index";
+import { useDispatch } from "react-redux";
+import { sendMail } from "../../store/ReduxStore/mailSlice";
 import { CoursesArray } from "../../Arrays/CoursesArray";
 
 const ContactForm = ({ closePopup }) => {
@@ -19,7 +20,7 @@ const ContactForm = ({ closePopup }) => {
     phone: "+38",
   });
 
-  const { mailStore } = useContext(mailContext);
+  const dispatch = useDispatch();
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -28,7 +29,7 @@ const ContactForm = ({ closePopup }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const response = mailStore.sendMail(formData);
+    dispatch(sendMail(formData));
     checkSent(!isSent);
     setTimeout(() => {
       checkSent();
