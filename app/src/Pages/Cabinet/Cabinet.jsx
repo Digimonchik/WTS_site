@@ -68,8 +68,8 @@ const Cabinet = () => {
         <div className="cabinet__sertificates">
           <h1> Ваші сертифікати</h1>
           <ul className="cabinet__sertificates_container">
-            {testsDone.map((el) => (
-              <li className="cabinet__sertificate">
+            {testsDone.map((el, index) => (
+              <li className="cabinet__sertificate" key={index}>
                 <div className="cabinet__sertificate_name">
                   Назва: {el.testName}
                 </div>

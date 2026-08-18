@@ -151,6 +151,7 @@ const CertificatesTable: React.FC = () => {
       <div className="certificate-list__table">
         {certificate.map((el) => (
           <CertificateItem
+            key={el.id}
             id={el.id}
             name={el.name}
             number={el.number}

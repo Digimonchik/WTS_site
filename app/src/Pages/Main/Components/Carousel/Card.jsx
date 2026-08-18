@@ -40,7 +40,7 @@ const Card = ({ courseObj }) => {
         </div>
         <ul className="carousel-card__description_container">
           {Object.keys(program).map((key) => (
-            <li className="carousel-card__description_section">
+            <li className="carousel-card__description_section" key={key}>
               {program[key].title}
             </li>
           ))}

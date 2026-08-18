@@ -15,7 +15,7 @@ const Course = ({ courseObj }) => {
         <div className="course__description">{description}</div>
         <ul className="course__description_sections">
           {Object.keys(program).map((key) => (
-            <li className="course__description_section">
+            <li className="course__description_section" key={key}>
               {program[key].title}
             </li>
           ))}

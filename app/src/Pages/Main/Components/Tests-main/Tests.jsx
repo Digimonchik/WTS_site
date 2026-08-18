@@ -8,7 +8,7 @@ const Tests = () => {
       <div className="tests-main__header">Онлайн тестування</div>
       <div className="tests-main__container">
         {TestsArray.map((el) => (
-          <div className="tests-main__block">
+          <div className="tests-main__block" key={el.testId}>
             <h2 className="tests-main__block_header">{el.testName}</h2>
             <div className="tests-main__block_description">
               {el.testDescription}
