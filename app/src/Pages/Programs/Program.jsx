@@ -1,7 +1,7 @@
 import React from "react";
 import styled from "styled-components";
 
-const StyledContainer = styled.a`
+const StyledContainer = styled.div`
   min-width: 330px;
   max-width: 500px;
   min-height: 250px;
@@ -22,11 +22,9 @@ const StyledContainer = styled.a`
 
 const Program = ({ program, header, description }) => {
   return (
-    <StyledContainer href={program}>
+    <StyledContainer>
       <h3 className="program__header">{header}</h3>
-      {/* <div className='program__description'>{description}</div> */}
       <a className="program__button" href={program}>
-        {" "}
         Переглянути
       </a>
     </StyledContainer>
