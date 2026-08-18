@@ -44,7 +44,7 @@ const TestPage = () => {
     dispatch(selectTest(id.id));
     if(localStorage.getItem('isBought') != null && id.id == localStorage.getItem('isBought')[0])
     {setBought(true)}
-  }, [userInfo]);
+  }, [userInfo, id.id, dispatch]);
 
   return (
     <div className="testPage">
