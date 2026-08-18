@@ -19,9 +19,6 @@ const initialState: MailState = {
   error: null,
 };
 
-// Заменяет MailStore из store/mailStorage.jsx. У того стора не было
-// собственного состояния — только метод-обёртка над MailService,
-// а результат отправки нигде не отслеживался.
 export const sendMail = createAsyncThunk<
   void,
   MailFormData,

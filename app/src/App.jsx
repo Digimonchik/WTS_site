@@ -1,10 +1,9 @@
-import React, { useEffect, useContext } from "react";
+import React, { useEffect } from "react";
 
 import Main from "./Pages/Main/Components/Main/Main";
 import { Route, Routes } from "react-router";
 import Courses from "./Pages/Courses/Courses";
 // import PDFViewer from './CommonComponents/PDFViewer/PDFViewer';
-import { observer } from "mobx-react";
 import Articles from "./Pages/Articles/Articles";
 import Tests from "./Pages/Tests/Tests";
 import LoginForm from "./Pages/Login/LoginForm";
@@ -14,9 +13,9 @@ import TestPage from "./Pages/Tests/TestPage/TestPage";
 import CoursePage from "./Pages/Courses/CoursePage/CoursePage";
 import Cabinet from "./Pages/Cabinet/Cabinet";
 import AboutPage from "./Pages/About/AboutPage";
-import { authContext } from ".";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { fetchBalance } from "./store/ReduxStore/balanceSlice";
+import { checkAuth, setLoading } from "./store/ReduxStore/authSlice";
 import PDFPage from "./Pages/CreatePDF/PDFPage";
 import ArticleOne from "./Pages/Articles/Pages/ArticleOne";
 import ArticleTwo from "./Pages/Articles/Pages/ArticleTwo";
@@ -29,31 +28,24 @@ import Payment from "./Pages/About/Components/Payment/Payment";
 import AddCertificatePage from "./Pages/AddCertificate/AddCertificatePage";
 
 function App() {
-  const { authStore } = useContext(authContext);
   const dispatch = useDispatch();
+  const isAuth = useSelector((state) => state.auth.isAuth);
+  const isLoading = useSelector((state) => state.auth.isLoading);
 
   useEffect(() => {
     if (localStorage.getItem("token")) {
       const id = localStorage.getItem("user");
       dispatch(fetchBalance(id));
-      authStore.checkAuth();
-      authStore.setLoading(false);
+      dispatch(checkAuth());
+      dispatch(setLoading(false));
     } else {
-      authStore.setLoading(false);
+      dispatch(setLoading(false));
     }
-  }, [authStore.isAuth]);
-
-  // useEffect(() => {
-  //   if (authStore.isAuth) {
-  //   const id = localStorage.getItem('user')
-  //   balanceStore.getBalance(id)
-  //   }
-  //   return
-  // },[])
+  }, [isAuth]);
 
   return (
     <div className="page">
-      {authStore.isLoading ? (
+      {isLoading ? (
         <div className="loading">загрузка...</div>
       ) : (
         <Routes>
@@ -92,4 +84,4 @@ function App() {
   );
 }
 
-export default observer(App);
+export default App;

@@ -1,9 +1,8 @@
-import React, { useState, useEffect, useContext } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import PopupForm from "../../../../CommonComponents/PopupForm/PopupForm";
-import { authContext } from "../../../../index";
-import { useSelector } from "react-redux";
-import { observer } from "mobx-react";
+import { useDispatch, useSelector } from "react-redux";
+import { logout, setAuth, setUser as setAuthUser } from "../../../../store/ReduxStore/authSlice";
 import LoginForm from "../../../Login/LoginForm";
 import Cookies from "js-cookie";
 import PopupMenu from "../../../../CommonComponents/PopupMenu/PopupMenu";
@@ -13,19 +12,21 @@ function Header() {
   const [user, setUser] = useState("");
   const [isOpen, setOpen] = useState(false);
 
-  const { authStore } = useContext(authContext);
+  const dispatch = useDispatch();
   const balance = useSelector((state) => state.balance.balance);
+  const isAuth = useSelector((state) => state.auth.isAuth);
+  const authUser = useSelector((state) => state.auth.user);
 
-  useEffect(() => setUser(authStore.user), [authStore.user]);
+  useEffect(() => setUser(authUser), [authUser]);
 
   const handleLogout = () => {
     Cookies.remove("refreshToken");
     setHidden("none");
     localStorage.removeItem("user");
     localStorage.removeItem("token");
-    authStore.logout();
-    authStore.setAuth(false);
-    authStore.setUser({});
+    dispatch(logout());
+    dispatch(setAuth(false));
+    dispatch(setAuthUser({}));
   };
 
   const HandleClick = () => {
@@ -35,7 +36,7 @@ function Header() {
 
   return (
     <header className="header">
-      {!authStore.isAuth && (
+      {!isAuth && (
         <div
           style={{
             display: isHidden,
@@ -73,13 +74,13 @@ function Header() {
         ☰
       </div>
       {isOpen && <PopupMenu></PopupMenu>}
-      {authStore.isAuth && (
+      {isAuth && (
         <div className="header__auth_balance">
           Ваш баланс: {balance}
         </div>
       )}
 
-      {!authStore.isAuth && (
+      {!isAuth && (
         <div className="header__auth__buttons">
           <button
             className="button-header button"
@@ -99,7 +100,7 @@ function Header() {
           </Link>
         </div>
       )}
-      {authStore.isAuth && (
+      {isAuth && (
         <div className="header__auth__buttons">
           <Link className="button button-header" to="/cabinet">
             Особистий кабінет
@@ -113,4 +114,4 @@ function Header() {
   );
 }
 
-export default observer(Header);
+export default Header;

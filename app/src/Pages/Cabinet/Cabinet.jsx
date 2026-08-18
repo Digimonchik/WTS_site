@@ -1,24 +1,24 @@
-import React, { useContext, useEffect } from "react";
+import React, { useEffect } from "react";
 import Footer from "../Main/Components/Footer/Footer";
 import Header from "../Main/Components/Header/Header";
 import { Link, useNavigate } from "react-router-dom";
-import { authContext } from "../..";
 import { useDispatch, useSelector } from "react-redux";
 import { setBalance, updateBalance } from "../../store/ReduxStore/balanceSlice";
-import { observer } from "mobx-react";
 import CreatePDF from "../CreatePDF/CreatePDF";
 import usePDF from "@react-pdf/renderer";
 import TestPDFHook from "../CreatePDF/TestPDFHook";
 
 const Cabinet = () => {
-  const { authStore } = useContext(authContext);
-
   const dispatch = useDispatch();
   const balance = useSelector((state) => state.balance.balance);
+  const isAuth = useSelector((state) => state.auth.isAuth);
+  const role = useSelector((state) => state.auth.role);
+  const userInfo = useSelector((state) => state.auth.userInfo);
+  const testsDone = useSelector((state) => state.auth.testsDone);
 
   const navigate = useNavigate();
 
-  const { firstName, lastName, patronymic, email } = authStore.userInfo;
+  const { firstName, lastName, patronymic, email } = userInfo;
 
   const ChangeBalance = () => {
     const newBalance = prompt("сумма", 0);
@@ -30,15 +30,15 @@ const Cabinet = () => {
   console.log(localStorage.getItem("token"));
 
   useEffect(() => {
-    if (authStore.isAuth === false) {
+    if (isAuth === false) {
       navigate("/");
     }
-  }, [authStore.isAuth]);
+  }, [isAuth]);
 
   return (
     <div className="cabinet">
       <Header></Header>
-      {authStore.role === "admin" && (
+      {role === "admin" && (
         <Link
           to={"/certificates/add"}
           className="button"
@@ -68,7 +68,7 @@ const Cabinet = () => {
         <div className="cabinet__sertificates">
           <h1> Ваші сертифікати</h1>
           <ul className="cabinet__sertificates_container">
-            {authStore.testsDone.map((el) => (
+            {testsDone.map((el) => (
               <li className="cabinet__sertificate">
                 <div className="cabinet__sertificate_name">
                   Назва: {el.testName}
@@ -91,4 +91,4 @@ const Cabinet = () => {
   );
 };
 
-export default observer(Cabinet);
+export default Cabinet;

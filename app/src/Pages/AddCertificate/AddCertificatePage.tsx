@@ -4,13 +4,11 @@ import Footer from "../Main/Components/Footer/Footer";
 import Modal from "../../CommonComponents/Modals/Modal_certificate/Modal";
 import okImage from "./ok.jpg";
 import { useDispatch, useSelector } from "react-redux";
-import { useContext } from "react";
 import {
   addCertificate,
   fetchCertificates,
 } from "../../store/ReduxStore/certificatesSlice";
-import { authContext } from "../..";
-import type { AppDispatch } from "../../store/ReduxStore";
+import type { AppDispatch, RootState } from "../../store/ReduxStore";
 import EditCertificatePage from "./EditCertificate";
 import { useNavigate } from "react-router-dom";
 
@@ -48,14 +46,14 @@ const AddCertificatePage: React.FC = () => {
 
 
 
-  const { authStore } = useContext(authContext);
+  const isAuth = useSelector((state: RootState) => state.auth.isAuth);
   const navigate = useNavigate()
   useEffect(() => {
 
-    if (authStore.isAuth === false) {
+    if (isAuth === false) {
       navigate("/");
     }
-  }, [authStore.isAuth]);
+  }, [isAuth]);
 
 
   const ModalSucces = () => {

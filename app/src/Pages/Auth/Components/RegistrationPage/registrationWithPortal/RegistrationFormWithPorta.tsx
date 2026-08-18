@@ -1,6 +1,7 @@
-import React, { useState, useContext, useEffect } from "react";
-import { authContext } from "../../../../../index";
-import { observer } from "mobx-react-lite";
+import React, { useState, useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { registration } from "../../../../../store/ReduxStore/authSlice";
+import type { AppDispatch, RootState } from "../../../../../store/ReduxStore";
 import Portal from "./Portal";
 
 interface RegistrationFormData {
@@ -29,9 +30,8 @@ const RegistrationForm: React.FC = () => {
         Partial<RegistrationFormData>
     >({});
 
-    const { authStore } = useContext(authContext);
-
-    // useEffect(() => setError(authStore.error), [authStore.error]);
+    const dispatch = useDispatch<AppDispatch>();
+    const authError = useSelector((state: RootState) => state.auth.error);
 
     // console.log(error);
 
@@ -68,9 +68,9 @@ const RegistrationForm: React.FC = () => {
             return;
         }
 
-        await authStore.registration(formData);
+        const result = await dispatch(registration(formData));
 
-        if (authStore.error.length > 0) {
+        if (registration.rejected.match(result)) {
             setHidden(!isHidden)
         }
 
@@ -91,7 +91,7 @@ const RegistrationForm: React.FC = () => {
                     <div className="error-anchor__container" onClick={handleClick}>
                         <div className="error-form">
                             <h2>Помилка реєстрації</h2>
-                            <div className="error-form__header">{authStore.error}</div>
+                            <div className="error-form__header">{authError}</div>
                         </div>
                     </div>
                 </Portal>
@@ -209,4 +209,4 @@ const RegistrationForm: React.FC = () => {
     );
 };
 
-export default observer(RegistrationForm);
+export default RegistrationForm;

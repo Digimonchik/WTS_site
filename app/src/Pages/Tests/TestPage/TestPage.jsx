@@ -1,13 +1,10 @@
-import React, { useState, useEffect, useContext, useDebugValue } from "react";
+import React, { useState, useEffect, useDebugValue } from "react";
 import { useParams } from "react-router";
 import { Link } from "react-router-dom";
 import TestForm from "./TestForm";
-import { authContext } from "../../../index";
 import { useDispatch, useSelector } from "react-redux";
-import { toJS } from "mobx";
 import { selectTest, setTestUser } from "../../../store/ReduxStore/testsSlice";
 import { updateBalance } from "../../../store/ReduxStore/balanceSlice";
-import { observer } from "mobx-react";
 import Header from "../../Main/Components/Header/Header";
 import Footer from "../../Main/Components/Footer/Footer";
 import WarningPopup from "../../../CommonComponents/WarningPopup/WarningPopup";
@@ -19,11 +16,11 @@ const TestPage = () => {
 
   const id = useParams();
 
-  const { authStore } = useContext(authContext);
-
   const dispatch = useDispatch();
   const testObj = useSelector((state) => state.tests.testObj);
   const balance = useSelector((state) => state.balance.balance);
+  const isAuth = useSelector((state) => state.auth.isAuth);
+  const userInfo = useSelector((state) => state.auth.userInfo);
 
   const handleWarning = () => {
     alert('функція ще у розробці')
@@ -33,7 +30,7 @@ const TestPage = () => {
   
 
   const handleClick = () => {
-     console.log(authStore.isAuth)
+     console.log(isAuth)
     const newBalance = balance - testObj.price;
     if (newBalance > 999999999999) {
       const id = localStorage.getItem("user");
@@ -43,14 +40,11 @@ const TestPage = () => {
   };
 
   useEffect(() => {
-    // authStore пока на MobX: в Redux нельзя класть observable — RTK
-    // морозит состояние, а MobX это запрещает. toJS уйдёт вместе
-    // с authStore на последнем шаге миграции.
-    dispatch(setTestUser(toJS(authStore.userInfo)));
+    dispatch(setTestUser(userInfo));
     dispatch(selectTest(id.id));
     if(localStorage.getItem('isBought') != null && id.id == localStorage.getItem('isBought')[0])
     {setBought(true)}
-  }, [authStore.userInfo]);
+  }, [userInfo]);
 
   return (
     <div className="testPage">
@@ -68,24 +62,9 @@ const TestPage = () => {
             <div className="testPage__header_description">
               {testObj.testDescription}
             </div>
-            {/* {authStore.isAuth ? (
-              <button className="testPage__button" onClick={() => handleClick()}>
-                Сплатити і пройти
-              </button>
-            ) : (
-              <button
-                className="testPage__button"
-                onClick={() => handleWarning()}
-              >
-                Сплатити і пройти
-              </button>
-            )} */
-            
             <button className="testPage__button" onClick={() => handleClick()}>
-                Сплатити і пройти
-              </button>
-              
-            }
+              Сплатити і пройти
+            </button>
           </div>
           <div className="testPage__cards">
             <div className="testPage__card">
@@ -149,4 +128,4 @@ const TestPage = () => {
   );
 };
 
-export default observer(TestPage);
+export default TestPage;

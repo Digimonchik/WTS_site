@@ -1,7 +1,6 @@
-import React, {useContext} from 'react';
+import React from 'react';
 import sertificate from './sertificate.jpg';
 import stamp from './stamp.png';
-import { authContext } from '../..';
 import { Page, Text, View, Document, Image, StyleSheet, usePDF } from '@react-pdf/renderer';
 import { Font } from '@react-pdf/renderer';
 

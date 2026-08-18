@@ -1,12 +1,10 @@
-import React, { createContext } from "react";
+import React from "react";
 import { useLocation } from "react-router-dom";
 import { useLayoutEffect } from "react";
 import ReactDOM from "react-dom/client";
 import App from "./App";
-import { Provider } from "mobx-react";
 import { store } from "./store/ReduxStore";
 import { Provider as ReduxProvider } from "react-redux";
-import AuthStore from "./store/authStorage";
 import "./index.scss";
 import { BrowserRouter } from "react-router-dom";
 
@@ -22,17 +20,12 @@ const Wrapper = ({ children }) => {
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 
-export const authStore = new AuthStore();
-export const authContext = createContext({ authStore });
-
 root.render(
   <ReduxProvider store={store}>
-    <Provider value={{ authStore }}>
-      <BrowserRouter>
-        <Wrapper>
-          <App />
-        </Wrapper>
-      </BrowserRouter>
-    </Provider>
+    <BrowserRouter>
+      <Wrapper>
+        <App />
+      </Wrapper>
+    </BrowserRouter>
   </ReduxProvider>
 );

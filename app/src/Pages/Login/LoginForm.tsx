@@ -1,7 +1,8 @@
-import React, { useState, useContext, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { authContext } from '../../index';
-import { observer } from 'mobx-react';
+import { useDispatch, useSelector } from 'react-redux';
+import { login } from '../../store/ReduxStore/authSlice';
+import type { AppDispatch, RootState } from '../../store/ReduxStore';
 
 
 
@@ -22,16 +23,17 @@ const LoginForm: React.FC = () => {
     checked: false
   });
 
-  const { authStore } = useContext(authContext)
+  const dispatch = useDispatch<AppDispatch>()
+  const authError = useSelector((state: RootState) => state.auth.error)
 
-  useEffect(() => setError(authStore.error), [authStore.error])
+  useEffect(() => setError(authError), [authError])
 
 
 
 
   const handleLogin = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    authStore.login(formData.login, formData.password);
+    dispatch(login({ login: formData.login, password: formData.password }));
 
 
   };
@@ -107,4 +109,4 @@ const LoginForm: React.FC = () => {
   );
 };
 
-export default observer(LoginForm)
+export default LoginForm

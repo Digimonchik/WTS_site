@@ -10,7 +10,6 @@ import {
 import type { AppDispatch } from "../../../store/ReduxStore";
 import { useDispatch } from "react-redux";
 import Modal from "../../../CommonComponents/Modals/Modal_certificate/Modal";
-import { set } from "mobx";
 // Интерфейс для описания данных сертификата
 interface Certificate {
   id: number;

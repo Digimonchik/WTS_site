@@ -2,9 +2,6 @@ import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
 import { UserService } from "../../services/UserService";
 
-// Баланс приходит числом с сервера, но Cabinet кладёт сюда строку из
-// prompt(). Тип отражает то, что происходит на самом деле, а не то,
-// как хотелось бы — привести к number можно отдельным шагом.
 type Balance = number | string | null;
 
 type BalanceState = {
@@ -19,7 +16,6 @@ const initialState: BalanceState = {
   error: null,
 };
 
-// Заменяет BalanceStore из store/balanceStorage.jsx.
 export const fetchBalance = createAsyncThunk<
   Balance,
   string | number,
@@ -27,8 +23,6 @@ export const fetchBalance = createAsyncThunk<
 >("balance/fetch", async (userId, { rejectWithValue }) => {
   try {
     const response = await UserService.getBalance(userId);
-    // getBalance отдаёт баланс телом ответа, без обёртки — так было
-    // в BalanceStore.getBalance.
     return response?.data ?? null;
   } catch (e) {
     const message =
@@ -44,7 +38,6 @@ export const updateBalance = createAsyncThunk<
 >("balance/update", async ({ id, balance }, { rejectWithValue }) => {
   try {
     const response = await UserService.updateBalance(id, balance);
-    // А updateBalance — уже в поле balance. Асимметрия унаследована от API.
     return response?.data?.balance ?? null;
   } catch (e) {
     const message =

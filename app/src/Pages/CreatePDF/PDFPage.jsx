@@ -1,16 +1,15 @@
-import React, {useContext} from 'react';
+import React from 'react';
 import CreatePDF from './CreatePDF';
-import { observer } from 'mobx-react';
+import { useSelector } from 'react-redux';
 import { PDFViewer } from '@react-pdf/renderer';
-import { authContext } from '../..';
 
 const PDFPage = () => {
 
 
 
-    const {authStore} = useContext(authContext)
+    const testsDone = useSelector((state) => state.auth.testsDone)
 
-    const test = authStore.testsDone[0]
+    const test = testsDone[0]
   
     // console.log(test)
 
@@ -25,4 +24,4 @@ const PDFPage = () => {
     );
 };
 
-export default observer(PDFPage);
+export default PDFPage;

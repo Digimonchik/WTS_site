@@ -5,8 +5,6 @@ export default defineConfig({
   plugins: [react()],
 
   server: {
-    // CRA поднимался на 3000 — сохраняем порт, чтобы не ломать привычки
-    // и настройки CORS на бекенде.
     port: 3000,
   },
 

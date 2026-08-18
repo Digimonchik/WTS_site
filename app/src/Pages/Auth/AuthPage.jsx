@@ -1,20 +1,19 @@
-import React, {useContext} from 'react';
+import React from 'react';
 import Footer from '../Main/Components/Footer/Footer';
 import Header from '../Main/Components/Header/Header';
 import { Outlet, useNavigate } from 'react-router-dom';
-import { authContext } from '../..';
-import { observer } from 'mobx-react';
+import { useSelector } from 'react-redux';
 
 
 
 const AuthPage = () => {
 
 
-const {authStore} = useContext(authContext)
+const isAuth = useSelector((state) => state.auth.isAuth)
 
 const navigate = useNavigate()
 
-if(authStore.isAuth) {navigate('/')};
+if(isAuth) {navigate('/')};
 
     
     return (
@@ -28,4 +27,4 @@ if(authStore.isAuth) {navigate('/')};
     );
 };
 
-export default observer(AuthPage);
+export default AuthPage;

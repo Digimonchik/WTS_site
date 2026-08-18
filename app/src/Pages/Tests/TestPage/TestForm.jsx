@@ -1,10 +1,8 @@
-import React, { useState, useContext} from 'react';
-import {authContext} from '../../../index';
+import React, { useState } from 'react';
 import { useParams, useNavigate} from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { createCertificate } from '../../../store/ReduxStore/testsSlice';
 import { updateBalance } from '../../../store/ReduxStore/balanceSlice';
-import { observer } from 'mobx-react';
 
 
 
@@ -12,12 +10,11 @@ import { observer } from 'mobx-react';
 const TestForm = () => {
 
   const id = useParams
-  const {authStore} = useContext(authContext)
-
   const dispatch = useDispatch();
   const questions = useSelector((state) => state.tests.testArray);
   const testObj = useSelector((state) => state.tests.testObj);
   const balance = useSelector((state) => state.balance.balance);
+  const authUser = useSelector((state) => state.auth.user);
 
   const navigate = useNavigate()
 
@@ -32,7 +29,7 @@ const TestForm = () => {
     setUserAnswers(newAnswers);
   };
   const handleSave = () => {
-  dispatch(createCertificate(authStore.user.id));
+  dispatch(createCertificate(authUser.id));
   navigate('/cabinet')
   }
 
@@ -111,4 +108,4 @@ const TestForm = () => {
   );
 };
 
-export default observer(TestForm);
+export default TestForm;
