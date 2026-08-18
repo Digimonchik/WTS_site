@@ -10,8 +10,14 @@ const PDFPage = () => {
     const testsDone = useSelector((state) => state.auth.testsDone)
 
     const test = testsDone[0]
-  
-    // console.log(test)
+
+    if (!test) {
+        return (
+            <div className="pdf__empty">
+                У вас поки немає сертифікатів.
+            </div>
+        );
+    }
 
     return (
     <div>
