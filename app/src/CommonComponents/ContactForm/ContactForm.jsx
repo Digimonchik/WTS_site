@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { useParams } from "react-router-dom";
-import { useDispatch } from "react-redux";
-import { sendMail } from "../../store/ReduxStore/mailSlice";
+import { MailService } from "../../services/MailService";
 import { CoursesArray } from "../../Arrays/CoursesArray";
 
 const ContactForm = ({ closePopup }) => {
@@ -20,8 +19,6 @@ const ContactForm = ({ closePopup }) => {
     phone: "+38",
   });
 
-  const dispatch = useDispatch();
-
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prevData) => ({ ...prevData, [name]: value }));
@@ -29,7 +26,9 @@ const ContactForm = ({ closePopup }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    dispatch(sendMail(formData));
+    MailService.sendMail(formData).catch((e) =>
+      console.error("Не вдалося надіслати заявку", e)
+    );
     checkSent(!isSent);
     setTimeout(() => {
       checkSent();

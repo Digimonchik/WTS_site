@@ -3,12 +3,7 @@ import "./certificates.scss";
 import CertificateItem from "./CertificateItem";
 import { CertificatesArray } from "./CertificatesArray";
 import ErrorPopup from "./ErrorPopup";
-import {
-  addCertificate,
-  fetchCertificates,
-} from "../../../store/ReduxStore/certificatesSlice";
-import type { AppDispatch } from "../../../store/ReduxStore";
-import { useDispatch } from "react-redux";
+import { CertificatesService } from "../../../services/CertificatesService";
 import Modal from "../../../CommonComponents/Modals/Modal_certificate/Modal";
 // Интерфейс для описания данных сертификата
 interface Certificate {
@@ -36,18 +31,14 @@ const CertificatesTable: React.FC = () => {
   //   console.log(seria);
   // }, [seria]);
 
-  const dispatch = useDispatch<AppDispatch>();
-
-
   const FindCertificate = async (event: any) => {
     console.log("отправлено");
 
     event.preventDefault();
 
-    const certificates = await dispatch(fetchCertificates());
-    if (certificates.meta.requestStatus === "fulfilled") {
+    try {
+      const data = (await CertificatesService.getAll()) as Certificate[];
       console.log("сертификаты загружены");
-      const data = certificates.payload as Certificate[];
       console.log(data)
       setInitialCertificates(data);
       console.log(initialCertificates)
@@ -66,10 +57,8 @@ const CertificatesTable: React.FC = () => {
 
         setError(true);
       }
-    }
-    if (certificates.meta.requestStatus === "rejected") {
+    } catch {
       alert("Ошибка загрузки сертификатов");
-
     }
 
 

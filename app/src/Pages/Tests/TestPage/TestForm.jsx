@@ -1,18 +1,17 @@
 import React, { useState } from 'react';
 import { useParams, useNavigate} from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { createCertificate } from '../../../store/ReduxStore/testsSlice';
+import { TestsService } from '../../../services/TestsService';
 import { updateBalance } from '../../../store/ReduxStore/balanceSlice';
 
 
 
 
-const TestForm = () => {
+const TestForm = ({ testObj, user }) => {
 
   const id = useParams
   const dispatch = useDispatch();
-  const questions = useSelector((state) => state.tests.testArray);
-  const testObj = useSelector((state) => state.tests.testObj);
+  const questions = testObj.testQuestions ?? [];
   const balance = useSelector((state) => state.balance.balance);
   const authUser = useSelector((state) => state.auth.user);
 
@@ -28,9 +27,16 @@ const TestForm = () => {
     newAnswers[currentQuestion] = answer;
     setUserAnswers(newAnswers);
   };
-  const handleSave = () => {
-  dispatch(createCertificate(authUser.id));
-  navigate('/cabinet')
+  const handleSave = async () => {
+    try {
+      await TestsService.createSertificate(authUser.id, {
+        bearer: `${user.lastName} ${user.firstName}`,
+        testName: testObj.testName,
+      });
+    } catch (e) {
+      console.error('Не вдалося створити сертифікат', e);
+    }
+    navigate('/cabinet');
   }
 
  

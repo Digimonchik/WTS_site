@@ -3,12 +3,12 @@ import Header from "../Main/Components/Header/Header";
 import Footer from "../Main/Components/Footer/Footer";
 import Modal from "../../CommonComponents/Modals/Modal_certificate/Modal";
 import okImage from "./ok.jpg";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import {
-  addCertificate,
-  fetchCertificates,
-} from "../../store/ReduxStore/certificatesSlice";
-import type { AppDispatch, RootState } from "../../store/ReduxStore";
+  CertificatesService,
+  getApiErrorMessage,
+} from "../../services/CertificatesService";
+import type { RootState } from "../../store/ReduxStore";
 import EditCertificatePage from "./EditCertificate";
 import { useNavigate } from "react-router-dom";
 
@@ -40,7 +40,6 @@ const AddCertificatePage: React.FC = () => {
   const [seria, setSeria] = useState<string>("");
   const [date, setDate] = useState<string>("");
   const [description, setDescription] = useState<string>("");
-  const dispatch = useDispatch<AppDispatch>();
   const [selectedCertificate, setSelectedCertificate] =
     useState<Certificate | null>(null);
 
@@ -67,8 +66,8 @@ const AddCertificatePage: React.FC = () => {
     const number = `${id}`;
     const certificate = { name, bearer, id, seria, number, date, description };
 
-    const resultAction = await dispatch(addCertificate(certificate));
-    if (resultAction.meta.requestStatus === "fulfilled") {
+    try {
+      await CertificatesService.add(certificate);
       setTitle("");
       setBearer("");
       setId("");
@@ -77,21 +76,17 @@ const AddCertificatePage: React.FC = () => {
       setDescription("");
       HandleGet();
       ModalSucces();
-    } else {
-      setError(resultAction.payload);
+    } catch (e) {
+      setError(getApiErrorMessage(e));
     }
   };
 
   const HandleGet = async () => {
-    const certifcates = await dispatch(fetchCertificates());
-
-    if (certifcates.meta.requestStatus === "fulfilled") {
+    try {
+      const data = (await CertificatesService.getAll()) as Certificate[];
       console.log("сертификаты загружены");
-      const data = certifcates.payload as Certificate[];
       setCertificates(data);
-    }
-    if (certifcates.meta.requestStatus === "rejected") {
-
+    } catch {
       setError("Помилка при завантаженні сертифікатів. Спробуйте ще раз.");
     }
 

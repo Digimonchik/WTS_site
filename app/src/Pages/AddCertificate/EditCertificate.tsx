@@ -3,9 +3,7 @@ import Header from "../Main/Components/Header/Header";
 import Footer from "../Main/Components/Footer/Footer";
 import Modal from "../../CommonComponents/Modals/Modal_certificate/Modal";
 import okImage from "./ok.jpg";
-import { useDispatch, useSelector } from "react-redux";
-import type { AppDispatch } from "../../store/ReduxStore";
-import { updateCertificate } from "../../store/ReduxStore/certificatesSlice";
+import { CertificatesService } from "../../services/CertificatesService";
 
 // Кастомный хук для использования dispatch с правильным типом
 
@@ -24,8 +22,6 @@ type CertificateProp = {
 
 const EditCertificatePage: React.FC<CertificateProp> = ({ certificate, onClose }) => {
 
-    const dispatch = useDispatch<AppDispatch>();
-
     const [name, setTitle] = useState<string>(certificate.name);
     const [bearer, setBearer] = useState<string>(certificate.bearer);
     const [id, setId] = useState<number | string>(certificate.id);
@@ -39,14 +35,12 @@ const EditCertificatePage: React.FC<CertificateProp> = ({ certificate, onClose }
     const HandleSubmit = async () => {
         // Приводим к строке, если это число
         const certificate = { name, bearer, id, seria, number, date, description };
-        const responce = await dispatch(updateCertificate(certificate))
-        console.log(responce)
-        if (responce.meta.requestStatus === "fulfilled") {
+        try {
+            await CertificatesService.update(certificate);
             console.log("сертифікат оновлено");
-
             onClose();
-        } else {
-            console.log("сертифікат не оновлено");
+        } catch (e) {
+            console.log("сертифікат не оновлено", e);
         }
     }
 

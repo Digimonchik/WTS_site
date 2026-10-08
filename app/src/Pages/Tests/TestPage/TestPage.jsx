@@ -1,9 +1,9 @@
-import React, { useState, useEffect, useDebugValue } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { useParams } from "react-router";
 import { Link } from "react-router-dom";
 import TestForm from "./TestForm";
 import { useDispatch, useSelector } from "react-redux";
-import { selectTest, setTestUser } from "../../../store/ReduxStore/testsSlice";
+import { TestsArray } from "../../../Arrays/TestsArray";
 import { updateBalance } from "../../../store/ReduxStore/balanceSlice";
 import Header from "../../Main/Components/Header/Header";
 import Footer from "../../Main/Components/Footer/Footer";
@@ -17,7 +17,7 @@ const TestPage = () => {
   const id = useParams();
 
   const dispatch = useDispatch();
-  const testObj = useSelector((state) => state.tests.testObj);
+  const testObj = useMemo(() => TestsArray[Number(id.id) - 1] ?? {}, [id.id]);
   const balance = useSelector((state) => state.balance.balance);
   const isAuth = useSelector((state) => state.auth.isAuth);
   const userInfo = useSelector((state) => state.auth.userInfo);
@@ -40,11 +40,9 @@ const TestPage = () => {
   };
 
   useEffect(() => {
-    dispatch(setTestUser(userInfo));
-    dispatch(selectTest(id.id));
     if(localStorage.getItem('isBought') != null && id.id == localStorage.getItem('isBought')[0])
     {setBought(true)}
-  }, [userInfo, id.id, dispatch]);
+  }, [id.id]);
 
   return (
     <div className="testPage">
@@ -122,7 +120,7 @@ const TestPage = () => {
           )}
         </div>
       )}
-      {isBought && <TestForm></TestForm>}
+      {isBought && <TestForm testObj={testObj} user={userInfo} />}
       <Footer></Footer>
     </div>
   );
