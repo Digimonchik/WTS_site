@@ -5,8 +5,6 @@ import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { setBalance, updateBalance } from "../../store/ReduxStore/balanceSlice";
 import CreatePDF from "../CreatePDF/CreatePDF";
-import usePDF from "@react-pdf/renderer";
-import TestPDFHook from "../CreatePDF/TestPDFHook";
 
 const Cabinet = () => {
   const dispatch = useDispatch();
