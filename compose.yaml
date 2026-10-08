@@ -1,0 +1,53 @@
+# Весь стек WTS на одном сервере: Caddy (HTTPS + статика фронта) -> backend -> PostgreSQL.
+# Запуск:  docker compose up -d --build
+# Перед первым запуском создайте файлы окружения со случайными секретами:
+#   cd server && npm ci && npm run init:env -- --local            (или --domain w-ts.com.ua)
+# Что в них (примеры лежат рядом: *.example):
+#   .env           (из .env.example в корне)  — адрес сайта и папка со сборкой фронта
+#   .env.backend   (из server/.env.example)    — настройки бэкенда
+#   .env.db        (из db.env.example)         — пароль и имя базы
+services:
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-http://localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      # монтируем папку, а не symlink current: Docker разворачивает symlink при старте
+      # контейнера, и новый релиз фронта не подхватился бы
+      - ${WTS_DIR:-/srv/wts}:/srv/wts:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      backend:
+        condition: service_healthy
+
+  backend:
+    build: ./server
+    restart: unless-stopped
+    env_file: .env.backend
+    depends_on:
+      db:
+        condition: service_healthy
+    # наружу не публикуется: Caddy ходит к нему по внутренней сети compose
+
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    env_file: .env.db
+    # только localhost: для разработки и для pg_dump по cron
+    ports: ["127.0.0.1:5432:5432"]
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  caddy_data:
+  caddy_config:
+  db_data:
