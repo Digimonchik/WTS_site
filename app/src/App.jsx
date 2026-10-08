@@ -1,31 +1,34 @@
-import React, { useEffect } from "react";
+import React, { useEffect, lazy, Suspense } from "react";
 
 import Main from "./Pages/Main/Components/Main/Main";
 import { Route, Routes } from "react-router";
-import Courses from "./Pages/Courses/Courses";
 // import PDFViewer from './CommonComponents/PDFViewer/PDFViewer';
-import Articles from "./Pages/Articles/Articles";
-import Tests from "./Pages/Tests/Tests";
 import LoginForm from "./Pages/Login/LoginForm";
-import AuthPage from "./Pages/Auth/AuthPage";
-import RegistrationForm from "./Pages/Auth/Components/RegistrationPage/RegistrationForm";
-import TestPage from "./Pages/Tests/TestPage/TestPage";
-import CoursePage from "./Pages/Courses/CoursePage/CoursePage";
-import Cabinet from "./Pages/Cabinet/Cabinet";
-import AboutPage from "./Pages/About/AboutPage";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchBalance } from "./store/ReduxStore/balanceSlice";
 import { checkAuth, setLoading } from "./store/ReduxStore/authSlice";
-import PDFPage from "./Pages/CreatePDF/PDFPage";
-import ArticleOne from "./Pages/Articles/Pages/ArticleOne";
-import ArticleTwo from "./Pages/Articles/Pages/ArticleTwo";
-import ArticleThree from "./Pages/Articles/Pages/ArticleThree";
-import Certificates from "./Pages/Certificates/Certificates";
-import Programs from "./Pages/Programs/Programs";
-import LegalInfo from "./Pages/About/Components/LegalInfo/LegalInfo";
-import Offer from "./Pages/About/Components/Offer/Offer";
-import Payment from "./Pages/About/Components/Payment/Payment";
-import AddCertificatePage from "./Pages/AddCertificate/AddCertificatePage";
+
+// Страницы грузятся по требованию: главная приходит в основном бандле,
+// остальные (и тяжёлый @react-pdf/renderer) — отдельными чанками.
+const Courses = lazy(() => import("./Pages/Courses/Courses"));
+const Articles = lazy(() => import("./Pages/Articles/Articles"));
+const Tests = lazy(() => import("./Pages/Tests/Tests"));
+const AuthPage = lazy(() => import("./Pages/Auth/AuthPage"));
+const RegistrationForm = lazy(() => import("./Pages/Auth/Components/RegistrationPage/RegistrationForm"));
+const TestPage = lazy(() => import("./Pages/Tests/TestPage/TestPage"));
+const CoursePage = lazy(() => import("./Pages/Courses/CoursePage/CoursePage"));
+const Cabinet = lazy(() => import("./Pages/Cabinet/Cabinet"));
+const AboutPage = lazy(() => import("./Pages/About/AboutPage"));
+const PDFPage = lazy(() => import("./Pages/CreatePDF/PDFPage"));
+const ArticleOne = lazy(() => import("./Pages/Articles/Pages/ArticleOne"));
+const ArticleTwo = lazy(() => import("./Pages/Articles/Pages/ArticleTwo"));
+const ArticleThree = lazy(() => import("./Pages/Articles/Pages/ArticleThree"));
+const Certificates = lazy(() => import("./Pages/Certificates/Certificates"));
+const Programs = lazy(() => import("./Pages/Programs/Programs"));
+const LegalInfo = lazy(() => import("./Pages/About/Components/LegalInfo/LegalInfo"));
+const Offer = lazy(() => import("./Pages/About/Components/Offer/Offer"));
+const Payment = lazy(() => import("./Pages/About/Components/Payment/Payment"));
+const AddCertificatePage = lazy(() => import("./Pages/AddCertificate/AddCertificatePage"));
 
 function App() {
   const dispatch = useDispatch();
@@ -48,6 +51,7 @@ function App() {
       {isLoading ? (
         <div className="loading">загрузка...</div>
       ) : (
+        <Suspense fallback={<div className="loading">загрузка...</div>}>
         <Routes>
           <Route exact path="/" element={<Main />} />
           <Route path="courses" element={<Courses />} />
@@ -79,6 +83,7 @@ function App() {
           <Route path="/test/:id" element={<TestPage />}></Route>
           <Route path="/course/:id" element={<CoursePage></CoursePage>}></Route>
         </Routes>
+        </Suspense>
       )}
     </div>
   );
