@@ -13,6 +13,7 @@ import { createLimiters } from "./middleware/rate-limit.js";
 import { createAuthRouter } from "./modules/auth/routes.js";
 import { createAuthService } from "./modules/auth/service.js";
 import { createCertificatesRouter } from "./modules/certificates/routes.js";
+import { createContentRouter } from "./modules/content/routes.js";
 import type { Mailer } from "./modules/mail/mailer.js";
 import { createMailRouter } from "./modules/mail/routes.js";
 import { createUsersRouter } from "./modules/users/routes.js";
@@ -57,6 +58,7 @@ export function createApp({ config, db, mailer, log }: AppDeps) {
     "/certificates",
     createCertificatesRouter({ db, auth, checkLimiter: limiters.certificateCheck }),
   );
+  api.use("/content", createContentRouter({ db, auth }));
   api.use(
     createMailRouter({ config, mailer, log, sendEmailLimiter: limiters.sendEmail }),
   );

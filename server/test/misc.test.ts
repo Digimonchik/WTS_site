@@ -1,7 +1,8 @@
+import { readdirSync } from "node:fs";
 import request from "supertest";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { loadConfig } from "../src/config.js";
-import { migrate } from "../src/db/migrate.js";
+import { defaultMigrationsDir, migrate } from "../src/db/migrate.js";
 import { createPool } from "../src/db/pool.js";
 import {
   baseEnv,
@@ -177,13 +178,19 @@ describe("конфигурация", () => {
   });
 });
 
+function listMigrationFiles() {
+  return readdirSync(defaultMigrationsDir)
+    .filter((f) => f.endsWith(".sql"))
+    .sort();
+}
+
 describe("миграции", () => {
   it("идемпотентны: повторный запуск ничего не применяет", async () => {
     const pool = createPool(TEST_DATABASE_URL);
     try {
       expect(await migrate(pool)).toEqual([]);
       const { rows } = await pool.query("select name from schema_migrations order by name");
-      expect(rows.map((r) => r.name)).toEqual(["001_init.sql"]);
+      expect(rows.map((r) => r.name)).toEqual(listMigrationFiles());
     } finally {
       await pool.end();
     }
@@ -197,7 +204,7 @@ describe("миграции", () => {
       await a.query("create schema public");
       await Promise.all([migrate(a), migrate(b)]);
       const { rows } = await a.query("select count(*)::int as n from schema_migrations");
-      expect(rows[0].n).toBe(1);
+      expect(rows[0].n).toBe(listMigrationFiles().length);
     } finally {
       await a.end();
       await b.end();
