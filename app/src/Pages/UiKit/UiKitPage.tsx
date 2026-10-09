@@ -1,6 +1,7 @@
 import Button from "../../ui/Button/Button";
 import Field from "../../ui/Field/Field";
 import CourseCard from "../../ui/CourseCard/CourseCard";
+import SiteHeader from "../../ui/SiteHeader/SiteHeader";
 
 import styles from "./UiKitPage.module.scss";
 
@@ -33,6 +34,26 @@ const ArrowIcon = () => (
     <path d="M6 14 14 6M7.5 6H14v6.5" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
+
+const UserIcon = () => (
+  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6">
+    <circle cx="10" cy="6.5" r="3.2" />
+    <path d="M3.8 17c0-3.2 2.8-5.2 6.2-5.2s6.2 2 6.2 5.2" strokeLinecap="round" />
+  </svg>
+);
+
+const MenuIcon = () => (
+  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8">
+    <path d="M3 6h14M3 10h14M3 14h14" strokeLinecap="round" />
+  </svg>
+);
+
+const NAV = [
+  { label: "Курси", href: "#", active: true },
+  { label: "Матеріали", href: "#" },
+  { label: "Сертифікати", href: "#" },
+  { label: "Про школу", href: "#" },
+];
 
 const CARDS = [
   { level: "one" as const, category: "Обладнання", title: "Особливості експлуатації і технічного сервісу технологічного обладнання харчових виробництв" },
@@ -131,6 +152,18 @@ export default function UiKitPage() {
           </div>
           <div className={styles.row}>
             <Button fullWidth>На всю ширину</Button>
+          </div>
+        </section>
+
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>Шапка сайту</h2>
+          <div className={styles.frame}>
+            <SiteHeader
+              nav={NAV}
+              accountIcon={<UserIcon />}
+              menuIcon={<MenuIcon />}
+              ctaIcon={<ArrowIcon />}
+            />
           </div>
         </section>
 

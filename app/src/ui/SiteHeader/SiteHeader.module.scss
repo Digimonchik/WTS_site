@@ -1,0 +1,133 @@
+@use "../../styles/mixins" as mx;
+@use "../../styles/breakpoints" as bp;
+
+.header {
+  background-color: var(--color-surface);
+  font-family: var(--font-sans);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  min-height: 68px;
+  padding: 12px var(--container-gutter);
+  max-width: var(--container-max);
+  margin-inline: auto;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  color: var(--color-accent);
+  text-decoration: none;
+  flex-shrink: 0;
+
+  @include mx.focus-ring;
+}
+
+.logoMark {
+  font-size: 26px;
+  line-height: 32px;
+  font-weight: var(--weight-bold);
+}
+
+.logoWord {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: var(--weight-regular);
+}
+
+.nav {
+  display: none;
+
+  @include bp.up("lg") {
+    display: block;
+  }
+}
+
+.navList {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-height-sm);
+  padding-inline: 12px;
+  border-radius: var(--radius-8);
+
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  font-weight: var(--weight-semibold);
+  color: var(--color-accent);
+  text-decoration: none;
+  white-space: nowrap;
+
+  @include mx.focus-ring;
+  @include mx.transition(background-color);
+
+  @include bp.hover-supported {
+    &:hover {
+      background-color: var(--color-surface-muted);
+    }
+  }
+}
+
+.active {
+  background-color: var(--color-surface-muted);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-20, 20px);
+  flex-shrink: 0;
+}
+
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-height-sm);
+  padding: 12px 14px;
+  border: none;
+  background: none;
+  border-radius: var(--radius-10);
+  color: var(--color-accent);
+  cursor: pointer;
+
+  @include mx.focus-ring;
+  @include mx.transition(background-color);
+
+  @include bp.hover-supported {
+    &:hover {
+      background-color: var(--color-surface-muted);
+    }
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.burger {
+  @include bp.up("lg") {
+    display: none;
+  }
+}
+
+.ctaLabel {
+  @include bp.down("sm") {
+    @include mx.visually-hidden;
+  }
+}
