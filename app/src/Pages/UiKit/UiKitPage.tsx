@@ -2,6 +2,19 @@ import Button from "../../ui/Button/Button";
 import Field from "../../ui/Field/Field";
 import CourseCard from "../../ui/CourseCard/CourseCard";
 import SiteHeader from "../../ui/SiteHeader/SiteHeader";
+import {
+  ArrowUpIcon,
+  ArrowUpRightIcon,
+  ChartIcon,
+  ChefHatIcon,
+  CutleryIcon,
+  FacebookIcon,
+  GearIcon,
+  GlobeIcon,
+  InstagramIcon,
+  PeopleIcon,
+  UserIcon,
+} from "../../assets/icons";
 
 import styles from "./UiKitPage.module.scss";
 
@@ -29,19 +42,6 @@ const TYPE = [
   { label: "Інтерфейс", size: "var(--text-ui)", leading: "var(--leading-ui)", meta: "14/20" },
 ];
 
-const ArrowIcon = () => (
-  <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6">
-    <path d="M6 14 14 6M7.5 6H14v6.5" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-
-const UserIcon = () => (
-  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6">
-    <circle cx="10" cy="6.5" r="3.2" />
-    <path d="M3.8 17c0-3.2 2.8-5.2 6.2-5.2s6.2 2 6.2 5.2" strokeLinecap="round" />
-  </svg>
-);
-
 const MenuIcon = () => (
   <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8">
     <path d="M3 6h14M3 10h14M3 14h14" strokeLinecap="round" />
@@ -56,9 +56,26 @@ const NAV = [
 ];
 
 const CARDS = [
-  { level: "one" as const, category: "Обладнання", title: "Особливості експлуатації і технічного сервісу технологічного обладнання харчових виробництв" },
-  { level: "two" as const, category: "Кухні світу", title: "Особливості кухонь народів світу" },
-  { level: "three" as const, category: "Сервіс", title: "Організація виробництва, сервісу та обслуговування в закладах ресторанного господарства" },
+  { level: "one" as const, category: "Обладнання", icon: <GearIcon />, title: "Особливості експлуатації і технічного сервісу технологічного обладнання харчових виробництв" },
+  { level: "two" as const, category: "Кухні світу", icon: <GlobeIcon />, title: "Особливості кухонь народів світу" },
+  { level: "three" as const, category: "Сервіс", icon: <PeopleIcon />, title: "Організація виробництва, сервісу та обслуговування в закладах ресторанного господарства" },
+  { level: "one" as const, category: "Кулінарія", icon: <ChefHatIcon />, title: "Технологія виробництва кулінарної продукції" },
+  { level: "two" as const, category: "Ресторанна справа", icon: <CutleryIcon />, title: "Основи ресторанної справи" },
+  { level: "three" as const, category: "Фінанси", icon: <ChartIcon />, title: "Фінансова діяльність суб’єктів господарювання" },
+];
+
+const ICONS = [
+  { name: "gear", node: <GearIcon /> },
+  { name: "globe", node: <GlobeIcon /> },
+  { name: "people", node: <PeopleIcon /> },
+  { name: "chef-hat", node: <ChefHatIcon /> },
+  { name: "cutlery", node: <CutleryIcon /> },
+  { name: "chart", node: <ChartIcon /> },
+  { name: "user", node: <UserIcon /> },
+  { name: "arrow-up-right", node: <ArrowUpRightIcon /> },
+  { name: "arrow-up", node: <ArrowUpIcon /> },
+  { name: "instagram", node: <InstagramIcon /> },
+  { name: "facebook", node: <FacebookIcon /> },
 ];
 
 const SPACE = [4, 8, 16, 24, 32, 48, 64];
@@ -156,13 +173,29 @@ export default function UiKitPage() {
         </section>
 
         <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>Іконки</h2>
+          <p className={styles.note}>
+            Лежать у src/assets/icons окремими файлами. Колір успадковується
+            від тексту, тому одна іконка працює і на світлому, і на темному.
+          </p>
+          <ul className={styles.icons}>
+            {ICONS.map((i) => (
+              <li key={i.name} className={styles.iconCell}>
+                <span className={styles.iconBox}>{i.node}</span>
+                <code className={styles.iconName}>{i.name}</code>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className={styles.section}>
           <h2 className={styles.sectionTitle}>Шапка сайту</h2>
           <div className={styles.frame}>
             <SiteHeader
               nav={NAV}
               accountIcon={<UserIcon />}
               menuIcon={<MenuIcon />}
-              ctaIcon={<ArrowIcon />}
+              ctaIcon={<ArrowUpRightIcon />}
             />
           </div>
         </section>
@@ -181,8 +214,9 @@ export default function UiKitPage() {
                 eyebrow="Підвищення кваліфікації"
                 category={c.category}
                 title={c.title}
+                icon={c.icon}
                 actionLabel="Переглянути програму"
-                actionIcon={<ArrowIcon />}
+                actionIcon={<ArrowUpRightIcon />}
               />
             ))}
           </div>

@@ -1,3 +1,4 @@
+/// <reference types="vite-plugin-svgr/client" />
 declare module "*.jpg" {
   const value: string;
   export default value;

@@ -49,6 +49,7 @@
   "devDependencies": {
     "@types/js-cookie": "^3.0.6",
     "@vitejs/plugin-react": "^5.0.4",
-    "vite": "^7.1.14"
+    "vite": "^7.1.14",
+    "vite-plugin-svgr": "^5.2.0"
   }
 }
