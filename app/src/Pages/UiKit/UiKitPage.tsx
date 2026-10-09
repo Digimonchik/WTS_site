@@ -1,4 +1,5 @@
 import Button from "../../ui/Button/Button";
+import Field from "../../ui/Field/Field";
 
 import styles from "./UiKitPage.module.scss";
 
@@ -117,6 +118,28 @@ export default function UiKitPage() {
           </div>
           <div className={styles.row}>
             <Button fullWidth>На всю ширину</Button>
+          </div>
+        </section>
+
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>Поля форм</h2>
+          <p className={styles.note}>
+            Помилки полів показуємо безпосередньо під полем. Колір не замінює
+            текст: поруч завжди є пояснення.
+          </p>
+          <div className={styles.formGrid}>
+            <Field label="Ім’я" placeholder="Ваше ім’я" />
+            <Field
+              label="Електронна пошта"
+              defaultValue="olena@"
+              error="Вкажіть коректну електронну пошту."
+            />
+            <Field
+              label="Телефон"
+              optionalText="(необов’язково)"
+              placeholder="+380 67 123 45 67"
+            />
+            <Field label="Пароль" type="password" defaultValue="secret" disabled />
           </div>
         </section>
 

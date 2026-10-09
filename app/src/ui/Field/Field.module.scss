@@ -1,0 +1,69 @@
+@use "../../styles/mixins" as mx;
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  width: 100%;
+}
+
+.label {
+  font-family: var(--font-sans);
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  font-weight: var(--weight-semibold);
+  color: var(--color-heading);
+}
+
+.optional {
+  font-weight: var(--weight-regular);
+  color: var(--color-text);
+}
+
+.control {
+  width: 100%;
+  height: var(--field-height);
+  padding: 13px 14px;
+
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: normal;
+  color: var(--color-heading);
+
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-field-border);
+  border-radius: var(--radius-10);
+
+  @include mx.focus-ring(0);
+  @include mx.transition(border-color, background-color, box-shadow);
+
+  &::placeholder {
+    color: var(--color-placeholder);
+  }
+
+  &:disabled {
+    opacity: var(--disabled-opacity);
+    cursor: not-allowed;
+  }
+}
+
+textarea.control {
+  height: auto;
+  min-height: calc(var(--field-height) * 2);
+  line-height: var(--leading-body);
+  resize: vertical;
+}
+
+.invalid {
+  padding: 12px 13px;
+  background-color: var(--error-background);
+  border-width: 2px;
+  border-color: var(--error-border);
+}
+
+.message {
+  font-family: var(--font-sans);
+  font-size: var(--text-ui);
+  line-height: 23px;
+  color: var(--color-text);
+}
