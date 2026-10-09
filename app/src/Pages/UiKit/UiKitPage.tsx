@@ -1,5 +1,6 @@
 import Button from "../../ui/Button/Button";
 import Field from "../../ui/Field/Field";
+import CourseCard from "../../ui/CourseCard/CourseCard";
 
 import styles from "./UiKitPage.module.scss";
 
@@ -25,6 +26,18 @@ const TYPE = [
   { label: "H3", size: "var(--text-h3)", leading: "var(--leading-h3)", meta: "20/28" },
   { label: "Текст", size: "var(--text-body)", leading: "var(--leading-body)", meta: "16/26" },
   { label: "Інтерфейс", size: "var(--text-ui)", leading: "var(--leading-ui)", meta: "14/20" },
+];
+
+const ArrowIcon = () => (
+  <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6">
+    <path d="M6 14 14 6M7.5 6H14v6.5" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+);
+
+const CARDS = [
+  { level: "one" as const, category: "Обладнання", title: "Особливості експлуатації і технічного сервісу технологічного обладнання харчових виробництв" },
+  { level: "two" as const, category: "Кухні світу", title: "Особливості кухонь народів світу" },
+  { level: "three" as const, category: "Сервіс", title: "Організація виробництва, сервісу та обслуговування в закладах ресторанного господарства" },
 ];
 
 const SPACE = [4, 8, 16, 24, 32, 48, 64];
@@ -118,6 +131,27 @@ export default function UiKitPage() {
           </div>
           <div className={styles.row}>
             <Button fullWidth>На всю ширину</Button>
+          </div>
+        </section>
+
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>Картка програми</h2>
+          <p className={styles.note}>
+            Колір шапки позначає рівень. Рівень завжди підписаний словами:
+            колір не замінює текст.
+          </p>
+          <div className={styles.cards}>
+            {CARDS.map((c) => (
+              <CourseCard
+                key={c.category}
+                level={c.level}
+                eyebrow="Підвищення кваліфікації"
+                category={c.category}
+                title={c.title}
+                actionLabel="Переглянути програму"
+                actionIcon={<ArrowIcon />}
+              />
+            ))}
           </div>
         </section>
 

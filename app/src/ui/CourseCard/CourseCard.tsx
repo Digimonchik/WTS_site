@@ -1,0 +1,68 @@
+import type { ReactNode } from "react";
+
+import Button from "../Button/Button";
+import styles from "./CourseCard.module.scss";
+
+export type CourseLevel = "one" | "two" | "three";
+
+export interface CourseCardProps {
+  level?: CourseLevel;
+  eyebrow: ReactNode;
+  category: ReactNode;
+  title: ReactNode;
+  icon?: ReactNode;
+  actionLabel: ReactNode;
+  actionIcon?: ReactNode;
+  onAction?: () => void;
+  className?: string;
+}
+
+const LEVEL_CLASS: Record<CourseLevel, string> = {
+  one: styles.levelOne,
+  two: styles.levelTwo,
+  three: styles.levelThree,
+};
+
+const cx = (...parts: Array<string | false | undefined>) =>
+  parts.filter(Boolean).join(" ");
+
+export function CourseCard({
+  level = "one",
+  eyebrow,
+  category,
+  title,
+  icon,
+  actionLabel,
+  actionIcon,
+  onAction,
+  className,
+}: CourseCardProps) {
+  return (
+    <article className={cx(styles.card, className)}>
+      <div className={cx(styles.header, LEVEL_CLASS[level])}>
+        <span className={styles.eyebrow}>{eyebrow}</span>
+        <span className={styles.category}>{category}</span>
+        {icon ? (
+          <span className={styles.icon} aria-hidden="true">
+            {icon}
+          </span>
+        ) : null}
+      </div>
+
+      <div className={styles.body}>
+        <h3 className={styles.title}>{title}</h3>
+        <Button
+          variant="secondary"
+          size="lg"
+          fullWidth
+          onClick={onAction}
+          endIcon={actionIcon}
+        >
+          {actionLabel}
+        </Button>
+      </div>
+    </article>
+  );
+}
+
+export default CourseCard;

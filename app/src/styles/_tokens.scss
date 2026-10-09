@@ -33,15 +33,17 @@
   --color-accent-active: color-mix(in srgb, var(--brand-blue) 78%, #000);
   --color-on-accent: var(--neutral-0);
 
+  --color-ink: #17212b;
+
   --color-cta: var(--brand-orange);
   --color-cta-hover: color-mix(in srgb, var(--brand-orange) 88%, #000);
-  --color-on-cta: #17212b;
+  --color-on-cta: var(--color-ink);
 
   --color-level-01: var(--brand-green);
   --color-level-02: var(--brand-orange);
   --color-level-03: var(--brand-plum);
-  --color-on-level-01: var(--neutral-800);
-  --color-on-level-02: var(--neutral-800);
+  --color-on-level-01: var(--color-ink);
+  --color-on-level-02: var(--color-ink);
   --color-on-level-03: var(--neutral-0);
 
   --color-focus-ring: var(--brand-blue);
@@ -51,6 +53,7 @@
     Roboto, Arial, sans-serif;
 
   --weight-regular: 400;
+  --weight-medium: 500;
   --weight-semibold: 600;
   --weight-bold: 700;
 

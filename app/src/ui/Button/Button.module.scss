@@ -43,6 +43,16 @@
   border-radius: var(--radius-10);
 }
 
+.lg {
+  min-height: var(--control-height);
+  padding: 12px var(--control-padding-x);
+  gap: 12px;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  font-weight: var(--weight-medium);
+  border-radius: var(--radius-12);
+}
+
 .primary {
   background-color: var(--color-accent);
   color: var(--color-on-accent);
