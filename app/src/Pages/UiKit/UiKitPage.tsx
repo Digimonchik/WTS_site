@@ -2,6 +2,7 @@ import Button from "../../ui/Button/Button";
 import Field from "../../ui/Field/Field";
 import CourseCard from "../../ui/CourseCard/CourseCard";
 import SiteHeader from "../../ui/SiteHeader/SiteHeader";
+import SiteFooter from "../../ui/SiteFooter/SiteFooter";
 import {
   ArrowUpIcon,
   ArrowUpRightIcon,
@@ -53,6 +54,27 @@ const NAV = [
   { label: "Матеріали", href: "#" },
   { label: "Сертифікати", href: "#" },
   { label: "Про школу", href: "#" },
+];
+
+const FOOTER_COLUMNS = [
+  {
+    title: "Навчання",
+    links: [
+      { label: "Обрати курс", href: "#" },
+      { label: "Програми курсів", href: "#" },
+      { label: "Корисні матеріали", href: "#" },
+      { label: "Особистий кабінет", href: "#" },
+    ],
+  },
+  {
+    title: "WTS School",
+    links: [
+      { label: "Про нас", href: "#" },
+      { label: "Як навчаємось", href: "#" },
+      { label: "Перевірити сертифікат", href: "#" },
+      { label: "Поширені питання", href: "#" },
+    ],
+  },
 ];
 
 const CARDS = [
@@ -196,6 +218,30 @@ export default function UiKitPage() {
               accountIcon={<UserIcon />}
               menuIcon={<MenuIcon />}
               ctaIcon={<ArrowUpRightIcon />}
+            />
+          </div>
+        </section>
+
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>Підвал сайту</h2>
+          <div className={styles.frame}>
+            <SiteFooter
+              tagline={<>Семінар-тренінг школа.<br />Знання для впевнених дій.</>}
+              socials={[
+                { label: "WTS School в Instagram", href: "#", icon: <InstagramIcon /> },
+                { label: "WTS School у Facebook", href: "#", icon: <FacebookIcon /> },
+              ]}
+              columns={FOOTER_COLUMNS}
+              contactTitle="Маєте питання?"
+              contactText={<>Зв’яжіться зі школою,<br />щоб уточнити деталі навчання.</>}
+              contactLabel="Контакти школи"
+              contactIcon={<ArrowUpRightIcon />}
+              legal={[
+                { label: "Публічна оферта", href: "#" },
+                { label: "Реквізити для оплати", href: "#" },
+              ]}
+              toTopIcon={<ArrowUpIcon />}
+              note="Концепт редизайну. Зовнішні посилання відкривають чинний сайт або соцмережі у новій вкладці."
             />
           </div>
         </section>
