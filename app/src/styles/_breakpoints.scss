@@ -1,0 +1,45 @@
+@use "sass:map";
+
+$breakpoints: (
+  "sm": 480px,
+  "md": 768px,
+  "lg": 1024px,
+  "xl": 1400px,
+);
+
+@function get($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error "Неизвестный брейкпоинт `#{$name}`. Доступны: #{map.keys($breakpoints)}.";
+  }
+  @return map.get($breakpoints, $name);
+}
+
+@mixin up($name) {
+  @media (min-width: get($name)) {
+    @content;
+  }
+}
+
+@mixin down($name) {
+  @media (max-width: get($name) - 0.02px) {
+    @content;
+  }
+}
+
+@mixin between($from, $to) {
+  @media (min-width: get($from)) and (max-width: get($to) - 0.02px) {
+    @content;
+  }
+}
+
+@mixin hover-supported {
+  @media (hover: hover) and (pointer: fine) {
+    @content;
+  }
+}
+
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}

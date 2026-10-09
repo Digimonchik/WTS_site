@@ -1,0 +1,95 @@
+:root {
+  --brand-blue: #426a9a;
+  --brand-green: #769d2a;
+  --brand-orange: #db8518;
+  --brand-plum: #844272;
+
+  --neutral-0: #ffffff;
+  --neutral-50: #f1f5f9;
+  --neutral-200: #d7e0e8;
+  --neutral-700: #405469;
+  --neutral-800: #333333;
+  --neutral-900: #172d43;
+
+  --success-text: #397123;
+  --success-background: #eaf2de;
+  --success-border: #397123;
+  --error-text: #b42318;
+  --error-background: #fff1f0;
+  --error-border: #b42318;
+
+  --color-surface: var(--neutral-0);
+  --color-surface-muted: var(--neutral-50);
+  --color-border: var(--neutral-200);
+
+  --color-heading: var(--neutral-800);
+  --color-text: var(--neutral-700);
+  --color-text-strong: var(--neutral-900);
+
+  --color-accent: var(--brand-blue);
+  --color-accent-hover: color-mix(in srgb, var(--brand-blue) 88%, #000);
+  --color-accent-active: color-mix(in srgb, var(--brand-blue) 78%, #000);
+  --color-on-accent: var(--neutral-0);
+
+  --color-cta: var(--brand-orange);
+  --color-cta-hover: color-mix(in srgb, var(--brand-orange) 88%, #000);
+  --color-on-cta: var(--neutral-800);
+
+  --color-level-01: var(--brand-green);
+  --color-level-02: var(--brand-orange);
+  --color-level-03: var(--brand-plum);
+  --color-on-level-01: var(--neutral-800);
+  --color-on-level-02: var(--neutral-800);
+  --color-on-level-03: var(--neutral-0);
+
+  --color-focus-ring: var(--brand-blue);
+  --disabled-opacity: 0.5;
+
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, Arial, sans-serif;
+
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --text-h1: 48px;
+  --leading-h1: 52px;
+  --text-h2: 30px;
+  --leading-h2: 36px;
+  --text-h3: 20px;
+  --leading-h3: 28px;
+  --text-body: 16px;
+  --leading-body: 26px;
+  --text-ui: 14px;
+  --leading-ui: 20px;
+
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-48: 48px;
+  --space-64: 64px;
+
+  --radius-12: 12px;
+  --radius-20: 20px;
+  --radius-28: 28px;
+
+  --control-height: 48px;
+  --control-padding-x: 20px;
+  --field-height: 48px;
+
+  --container-max: 1400px;
+  --container-content: 1336px;
+  --container-gutter: 32px;
+}
+
+@media (max-width: 767.98px) {
+  :root {
+    --text-h1: 34px;
+    --leading-h1: 38px;
+    --text-h2: 26px;
+    --leading-h2: 32px;
+    --container-gutter: 16px;
+  }
+}
