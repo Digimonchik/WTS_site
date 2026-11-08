@@ -2,14 +2,12 @@ import React, { useEffect, lazy, Suspense } from "react";
 
 import Main from "./Pages/Main/Components/Main/Main";
 import { Route, Routes } from "react-router";
-// import PDFViewer from './CommonComponents/PDFViewer/PDFViewer';
 import LoginForm from "./Pages/Login/LoginForm";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchBalance } from "./store/ReduxStore/balanceSlice";
 import { checkAuth, setLoading } from "./store/ReduxStore/authSlice";
+import { fetchContent } from "./store/ReduxStore/contentSlice";
 
-// Страницы грузятся по требованию: главная приходит в основном бандле,
-// остальные (и тяжёлый @react-pdf/renderer) — отдельными чанками.
 const Courses = lazy(() => import("./Pages/Courses/Courses"));
 const Articles = lazy(() => import("./Pages/Articles/Articles"));
 const Tests = lazy(() => import("./Pages/Tests/Tests"));
@@ -35,6 +33,10 @@ function App() {
   const dispatch = useDispatch();
   const isAuth = useSelector((state) => state.auth.isAuth);
   const isLoading = useSelector((state) => state.auth.isLoading);
+
+  useEffect(() => {
+    dispatch(fetchContent());
+  }, [dispatch]);
 
   useEffect(() => {
     if (localStorage.getItem("token")) {
@@ -66,7 +68,6 @@ function App() {
           <Route path="/about/payment" element={<Payment />} />
           <Route path="cabinet" element={<Cabinet />} />
           <Route path="programs" element={<Programs />} />
-          {/* <Route path="/pdf/:filename" element={<PDFViewer />} /> */}
           <Route
             path="sertificates"
             element={<Certificates></Certificates>}

@@ -3,6 +3,7 @@ import Field from "../../ui/Field/Field";
 import CourseCard from "../../ui/CourseCard/CourseCard";
 import SiteHeader from "../../ui/SiteHeader/SiteHeader";
 import SiteFooter from "../../ui/SiteFooter/SiteFooter";
+import { useTexts } from "../../content/useText";
 import {
   ArrowUpIcon,
   ArrowUpRightIcon,
@@ -49,34 +50,6 @@ const MenuIcon = () => (
   </svg>
 );
 
-const NAV = [
-  { label: "Курси", href: "#", active: true },
-  { label: "Матеріали", href: "#" },
-  { label: "Сертифікати", href: "#" },
-  { label: "Про школу", href: "#" },
-];
-
-const FOOTER_COLUMNS = [
-  {
-    title: "Навчання",
-    links: [
-      { label: "Обрати курс", href: "#" },
-      { label: "Програми курсів", href: "#" },
-      { label: "Корисні матеріали", href: "#" },
-      { label: "Особистий кабінет", href: "#" },
-    ],
-  },
-  {
-    title: "WTS School",
-    links: [
-      { label: "Про нас", href: "#" },
-      { label: "Як навчаємось", href: "#" },
-      { label: "Перевірити сертифікат", href: "#" },
-      { label: "Поширені питання", href: "#" },
-    ],
-  },
-];
-
 const CARDS = [
   { level: "one" as const, category: "Обладнання", icon: <GearIcon />, title: "Особливості експлуатації і технічного сервісу технологічного обладнання харчових виробництв" },
   { level: "two" as const, category: "Кухні світу", icon: <GlobeIcon />, title: "Особливості кухонь народів світу" },
@@ -104,6 +77,36 @@ const SPACE = [4, 8, 16, 24, 32, 48, 64];
 const RADIUS = [8, 10, 12, 20, 28];
 
 export default function UiKitPage() {
+  const t = useTexts();
+
+  const nav = [
+    { label: t("header.nav-courses"), href: "#", active: true },
+    { label: t("header.nav-materials"), href: "#" },
+    { label: t("header.nav-certificates"), href: "#" },
+    { label: t("header.nav-about"), href: "#" },
+  ];
+
+  const footerColumns = [
+    {
+      title: t("footer.col-learning"),
+      links: [
+        { label: t("footer.link-choose"), href: "#" },
+        { label: t("footer.link-programs"), href: "#" },
+        { label: t("footer.link-materials"), href: "#" },
+        { label: t("footer.link-cabinet"), href: "#" },
+      ],
+    },
+    {
+      title: t("footer.col-school"),
+      links: [
+        { label: t("footer.link-about"), href: "#" },
+        { label: t("footer.link-how"), href: "#" },
+        { label: t("footer.link-check"), href: "#" },
+        { label: t("footer.link-faq"), href: "#" },
+      ],
+    },
+  ];
+
   return (
     <div className={styles.page}>
       <div className={styles.inner}>
@@ -214,9 +217,14 @@ export default function UiKitPage() {
           <h2 className={styles.sectionTitle}>Шапка сайту</h2>
           <div className={styles.frame}>
             <SiteHeader
-              nav={NAV}
+              logoMark={t("header.logo-mark")}
+              logoWord={t("header.logo-word")}
+              nav={nav}
+              accountLabel={t("header.account")}
               accountIcon={<UserIcon />}
+              menuLabel={t("header.menu")}
               menuIcon={<MenuIcon />}
+              ctaLabel={t("header.cta")}
               ctaIcon={<ArrowUpRightIcon />}
             />
           </div>
@@ -226,20 +234,24 @@ export default function UiKitPage() {
           <h2 className={styles.sectionTitle}>Підвал сайту</h2>
           <div className={styles.frame}>
             <SiteFooter
-              tagline={<>Семінар-тренінг школа.<br />Знання для впевнених дій.</>}
+              logoMark={t("header.logo-mark")}
+              logoWord={t("header.logo-word")}
+              tagline={t("footer.tagline")}
               socials={[
-                { label: "WTS School в Instagram", href: "#", icon: <InstagramIcon /> },
-                { label: "WTS School у Facebook", href: "#", icon: <FacebookIcon /> },
+                { label: t("footer.instagram"), href: "#", icon: <InstagramIcon /> },
+                { label: t("footer.facebook"), href: "#", icon: <FacebookIcon /> },
               ]}
-              columns={FOOTER_COLUMNS}
-              contactTitle="Маєте питання?"
-              contactText={<>Зв’яжіться зі школою,<br />щоб уточнити деталі навчання.</>}
-              contactLabel="Контакти школи"
+              columns={footerColumns}
+              contactTitle={t("footer.contact-title")}
+              contactText={t("footer.contact-text")}
+              contactLabel={t("footer.contact-link")}
               contactIcon={<ArrowUpRightIcon />}
+              copyright={t("footer.copyright")}
               legal={[
-                { label: "Публічна оферта", href: "#" },
-                { label: "Реквізити для оплати", href: "#" },
+                { label: t("footer.legal-offer"), href: "#" },
+                { label: t("footer.legal-payment"), href: "#" },
               ]}
+              toTopLabel={t("footer.to-top")}
               toTopIcon={<ArrowUpIcon />}
               note="Концепт редизайну. Зовнішні посилання відкривають чинний сайт або соцмережі у новій вкладці."
             />
