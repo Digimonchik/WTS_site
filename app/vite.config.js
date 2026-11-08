@@ -7,14 +7,15 @@ export default defineConfig({
 
   server: {
     port: 3000,
+    proxy: {
+      "/server": "http://localhost:5000",
+    },
   },
 
   build: {
     outDir: "build",
     rollupOptions: {
       output: {
-        // Редко меняющиеся библиотеки — в отдельные чанки (лучше кэшируются).
-        // @react-pdf/renderer сюда не входит: он подгружается динамически.
         manualChunks: {
           react: ["react", "react-dom", "react-router", "react-router-dom"],
           redux: ["@reduxjs/toolkit", "react-redux"],
