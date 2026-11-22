@@ -2,7 +2,6 @@ import React from 'react';
 import './certificates.scss'
 
 interface CertificateItemProps {
-    id: number;
     name: string;
     number: string;
     date: string;
@@ -14,9 +13,9 @@ interface CertificateItemProps {
 
 
 
-const CertificateItem: React.FC<CertificateItemProps> = ({ id, seria, name, number, date, bearer, description, }) => {
+const CertificateItem: React.FC<CertificateItemProps> = ({ seria, name, number, date, bearer, description, }) => {
     return (
-        <div className='certificate-item__container' key={id}>
+        <div className='certificate-item__container'>
             <div className='certificate-item__text'>{name}</div>
             <div className='certificate-item__text'> {`${seria} ${number}`}</div>
             <div className='certificate-item__text'>{bearer}</div>

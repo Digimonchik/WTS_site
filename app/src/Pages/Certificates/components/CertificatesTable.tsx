@@ -1,97 +1,75 @@
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import "./certificates.scss";
 import CertificateItem from "./CertificateItem";
-import { CertificatesArray } from "./CertificatesArray";
-import ErrorPopup from "./ErrorPopup";
-import { CertificatesService } from "../../../services/CertificatesService";
+import {
+  CertificatesService,
+  getApiErrorMessage,
+  statusOf,
+} from "../../../services/CertificatesService";
+import type { PublicCertificate } from "../../../services/CertificatesService";
 import Modal from "../../../CommonComponents/Modals/Modal_certificate/Modal";
-// Интерфейс для описания данных сертификата
-interface Certificate {
-  id: number;
-  seria: string;
-  name: string;
-  number: string;
-  date: string;
-  bearer?: string;
-  description: string;
-}
-const initialCertificates: Certificate[] = []
 
+type Problem = { title: string; text: string } | null;
 
 const CertificatesTable: React.FC = () => {
   const [seria, setSeria] = useState<string>("");
   const [number, setNumber] = useState<string>("");
-  const [initialCertificates, setInitialCertificates] = useState<Certificate[]>(
-    CertificatesArray
-  );
-  const [certificate, setCertificate] = useState<Certificate[]>([]);
-  const [error, setError] = useState<boolean>(false);
+  const [result, setResult] = useState<PublicCertificate | null>(null);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [problem, setProblem] = useState<Problem>(null);
 
-  // useEffect(() => {
-  //   console.log(seria);
-  // }, [seria]);
-
-  const FindCertificate = async (event: any) => {
-    console.log("отправлено");
-
+  const findCertificate = async (event: React.FormEvent) => {
     event.preventDefault();
+    if (loading) return;
 
+    setLoading(true);
+    setResult(null);
     try {
-      const data = (await CertificatesService.getAll()) as Certificate[];
-      console.log("сертификаты загружены");
-      console.log(data)
-      setInitialCertificates(data);
-      console.log(initialCertificates)
-      const newArray = data.filter((obj) =>
-        obj.seria.toString().startsWith(seria)
-      );
-      console.log(newArray)
-      const sortedNewArray = newArray.filter((obj) =>
-        obj.id.toString().startsWith(number)
-
-      );
-      console.log(sortedNewArray)
-      setCertificate(sortedNewArray);
-      console.log("сертификаты", sortedNewArray);
-      if (sortedNewArray.length === 0) {
-
-        setError(true);
+      const found = await CertificatesService.check(seria, number);
+      if (found) {
+        setResult(found);
+      } else {
+        setProblem({
+          title: "Не знайдено",
+          text: "Сертифікат з такою серією та номером у базі не знайдено. Перевірте введені дані.",
+        });
       }
-    } catch {
-      alert("Ошибка загрузки сертификатов");
+    } catch (e) {
+      setProblem(
+        statusOf(e) === 429
+          ? { title: "Забагато перевірок", text: "Зачекайте хвилину й спробуйте ще раз." }
+          : {
+              title: "Помилка",
+              text: getApiErrorMessage(e, "Не вдалося перевірити сертифікат. Спробуйте пізніше."),
+            }
+      );
+    } finally {
+      setLoading(false);
     }
-
-
-
-
   };
 
-  const onClose = () => {
-    setError(!error);
-  };
+  const closeProblem = () => setProblem(null);
+  const canSubmit = seria.length > 0 && number.length >= 5 && !loading;
 
   return (
     <div className="certificate-list__container">
-      {error && (
-        <Modal
-          onClose={onClose}
-          isOpen={error}
-        > <h2>Помилка</h2>
-          <p style={{ fontSize: '20px' }}>Сертифікат в базі не знайдено</p>
-          <button className="button" style={{ width: '170px' }} onClick={() => onClose()}> ОК</button></Modal>
+      {problem && (
+        <Modal onClose={closeProblem} isOpen={Boolean(problem)}>
+          <h2>{problem.title}</h2>
+          <p style={{ fontSize: "20px" }}>{problem.text}</p>
+          <button className="button" style={{ width: "170px" }} onClick={closeProblem}>
+            ОК
+          </button>
+        </Modal>
       )}
-      {/* <div className="certificate-list__header">Перевірка сертифікату</div> */}
-      {/* <div className="certificate-list__header">Перевірка сертифікату</div> */}
-      {/* {error && <ErrorPopup onClick={onClose}></ErrorPopup>} */}
       <h1 className="certificate-list__header">Перевірка сертифікату</h1>
-      <form className="certificate__inputs">
+      <form className="certificate__inputs" onSubmit={findCertificate}>
         <div className="input__container">
           <div className="input__name">Серія</div>
           <input
             placeholder="АА"
             maxLength={2}
             onChange={(event) => {
-              // Оставляем только буквы (кириллица и латиница)
               const value = event.target.value.replace(/[^a-zA-Zа-яА-ЯіІїЇєЄґҐ]/g, "");
               setSeria(value.toUpperCase());
             }}
@@ -108,48 +86,33 @@ const CertificatesTable: React.FC = () => {
             placeholder="1234567"
             minLength={5}
             required
-            onChange={(event) => {
-
-              const value = event.target.value.replace(/\D/g, "");
-              setNumber(value);
-            }}
+            onChange={(event) => setNumber(event.target.value.replace(/\D/g, ""))}
             value={number}
             className="input"
             inputMode="numeric"
             pattern="\d+"
           ></input>
         </div>
-        {number.length < 5 ? (
-          <button
-            type="submit"
-            className="certificate__button disabled"
-            disabled
-          >
-            Перевірити
-          </button>
-        ) : (
-          <button
-            type="submit"
-            className="certificate__button"
-            onClick={(event) => FindCertificate(event)}
-          >
-            Перевірити
-          </button>
-        )}
+        <button
+          type="submit"
+          className={canSubmit ? "certificate__button" : "certificate__button disabled"}
+          disabled={!canSubmit}
+          aria-busy={loading}
+        >
+          {loading ? "Перевіряємо…" : "Перевірити"}
+        </button>
       </form>
-      <div className="certificate-list__table">
-        {certificate.map((el) => (
+      <div className="certificate-list__table" aria-live="polite">
+        {result ? (
           <CertificateItem
-            key={el.id}
-            id={el.id}
-            name={el.name}
-            number={el.number}
-            date={el.date}
-            bearer={el.bearer}
-            description={el.description}
-            seria={el.seria}
+            name={result.name}
+            number={result.number}
+            date={result.date}
+            bearer={result.bearer}
+            description={result.description}
+            seria={result.seria}
           ></CertificateItem>
-        ))}
+        ) : null}
       </div>
     </div>
   );
