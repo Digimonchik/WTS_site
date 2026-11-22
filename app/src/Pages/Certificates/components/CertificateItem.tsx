@@ -10,9 +10,6 @@ interface CertificateItemProps {
     seria?: string;
 }
 
-
-
-
 const CertificateItem: React.FC<CertificateItemProps> = ({ seria, name, number, date, bearer, description, }) => {
     return (
         <div className='certificate-item__container'>

@@ -5,8 +5,6 @@ import { PDFViewer } from '@react-pdf/renderer';
 
 const PDFPage = () => {
 
-
-
     const testsDone = useSelector((state) => state.auth.testsDone)
 
     const test = testsDone[0]

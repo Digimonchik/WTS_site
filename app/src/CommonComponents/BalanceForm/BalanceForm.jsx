@@ -1,6 +1,5 @@
 import React from 'react';
 
-
 const BalanceForm = () => {
     return (
         <div className='balance__popup_container'>

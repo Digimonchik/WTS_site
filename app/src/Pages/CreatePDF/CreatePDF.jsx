@@ -1,7 +1,5 @@
 import React, { useState } from 'react';
 
-// Кнопка загрузки сертификата. @react-pdf/renderer (тяжёлая библиотека) и сам
-// документ подгружаются только по клику и не попадают в основной бандл.
 const CreatePDF = ({ bearer, testName }) => {
   const [isLoading, setLoading] = useState(false);
 

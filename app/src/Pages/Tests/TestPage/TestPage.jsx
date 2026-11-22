@@ -25,7 +25,6 @@ const TestPage = () => {
     showWarning(!warning)
     console.log(warning)
   }
-  
 
   const handleClick = () => {
      console.log(isAuth)
@@ -46,7 +45,6 @@ const TestPage = () => {
     <div className="testPage">
       {warning && <WarningPopup showWarning={handleWarning()}/>}
 
-      
       {!isBought && 
         <div className="testPage__container">
           <div className="testPage__header_container">

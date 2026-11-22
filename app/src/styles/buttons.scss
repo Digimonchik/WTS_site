@@ -29,8 +29,6 @@
   -webkit-user-select: none;
   touch-action: manipulation;
 
-
-
   &.test {
     max-height: 50px;
     display: flex;
@@ -45,7 +43,6 @@
     padding-left: 1.4em;
     padding-right: 1.4em;
   }
-
 
   @include for-extra-small {
     font-size: 10px;
@@ -68,10 +65,8 @@
 }
 
 .button:hover {
-  // background-color: rgba(27, 20, 60);
-  // box-shadow: rgba(51, 52, 100, 0.05) 0 5px 30px, rgba(0, 0, 0, .05) 0 1px 4px;
   opacity: 1;
-  transform: translateY(0) scale(1.05); // slightly increase size
+  transform: translateY(0) scale(1.05);
   transition-duration: .35s;
 }
 
@@ -88,9 +83,6 @@
 .button:active:after {
   opacity: 1;
 }
-
-
-
 
 @media (min-width: 768px) {
   .button {

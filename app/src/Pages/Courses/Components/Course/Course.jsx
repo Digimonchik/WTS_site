@@ -21,7 +21,6 @@ const Course = ({ courseObj }) => {
           ))}
         </ul>
         <div className="course__prof">
-          {/* <div className="course__prof_image"></div> */}
           <div className="course__prof_name">Мова: {language}</div>
         </div>
       </div>

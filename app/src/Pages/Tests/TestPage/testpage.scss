@@ -68,7 +68,6 @@
         justify-content: center;
     }
 
-
     &__warning {
         &_container {
             margin-bottom: 40px;
@@ -108,7 +107,6 @@
 
     }
 
-
     @include for-extra-small {
 
         min-height: 100vh;
@@ -143,7 +141,6 @@
             } 
         }
 
-
         &__cards {
             width: 100%;
             height: 400px;
@@ -174,7 +171,6 @@
 
             }
         }
-
 
     }
 }

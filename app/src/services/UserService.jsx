@@ -28,8 +28,6 @@ class UserService {
         }
     }
 
-
-  
 }
 
 export {UserService}

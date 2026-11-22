@@ -115,7 +115,6 @@
 
     ;
 
-
     @include for-extra-small {
         &__main {
             width: 100%;
@@ -199,9 +198,7 @@
 
 }
 
-
 .popup-anchor {
-    // z-index: 3;
     position: relative;
     width: 100%;
     height: 1px;

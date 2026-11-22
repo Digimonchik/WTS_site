@@ -22,7 +22,6 @@ import { FACEBOOK_URL, INSTAGRAM_URL } from "../data/socials";
 
 import styles from "./SiteLayout.module.scss";
 
-
 const routerLink = ({ href, className, children, current, label, onClick }: LinkRenderProps) => (
   <Link
     to={href}

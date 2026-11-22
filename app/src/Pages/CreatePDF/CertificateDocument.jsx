@@ -5,16 +5,15 @@ import { Page, Text, View, Document, Image, StyleSheet, Font } from '@react-pdf/
 
 Font.register({
   family: 'Roboto',
-  src: 'https://cdnjs.cloudflare.com/ajax/libs/ink/3.1.10/fonts/Roboto/roboto-medium-webfont.ttf', // Replace with the actual font URL
+  src: 'https://cdnjs.cloudflare.com/ajax/libs/ink/3.1.10/fonts/Roboto/roboto-medium-webfont.ttf',
 });
 
 const styles = StyleSheet.create({
   page: {
     flexDirection: 'column',
     transform: 'rotate(90deg)',
-    backgroundColor: 'transparent' // Set the page background to transparent
+    backgroundColor: 'transparent'
   },
-
 
   backgroundContainer: {
     position: 'absolute',
@@ -60,7 +59,6 @@ const styles = StyleSheet.create({
     fontFamily: 'Roboto',
     height: '150px',
 
-    
   },
   signature: {
     width: '300px',
@@ -81,20 +79,15 @@ const styles = StyleSheet.create({
   }
 });
 
-// Документ сертификата. Модуль тянет @react-pdf/renderer, поэтому его подключают
-// только динамически (по клику «Завантажити» и на странице /createPdf).
 const CertificateDocument = ({ bearer, testName }) => (
   <Document>
     <Page size="A4" style={styles.page}>
-      {/* Background Image */}
       <View style={styles.backgroundContainer}>
         <Image
           src = {sertificate}
           style={styles.background}
         />
       </View>
-      
-      {/* Content */}
 
       <View style={styles.section1}>
         <Text style={{ fontFamily: 'Roboto' }}>Сертифікат</Text>
@@ -112,10 +105,6 @@ const CertificateDocument = ({ bearer, testName }) => (
         <Text style={{ fontFamily: 'Roboto' }}>{testName}</Text>
       </View>
       <View style={styles.section4}>
-      {/* <Image
-       src = {stamp}
-       style={styles.image}
-      /> */}
       <Text style={styles.signature}>Хорошилов А.А.______________</Text>
 
       <Image

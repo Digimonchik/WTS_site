@@ -4,8 +4,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { login } from '../../store/ReduxStore/authSlice';
 import type { AppDispatch, RootState } from '../../store/ReduxStore';
 
-
-
 interface LoginFormData {
   login: string;
   password: string;
@@ -13,7 +11,6 @@ interface LoginFormData {
 }
 
 const LoginForm: React.FC = () => {
-
 
   const [error, setError] = useState<string>('')
 
@@ -28,13 +25,9 @@ const LoginForm: React.FC = () => {
 
   useEffect(() => setError(authError), [authError])
 
-
-
-
   const handleLogin = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     dispatch(login({ login: formData.login, password: formData.password }));
-
 
   };
 

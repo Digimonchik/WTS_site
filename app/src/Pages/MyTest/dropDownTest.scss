@@ -2,8 +2,6 @@
   position: relative;
 
   .menu-button {
-    /* Стили для кнопки */
-    /* ... */
 
     &:hover {
       background-color: #2980b9;
@@ -11,16 +9,11 @@
   }
 
   .menu-items {
-    /* Стили для выпадающего меню */
-    /* ... */
 
-    /* Анимация плавного появления */
     animation: fadeIn 0.2s ease-in-out;
   }
 
   .menu-item {
-    /* Стили для элементов меню */
-    /* ... */
 
     &:hover {
       background-color: #f1f1f1;
@@ -28,14 +21,10 @@
   }
 
   &.open .menu-items {
-    /* Дополнительные стили для открытого меню */
-    /* ... */
 
-    /* Анимация плавного закрытия */
     animation: fadeOut 0.2s ease-in-out;
   }
 
-  /* Ключевые кадры для анимации */
   @keyframes fadeIn {
     from {
       opacity: 0;

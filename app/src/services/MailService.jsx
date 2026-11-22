@@ -1,7 +1,5 @@
 import {api} from '../http/index';
 
-
-
 class MailService {
     
     static async sendMail(formData) {

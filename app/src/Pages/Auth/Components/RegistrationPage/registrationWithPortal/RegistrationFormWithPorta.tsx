@@ -33,8 +33,6 @@ const RegistrationForm: React.FC = () => {
     const dispatch = useDispatch<AppDispatch>();
     const authError = useSelector((state: RootState) => state.auth.error);
 
-    // console.log(error);
-
     const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const { name, value, type, checked } = e.target;
 
@@ -51,7 +49,6 @@ const RegistrationForm: React.FC = () => {
 
     const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-
 
         const newValidationErrors: Partial<RegistrationFormData> = {};
 
@@ -76,13 +73,10 @@ const RegistrationForm: React.FC = () => {
 
     };
 
-
     const [isHidden, setHidden] = useState<boolean>(false)
     const handleClick = (): void => {
         setHidden(!isHidden)
     }
-
-
 
     return (
         <div className="page">

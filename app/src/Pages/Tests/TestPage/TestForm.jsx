@@ -4,9 +4,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import { TestsService } from '../../../services/TestsService';
 import { updateBalance } from '../../../store/ReduxStore/balanceSlice';
 
-
-
-
 const TestForm = ({ testObj, user }) => {
 
   const id = useParams
@@ -16,7 +13,6 @@ const TestForm = ({ testObj, user }) => {
   const authUser = useSelector((state) => state.auth.user);
 
   const navigate = useNavigate()
-
 
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [userAnswers, setUserAnswers] = useState([]);
@@ -39,7 +35,6 @@ const TestForm = ({ testObj, user }) => {
     navigate('/cabinet');
   }
 
- 
   const handleNextQuestion = () => {
     if (userAnswers[currentQuestion] === undefined) {
       alert("Please select an answer before proceeding.");

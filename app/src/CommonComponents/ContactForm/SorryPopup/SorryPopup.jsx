@@ -15,7 +15,6 @@ const SorryPopup = () => {
         <a href="tel:+380980625668" className="sorry-form__container_contact">
           +38 (098) 062-58-68
         </a>
-        {/* <div className="contact-form__container-second_image"></div> */}
       </div>
     </div>
   );

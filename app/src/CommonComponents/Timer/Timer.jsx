@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 
 const Timer = () => {
-  const initialTime = 30 * 60; // 30 минут в секундах
+  const initialTime = 30 * 60;
   const [timeLeft, setTimeLeft] = useState(initialTime);
 
   useEffect(() => {
@@ -22,7 +22,6 @@ const Timer = () => {
   }, []);
 
   useEffect(() => {
-    // Сохраняем текущее время в локальном хранилище при обновлении времени таймера
     localStorage.setItem('timer', timeLeft.toString());
   }, [timeLeft]);
 

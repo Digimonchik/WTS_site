@@ -7,14 +7,14 @@
     padding: 0px;
     transition: height 0.5s cubic-bezier(0.23, 1, 0.32, 1);
     overflow: hidden;
-    min-height: 0; // або ваша стандартна висота
+    min-height: 0;
 
     &.collapsed {
       height: 0;
     }
 
     &.expanded {
-      height: auto; // автоматично підлаштовується під контент
+      height: auto;
     }
   }
 

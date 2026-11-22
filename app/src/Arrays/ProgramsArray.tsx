@@ -5,7 +5,6 @@ interface Program {
     programDescription?: string | null;
   }
 
-
   export const ProgramsArray: Array<Program> = [
 
     {
