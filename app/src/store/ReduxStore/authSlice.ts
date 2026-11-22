@@ -28,6 +28,7 @@ type AuthState = {
   userInfo: UserInfo;
   isAuth: boolean;
   isLoading: boolean;
+  checked: boolean;
   testsDone: TestDone[];
   error: string;
   role: string;
@@ -38,6 +39,7 @@ const initialState: AuthState = {
   userInfo: {},
   isAuth: false,
   isLoading: true,
+  checked: false,
   testsDone: [],
   error: "",
   role: "роль",
@@ -195,6 +197,7 @@ const authSlice = createSlice({
     builder
       .addCase(login.fulfilled, (state, action) => {
         state.isAuth = true;
+        state.checked = true;
         state.user = action.payload.user;
         state.testsDone = action.payload.testsDone;
         state.role = action.payload.role;
@@ -206,6 +209,7 @@ const authSlice = createSlice({
 
       .addCase(registration.fulfilled, (state, action) => {
         state.isAuth = true;
+        state.checked = true;
         state.user = action.payload.user;
         state.userInfo = action.payload.userInfo;
         state.role = action.payload.role;
@@ -222,6 +226,10 @@ const authSlice = createSlice({
         state.testsDone = action.payload.testsDone;
         state.role = action.payload.role;
         state.isLoading = false;
+        state.checked = true;
+      })
+      .addCase(checkAuth.rejected, (state) => {
+        state.checked = true;
       })
 
       .addCase(logout.fulfilled, (state) => {
