@@ -104,6 +104,17 @@
   }
 }
 
+.danger {
+  background-color: var(--error-text);
+  color: var(--neutral-0);
+
+  @include bp.hover-supported {
+    &:hover {
+      background-color: color-mix(in srgb, var(--error-text) 88%, #000);
+    }
+  }
+}
+
 .fullWidth {
   width: 100%;
 }

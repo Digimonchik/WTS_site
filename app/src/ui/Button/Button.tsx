@@ -3,7 +3,7 @@ import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 import styles from "./Button.module.scss";
 
-export type ButtonVariant = "primary" | "secondary" | "cta" | "ghost";
+export type ButtonVariant = "primary" | "secondary" | "cta" | "ghost" | "danger";
 export type ButtonSize = "md" | "sm" | "lg";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
