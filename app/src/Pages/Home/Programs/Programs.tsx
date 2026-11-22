@@ -76,14 +76,11 @@ export default function Programs() {
 
   return (
     <section className={styles.section} aria-labelledby="home-programs-title">
-      <div className={styles.head}>
-        <div className={styles.heading}>
-          <p className={styles.eyebrow}>{t("home.programs-eyebrow")}</p>
-          <h2 id="home-programs-title" className={styles.title}>
-            {t("home.programs-title")}
-          </h2>
-        </div>
-        <p className={styles.lead}>{t("home.programs-lead")}</p>
+      <div className={styles.heading}>
+        <p className={styles.eyebrow}>{t("home.programs-eyebrow")}</p>
+        <h2 id="home-programs-title" className={styles.title}>
+          {t("home.programs-title")}
+        </h2>
       </div>
 
       <div

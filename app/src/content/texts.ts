@@ -86,7 +86,6 @@ export const TEXTS = define({
 
   "home.programs-eyebrow": { value: "Оберіть свій старт", section: "home", note: "Секція програм, напис над заголовком" },
   "home.programs-title": { value: "Оберіть свою програму", section: "home", note: "Секція програм, заголовок" },
-  "home.programs-lead": { value: "Кулінарія, сервіс, управління та інші теми.", section: "home", note: "Секція програм, текст праворуч від заголовка" },
   "home.programs-label": { value: "Курси WTS School", section: "home", note: "Назва каруселі для екранних читачів" },
   "home.programs-status-many": { value: "Програми {from}–{to} із {total}", section: "home", note: "Лічильник, коли видно кілька карток. {from}, {to}, {total} підставляються автоматично" },
   "home.programs-status-one": { value: "Програма {from} із {total}", section: "home", note: "Лічильник на телефоні. {from}, {total} підставляються автоматично" },
