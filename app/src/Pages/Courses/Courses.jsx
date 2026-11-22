@@ -1,6 +1,4 @@
 import React from "react";
-import Header from "../Main/Components/Header/Header";
-import Footer from "../Main/Components/Footer/Footer";
 import Course from "./Components/Course/Course";
 
 const Courses = () => {
@@ -164,7 +162,6 @@ const Courses = () => {
   console.log(array);
   return (
     <div className="courses">
-      <Header></Header>
       <div className="courses__info">
         <h5 className="courses__info_header">
           Актуальні курси, лекції і вебінари
@@ -179,7 +176,6 @@ const Courses = () => {
           <Course key={el.id} courseObj={el}></Course>
         ))}
       </div>
-      <Footer></Footer>
     </div>
   );
 };

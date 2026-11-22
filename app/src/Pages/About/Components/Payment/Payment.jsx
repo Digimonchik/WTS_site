@@ -1,11 +1,8 @@
 import React from "react";
-import Footer from "../../../Main/Components/Footer/Footer";
-import Header from "../../../Main/Components/Header/Header";
 
 const Payment = () => {
   return (
     <div className="payment">
-      <Header></Header>
       <div className="payment__container">
         <div className="payment__header">Реквізити для оплати</div>
         <div className="payment__text">
@@ -18,7 +15,6 @@ const Payment = () => {
           </div>
         </div>
       </div>
-      <Footer></Footer>
     </div>
   );
 };

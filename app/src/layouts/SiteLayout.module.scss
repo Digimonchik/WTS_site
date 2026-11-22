@@ -1,0 +1,11 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 100dvh;
+  background-color: var(--color-surface);
+}
+
+.main {
+  flex: 1;
+}

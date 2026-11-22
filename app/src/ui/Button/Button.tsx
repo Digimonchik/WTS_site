@@ -17,6 +17,20 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 const cx = (...parts: Array<string | false | undefined>) =>
   parts.filter(Boolean).join(" ");
 
+export function buttonClassName({
+  variant = "primary",
+  size = "md",
+  fullWidth = false,
+}: {
+  variant?: ButtonVariant;
+  size?: ButtonSize;
+  fullWidth?: boolean;
+} = {}): string {
+  return cx(styles.button, styles[variant], styles[size], fullWidth && styles.fullWidth);
+}
+
+export const buttonIconClassName = styles.icon ?? "";
+
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   {
     variant = "primary",

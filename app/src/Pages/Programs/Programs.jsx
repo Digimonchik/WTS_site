@@ -1,6 +1,4 @@
 import React from "react";
-import Header from "../Main/Components/Header/Header";
-import Footer from "../Main/Components/Footer/Footer";
 import equipmentPDF from "../Programs/PDF/Equipment.pdf";
 import nationalCuisinePDF from "../Programs/PDF/national_cuisine.pdf";
 import procOrganizationPDF from "../Programs/PDF/Proc_organization.pdf";
@@ -8,7 +6,6 @@ import prodTechnologyPDF from "../Programs/PDF/Prod_technology.pdf";
 import restaurantsBasicsPDF from "../Programs/PDF/restaurants_basics.pdf";
 import finances from "../Programs/PDF/finances.pdf";
 import Program from "./Program";
-// import { ProgramsArray } from '../../Arrays/ProgramsArray';
 
 import styled from "styled-components";
 
@@ -28,7 +25,6 @@ const StyledHeader = styled.h1`
 const Programs = () => {
   return (
     <div className="programs__container">
-      <Header></Header>
       <StyledHeader> Список програм підвищення кваліфікації </StyledHeader>
       <div className="programs__list">
         <Program
@@ -60,7 +56,6 @@ const Programs = () => {
           header={`Фінансова діяльність суб'єктів господарювання`}
         />
       </div>
-      <Footer></Footer>
     </div>
   );
 };

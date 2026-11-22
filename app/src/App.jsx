@@ -3,6 +3,7 @@ import React, { useEffect, lazy, Suspense } from "react";
 import Main from "./Pages/Main/Components/Main/Main";
 import { Navigate, Route, Routes } from "react-router";
 import LoginForm from "./Pages/Login/LoginForm";
+import SiteLayout from "./layouts/SiteLayout";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchBalance } from "./store/ReduxStore/balanceSlice";
 import { checkAuth, setLoading } from "./store/ReduxStore/authSlice";
@@ -51,48 +52,46 @@ function App() {
     }
   }, [isAuth]);
 
+  if (isLoading) {
+    return <div className="loading">загрузка...</div>;
+  }
+
   return (
-    <div className="page">
-      {isLoading ? (
-        <div className="loading">загрузка...</div>
-      ) : (
-        <Suspense fallback={<div className="loading">загрузка...</div>}>
-        <Routes>
-          <Route exact path="/" element={<Main />} />
+    <Suspense fallback={<div className="loading">загрузка...</div>}>
+      <Routes>
+        <Route element={<SiteLayout />}>
+          <Route path="/" element={<Main />} />
           <Route path="courses" element={<Courses />} />
-          <Route path="articles" element={<Articles />}></Route>
-          <Route path="/articles/article-toxics" element={<ArticleThree />} />
-          <Route path="/articles/article-basics" element={<ArticleOne />} />
-          <Route path="/articles/article-advanced" element={<ArticleTwo />} />
-          <Route path="about" element={<AboutPage />} />
-          <Route path="/about/legal-info" element={<LegalInfo />} />
-          <Route path="/about/offer" element={<Offer></Offer>}></Route>
-          <Route path="/about/payment" element={<Payment />} />
-          <Route path="cabinet" element={<Cabinet />} />
+          <Route path="course/:id" element={<CoursePage />} />
           <Route path="programs" element={<Programs />} />
-          <Route
-            path="sertificates"
-            element={<Certificates></Certificates>}
-          ></Route>
-          <Route path="/certificates/add" element={<Navigate to="/admin/certificates" replace />} />
-          <Route path="ui-kit" element={<UiKitPage />} />
-          <Route path="admin" element={<RequireAdmin />}>
-            <Route index element={<Navigate to="certificates" replace />} />
-            <Route path="certificates" element={<AdminCertificatesPage />} />
-            <Route path="content" element={<AdminContentPage />} />
-          </Route>
+          <Route path="articles" element={<Articles />} />
+          <Route path="articles/article-toxics" element={<ArticleThree />} />
+          <Route path="articles/article-basics" element={<ArticleOne />} />
+          <Route path="articles/article-advanced" element={<ArticleTwo />} />
+          <Route path="about" element={<AboutPage />} />
+          <Route path="about/legal-info" element={<LegalInfo />} />
+          <Route path="about/offer" element={<Offer />} />
+          <Route path="about/payment" element={<Payment />} />
+          <Route path="sertificates" element={<Certificates />} />
+          <Route path="cabinet" element={<Cabinet />} />
           <Route path="tests" element={<Tests />} />
-          <Route path="createPdf" element={<PDFPage />}></Route>
+          <Route path="test/:id" element={<TestPage />} />
+          <Route path="createPdf" element={<PDFPage />} />
           <Route path="auth" element={<AuthPage />}>
-            <Route path="/auth/login" element={<LoginForm />} />
-            <Route path="/auth/registration" element={<RegistrationForm />} />
+            <Route path="login" element={<LoginForm />} />
+            <Route path="registration" element={<RegistrationForm />} />
           </Route>
-          <Route path="/test/:id" element={<TestPage />}></Route>
-          <Route path="/course/:id" element={<CoursePage></CoursePage>}></Route>
-        </Routes>
-        </Suspense>
-      )}
-    </div>
+        </Route>
+
+        <Route path="certificates/add" element={<Navigate to="/admin/certificates" replace />} />
+        <Route path="ui-kit" element={<UiKitPage />} />
+        <Route path="admin" element={<RequireAdmin />}>
+          <Route index element={<Navigate to="certificates" replace />} />
+          <Route path="certificates" element={<AdminCertificatesPage />} />
+          <Route path="content" element={<AdminContentPage />} />
+        </Route>
+      </Routes>
+    </Suspense>
   );
 }
 

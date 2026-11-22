@@ -1,7 +1,5 @@
 import React, { useState } from "react";
 import { useParams } from "react-router";
-import Footer from "../../Main/Components/Footer/Footer";
-import Header from "../../Main/Components/Header/Header";
 import InfoBlock from "./InfoBlock";
 import ContactForm from "../../../CommonComponents/ContactForm/ContactForm";
 import PopupForm from "../../../CommonComponents/PopupForm/PopupForm";
@@ -49,7 +47,6 @@ const CoursePage = () => {
       {!isHidden && (
         <div className="popup-anchor__container" onClick={() => handleClick()}>
           <PopupForm
-            // child={<ContactForm closePopup={handleClick} />}
             child={<SorryPopup />}
           ></PopupForm>
         </div>
@@ -60,13 +57,11 @@ const CoursePage = () => {
           onClick={() => handlePaymentClick()}
         >
           <PopupForm
-            // child={<ContactForm closePopup={handleClick} />}
             child={<PaymentPopup />}
           ></PopupForm>
         </div>
       )}
 
-      <Header></Header>
       <div className="course-page__main">
         <div className="course-page__info">
           <div>{type}</div>
@@ -126,7 +121,6 @@ const CoursePage = () => {
           Реквізити для оплати
         </button>
       </div>
-      <Footer></Footer>
     </div>
   );
 };

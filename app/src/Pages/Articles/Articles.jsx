@@ -1,6 +1,4 @@
 import React, {useRef} from 'react';
-import Footer from '../Main/Components/Footer/Footer';
-import Header from '../Main/Components/Header/Header';
 import ArticleHeader from './Components/ArticleHeader/ArticleHeader';
 import ArticleSection from './Components/ArticleSection/ArticleSection';
 import { ArticlesArray } from '../../Arrays/ArticlesArray';
@@ -18,7 +16,6 @@ const Articles = () => {
 
     return (
         <div className='articles'>
-            <Header></Header>
             <div className='articles__container'>
             
             <div className='articles__header'>
@@ -41,10 +38,7 @@ const Articles = () => {
             <ArticleSection  title = {'Матеріли для підготовки до тестування'} articles = {ArticlesArray}></ArticleSection>
             <div ref = {refTwo}></div>
             <ArticleSection title ={'Основні законодавчі акти'} articles = {LinksArray}></ArticleSection>
-            {/* <div ref = {refTwo}></div>
-            <ArticleSection  title = {'Посилання на основні законодавчі акти'}></ArticleSection> */}
         </div>
-        <Footer></Footer>
         </div>
     );
 };

@@ -1,11 +1,8 @@
 import React from "react";
-import Header from "../../Main/Components/Header/Header";
-import Footer from "../../Main/Components/Footer/Footer";
 
 const ArticleOne = () => {
   return (
     <div className="article">
-      <Header></Header>
       <div className="article__container">
         <div className="article__header">
            Інформація для ознайомлення з основними концепціями HACCP
@@ -71,7 +68,6 @@ const ArticleOne = () => {
           але і наявність належного маркування
         </div>
       </div>
-      <Footer></Footer>
     </div>
   );
 };

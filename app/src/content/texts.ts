@@ -14,7 +14,9 @@ export const TEXTS = define({
   "header.nav-certificates": { value: "Сертифікати", section: "header", note: "Пункт меню" },
   "header.nav-about": { value: "Про школу", section: "header", note: "Пункт меню" },
   "header.cta": { value: "Обрати курс", section: "header", note: "Помаранчева кнопка праворуч" },
-  "header.account": { value: "Особистий кабінет", section: "header", note: "Підказка для іконки акаунта" },
+  "header.account": { value: "Особистий кабінет", section: "header", note: "Підказка для іконки акаунта, коли користувач увійшов" },
+  "header.login": { value: "Увійти", section: "header", note: "Підказка для іконки акаунта, коли користувач не увійшов" },
+  "header.menu-close": { value: "Закрити меню", section: "header", note: "Підказка для кнопки закриття меню на мобільному" },
   "header.menu": { value: "Меню", section: "header", note: "Підказка для кнопки меню на мобільному" },
 
   "footer.tagline": {
@@ -29,9 +31,9 @@ export const TEXTS = define({
   "footer.link-cabinet": { value: "Особистий кабінет", section: "footer" },
   "footer.col-school": { value: "WTS School", section: "footer", note: "Заголовок колонки" },
   "footer.link-about": { value: "Про нас", section: "footer" },
-  "footer.link-how": { value: "Як навчаємось", section: "footer" },
+  "footer.link-how": { value: "Як навчаємось", section: "footer", note: "Поки не показується на сайті: немає сторінки, куди вести" },
   "footer.link-check": { value: "Перевірити сертифікат", section: "footer" },
-  "footer.link-faq": { value: "Поширені питання", section: "footer" },
+  "footer.link-faq": { value: "Поширені питання", section: "footer", note: "Поки не показується на сайті: немає сторінки, куди вести" },
   "footer.contact-title": { value: "Маєте питання?", section: "footer" },
   "footer.contact-text": {
     value: "Зв’яжіться зі школою,\nщоб уточнити деталі навчання.",

@@ -2,7 +2,9 @@
 @use "../../styles/breakpoints" as bp;
 
 .header {
+  position: relative;
   background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
   font-family: var(--font-sans);
 }
 
@@ -11,16 +13,22 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-16);
-  min-height: 68px;
-  padding: 12px var(--container-gutter);
+  min-height: 64px;
+  padding: 10px var(--container-gutter);
   max-width: var(--container-max);
   margin-inline: auto;
+
+  @include bp.up("md") {
+    min-height: 68px;
+    padding-block: 12px;
+  }
 }
 
 .logo {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 7px;
+  min-height: var(--control-height-sm);
   color: var(--color-accent);
   text-decoration: none;
   flex-shrink: 0;
@@ -89,8 +97,26 @@
 .actions {
   display: flex;
   align-items: center;
-  gap: var(--space-20, 20px);
+  gap: var(--space-8);
   flex-shrink: 0;
+
+  @include bp.up("md") {
+    gap: 20px;
+  }
+}
+
+.wideOnly {
+  display: none;
+
+  @include bp.up("md") {
+    display: contents;
+  }
+}
+
+.narrowOnly {
+  @include bp.up("md") {
+    display: none;
+  }
 }
 
 .iconButton {
@@ -98,7 +124,8 @@
   align-items: center;
   justify-content: center;
   min-height: var(--control-height-sm);
-  padding: 12px 14px;
+  min-width: 46px;
+  padding: 12px 13px;
   border: none;
   background: none;
   border-radius: var(--radius-10);
@@ -126,8 +153,52 @@
   }
 }
 
-.ctaLabel {
-  @include bp.down("sm") {
-    @include mx.visually-hidden;
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-8) var(--container-gutter) var(--space-24);
+  border-top: 1px solid var(--color-border);
+  background-color: var(--color-surface);
+
+  @include bp.up("lg") {
+    display: none;
   }
+}
+
+.panelList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panelLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  min-height: var(--control-height);
+  padding-inline: 12px;
+  border-radius: var(--radius-8);
+
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  font-weight: var(--weight-semibold);
+  color: var(--color-accent);
+  text-decoration: none;
+
+  @include mx.focus-ring;
+
+  @include bp.hover-supported {
+    &:hover {
+      background-color: var(--color-surface-muted);
+    }
+  }
+}
+
+.panelIcon {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
 }

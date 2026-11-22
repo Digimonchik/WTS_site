@@ -1,11 +1,13 @@
-export { default as ArrowUpRightIcon } from "./arrow-up-right.svg?react";
 export { default as ArrowUpIcon } from "./arrow-up.svg?react";
+export { default as ArrowUpRightIcon } from "./arrow-up-right.svg?react";
 export { default as ChartIcon } from "./chart.svg?react";
 export { default as ChefHatIcon } from "./chef-hat.svg?react";
+export { default as CloseIcon } from "./close.svg?react";
 export { default as CutleryIcon } from "./cutlery.svg?react";
 export { default as FacebookIcon } from "./facebook.svg?react";
 export { default as GearIcon } from "./gear.svg?react";
 export { default as GlobeIcon } from "./globe.svg?react";
 export { default as InstagramIcon } from "./instagram.svg?react";
+export { default as MenuIcon } from "./menu.svg?react";
 export { default as PeopleIcon } from "./people.svg?react";
 export { default as UserIcon } from "./user.svg?react";

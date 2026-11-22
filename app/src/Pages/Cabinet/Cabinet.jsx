@@ -1,9 +1,9 @@
 import React, { useEffect } from "react";
-import Footer from "../Main/Components/Footer/Footer";
-import Header from "../Main/Components/Header/Header";
 import { Link, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { setBalance, updateBalance } from "../../store/ReduxStore/balanceSlice";
+import { logout } from "../../store/ReduxStore/authSlice";
+import Button from "../../ui/Button/Button";
 import CreatePDF from "../CreatePDF/CreatePDF";
 
 const Cabinet = () => {
@@ -17,6 +17,12 @@ const Cabinet = () => {
   const navigate = useNavigate();
 
   const { firstName, lastName, patronymic, email } = userInfo;
+
+  const handleLogout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    dispatch(logout());
+  };
 
   const ChangeBalance = () => {
     const newBalance = prompt("сумма", 0);
@@ -35,7 +41,6 @@ const Cabinet = () => {
 
   return (
     <div className="cabinet">
-      <Header></Header>
       {role === "admin" && (
         <Link
           to={"/admin/certificates"}
@@ -56,7 +61,9 @@ const Cabinet = () => {
             ПІБ: {lastName} {firstName} {patronymic}
           </span>
           <span className="cabinet__personal-data_item">Пошта: {email}</span>
-          {/* <button  style ={{width: '150px'}} className='button'>редагувати дані</button> */}
+          <Button variant="secondary" size="sm" onClick={handleLogout}>
+            Вийти з акаунта
+          </Button>
         </div>
         <div className="cabinet__balance">
           <span className="cabinet__balance_header">
@@ -77,14 +84,11 @@ const Cabinet = () => {
 
                 <CreatePDF bearer={el.bearer} testName={el.testName} />
 
-                {/*             
-                    <Link to = '/createPDF'><div>друкувати сертифікат</div></Link> */}
               </li>
             ))}
           </ul>
         </div>
       </div>
-      <Footer></Footer>
     </div>
   );
 };

@@ -1,11 +1,8 @@
 import React from 'react';
-import Header from '../../Main/Components/Header/Header';
-import Footer from '../../Main/Components/Footer/Footer';
 
 const ArticleThree = () => {
     return (
       <div className="article">
-        <Header></Header>
         <div className="article__container">
           <div className="article__header">
             Основи роботи з токсичними речовинами
@@ -92,7 +89,6 @@ const ArticleThree = () => {
             для запобігання утворенню неприємного запаху та появі плісняви.
           </div>
         </div>
-        <Footer></Footer>
       </div>
     );
 };

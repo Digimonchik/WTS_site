@@ -1,7 +1,5 @@
 import React from "react";
 import schema from './schemas/schema.png';
-import Header from "../../Main/Components/Header/Header";
-import Footer from "../../Main/Components/Footer/Footer";
 
 const ArticleOne = () => {
 
@@ -9,7 +7,6 @@ const ArticleOne = () => {
 
   return (
     <div className="article">
-      <Header></Header>
       <div className="article__container">
         <div className="article__header">
           Інформація для працівників, що задіяні у розробці та впроваджені
@@ -519,7 +516,6 @@ const ArticleOne = () => {
           </ul>
         </div>
       </div>
-      <Footer></Footer>
     </div>
   );
 };

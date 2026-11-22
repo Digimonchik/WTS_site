@@ -1,5 +1,7 @@
 import type { ReactNode } from "react";
 
+import type { LinkRenderProps } from "../SiteHeader/SiteHeader";
+
 import styles from "./SiteFooter.module.scss";
 
 export interface FooterLink {
@@ -36,6 +38,7 @@ export interface SiteFooterProps {
   toTopIcon?: ReactNode;
   onToTop?: () => void;
   note?: ReactNode;
+  renderLink?: (props: LinkRenderProps) => ReactNode;
 }
 
 export function SiteFooter({
@@ -56,6 +59,11 @@ export function SiteFooter({
   toTopIcon,
   onToTop,
   note,
+  renderLink = ({ href, className, children, label }) => (
+    <a href={href} className={className} aria-label={label}>
+      {children}
+    </a>
+  ),
 }: SiteFooterProps) {
   const scrollTop = () => {
     if (onToTop) {
@@ -70,10 +78,17 @@ export function SiteFooter({
       <div className={styles.inner}>
         <div className={styles.columns}>
           <div className={styles.brand}>
-            <a className={styles.logo} href={logoHref}>
-              <span className={styles.logoMark}>{logoMark}</span>
-              <span className={styles.logoWord}>{logoWord}</span>
-            </a>
+            {renderLink({
+              href: logoHref,
+              className: styles.logo,
+              label: `${logoMark} ${logoWord} — головна`,
+              children: (
+                <>
+                  <span className={styles.logoMark}>{logoMark}</span>
+                  <span className={styles.logoWord}>{logoWord}</span>
+                </>
+              ),
+            })}
 
             {tagline ? <p className={styles.tagline}>{tagline}</p> : null}
 
@@ -102,9 +117,7 @@ export function SiteFooter({
               <ul className={styles.list}>
                 {col.links.map((l) => (
                   <li key={`${l.href}|${l.label}`}>
-                    <a className={styles.link} href={l.href}>
-                      {l.label}
-                    </a>
+                    {renderLink({ href: l.href, className: styles.link, children: l.label })}
                   </li>
                 ))}
               </ul>
@@ -118,10 +131,16 @@ export function SiteFooter({
                 <p className={styles.contactText}>{contactText}</p>
               ) : null}
               {contactLabel ? (
-                <a className={styles.contactLink} href={contactHref}>
-                  {contactLabel}
-                  {contactIcon}
-                </a>
+                renderLink({
+                  href: contactHref,
+                  className: styles.contactLink,
+                  children: (
+                    <>
+                      {contactLabel}
+                      {contactIcon}
+                    </>
+                  ),
+                })
               ) : null}
             </div>
           ) : null}
@@ -135,9 +154,7 @@ export function SiteFooter({
               <ul className={styles.legal}>
                 {legal.map((l) => (
                   <li key={`${l.href}|${l.label}`}>
-                    <a className={styles.legalLink} href={l.href}>
-                      {l.label}
-                    </a>
+                    {renderLink({ href: l.href, className: styles.legalLink, children: l.label })}
                   </li>
                 ))}
               </ul>

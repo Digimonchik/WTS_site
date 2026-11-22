@@ -1,11 +1,8 @@
 import React from "react";
-import Header from "../../../Main/Components/Header/Header";
-import Footer from "../../../Main/Components/Footer/Footer";
 
 const LegalInfo = () => {
   return (
     <div className="legal-info">
-      <Header />
       <div className="legal-info__header_container">
         <h2 className="legal-info__header">Юридична інформація і контакти</h2>
         <div className="legal-info__header_description">
@@ -66,7 +63,6 @@ const LegalInfo = () => {
           </div>
         </div>
       </div>
-      <Footer></Footer>
     </div>
   );
 };

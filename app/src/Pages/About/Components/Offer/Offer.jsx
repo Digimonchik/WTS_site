@@ -1,12 +1,9 @@
 import React from "react";
 import OfferPDF from "../Offer/offer.pdf";
-import Header from "../../../Main/Components/Header/Header";
-import Footer from "../../../Main/Components/Footer/Footer";
 
 const Offer = () => {
   return (
     <div className="offer">
-      <Header></Header>
       <div className="offer__button_container">
         <h2 className="offer__button_name">Публічна оферта</h2>
         <a href={OfferPDF} className="offer__button">
@@ -492,7 +489,6 @@ const Offer = () => {
           </li>
         </ul>
       </div>
-      <Footer></Footer>
     </div>
   );
 };

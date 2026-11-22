@@ -5,8 +5,6 @@ import TestForm from "./TestForm";
 import { useDispatch, useSelector } from "react-redux";
 import { TestsArray } from "../../../Arrays/TestsArray";
 import { updateBalance } from "../../../store/ReduxStore/balanceSlice";
-import Header from "../../Main/Components/Header/Header";
-import Footer from "../../Main/Components/Footer/Footer";
 import WarningPopup from "../../../CommonComponents/WarningPopup/WarningPopup";
 
 const TestPage = () => {
@@ -47,7 +45,6 @@ const TestPage = () => {
   return (
     <div className="testPage">
       {warning && <WarningPopup showWarning={handleWarning()}/>}
-      <Header></Header>
 
       
       {!isBought && 
@@ -121,7 +118,6 @@ const TestPage = () => {
         </div>
       )}
       {isBought && <TestForm testObj={testObj} user={userInfo} />}
-      <Footer></Footer>
     </div>
   );
 };
