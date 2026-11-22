@@ -53,7 +53,7 @@ export async function createTestContext(
 
 export async function resetData(db: Db) {
   await db.query(
-    "truncate users, refresh_tokens, tests_done, certificates, content restart identity cascade",
+    "truncate users, refresh_tokens, tests_done, certificates, content, courses restart identity cascade",
   );
 }
 
