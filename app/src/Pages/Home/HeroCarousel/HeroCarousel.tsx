@@ -7,11 +7,11 @@ import type { TextKey } from "../../../content/texts";
 import { buttonClassName, buttonIconClassName } from "../../../ui/Button/Button";
 import { ArrowLeftIcon, ArrowRightIcon } from "../../../assets/icons";
 
-import kitchen640 from "../../../assets/images/home/hero-kitchen-640.webp";
-import kitchen1000 from "../../../assets/images/home/hero-kitchen-1000.webp";
-import culinary768 from "../../../assets/images/home/hero-culinary-768.webp";
+import kitchen700 from "../../../assets/images/home/hero-kitchen-700.webp";
+import kitchen1400 from "../../../assets/images/home/hero-kitchen-1400.webp";
+import culinary1024 from "../../../assets/images/home/hero-culinary-1024.webp";
 import culinary1536 from "../../../assets/images/home/hero-culinary-1536.webp";
-import service768 from "../../../assets/images/home/hero-service-768.webp";
+import service1024 from "../../../assets/images/home/hero-service-1024.webp";
 import service1536 from "../../../assets/images/home/hero-service-1536.webp";
 
 import styles from "./HeroCarousel.module.scss";
@@ -40,10 +40,10 @@ const SLIDES: Slide[] = [
     layout: "full",
     href: "/courses",
     image: {
-      src: kitchen1000,
-      srcSet: `${kitchen640} 640w, ${kitchen1000} 1000w`,
-      width: 1000,
-      height: 540,
+      src: kitchen1400,
+      srcSet: `${kitchen700} 700w, ${kitchen1400} 1400w`,
+      width: 1400,
+      height: 756,
     },
     eyebrow: "home.hero-1-eyebrow",
     title: "home.hero-1-title",
@@ -56,7 +56,7 @@ const SLIDES: Slide[] = [
     href: "/courses",
     image: {
       src: culinary1536,
-      srcSet: `${culinary768} 768w, ${culinary1536} 1536w`,
+      srcSet: `${culinary1024} 1024w, ${culinary1536} 1536w`,
       width: 1536,
       height: 1024,
     },
@@ -71,7 +71,7 @@ const SLIDES: Slide[] = [
     href: "/programs",
     image: {
       src: service1536,
-      srcSet: `${service768} 768w, ${service1536} 1536w`,
+      srcSet: `${service1024} 1024w, ${service1536} 1536w`,
       width: 1536,
       height: 1024,
     },
