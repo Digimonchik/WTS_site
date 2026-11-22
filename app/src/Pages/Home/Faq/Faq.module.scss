@@ -111,6 +111,23 @@
   }
 }
 
+.link {
+  color: var(--color-accent);
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  border-radius: 4px;
+
+  @include mx.focus-ring(2px);
+
+  @include bp.hover-supported {
+    &:hover {
+      text-decoration-thickness: 2px;
+    }
+  }
+}
+
 .answer {
   margin: 12px 0 0;
   font-size: var(--text-body);

@@ -1,12 +1,25 @@
+import { Link } from "react-router-dom";
+
 import { useTexts } from "../../../content/useText";
 import type { TextKey } from "../../../content/texts";
 
 import styles from "./Faq.module.scss";
 
-const ITEMS: Array<{ question: TextKey; answer: TextKey }> = [
+interface FaqItem {
+  question: TextKey;
+  answer: TextKey;
+  link?: { href: string; label: TextKey };
+}
+
+const ITEMS: FaqItem[] = [
   { question: "home.faq-1-question", answer: "home.faq-1-answer" },
   { question: "home.faq-2-question", answer: "home.faq-2-answer" },
   { question: "home.faq-3-question", answer: "home.faq-3-answer" },
+  {
+    question: "home.faq-4-question",
+    answer: "home.faq-4-answer",
+    link: { href: "/sertificates", label: "home.faq-4-link" },
+  },
 ];
 
 export default function Faq() {
@@ -28,7 +41,17 @@ export default function Faq() {
               <span>{t(item.question)}</span>
               <span className={styles.marker} aria-hidden="true" />
             </summary>
-            <p className={styles.answer}>{t(item.answer)}</p>
+            <p className={styles.answer}>
+              {t(item.answer)}
+              {item.link ? (
+                <>
+                  {" "}
+                  <Link to={item.link.href} className={styles.link}>
+                    {t(item.link.label)}
+                  </Link>
+                </>
+              ) : null}
+            </p>
           </details>
         ))}
       </div>
