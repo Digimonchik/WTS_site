@@ -1,0 +1,123 @@
+@use "../../../styles/mixins" as mx;
+@use "../../../styles/breakpoints" as bp;
+
+.section {
+  @include mx.container(var(--container-max));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  padding-block: var(--space-32);
+  font-family: var(--font-sans);
+
+  @include bp.up("lg") {
+    display: grid;
+    grid-template-columns: minmax(0, 530fr) minmax(0, 742fr);
+    align-items: start;
+    gap: 64px;
+    padding-block: var(--space-48);
+  }
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 4px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  color: var(--color-accent);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-h2);
+  line-height: var(--leading-h2);
+  font-weight: var(--weight-bold);
+  color: var(--color-heading);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+}
+
+.item {
+  padding: var(--space-16) 0 var(--space-16);
+
+  & + & {
+    border-top: 1px solid var(--color-border);
+  }
+}
+
+.question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  min-height: 30px;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-strong);
+  list-style: none;
+  cursor: pointer;
+  border-radius: var(--radius-8);
+
+  @include mx.focus-ring(4px);
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+
+.marker {
+  position: relative;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  color: var(--color-accent);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 2px;
+    margin: -1px 0 0 -6px;
+    border-radius: 2px;
+    background-color: currentColor;
+    transition: transform 0.2s ease;
+  }
+
+  &::after {
+    transform: rotate(90deg);
+  }
+
+  .item[open] &::after {
+    transform: rotate(0deg);
+  }
+
+  @include bp.reduced-motion {
+    &::before,
+    &::after {
+      transition: none;
+    }
+  }
+}
+
+.answer {
+  margin: 12px 0 0;
+  font-size: var(--text-body);
+  line-height: 25px;
+  color: var(--color-text);
+
+  @include bp.up("lg") {
+    line-height: var(--leading-body);
+  }
+}

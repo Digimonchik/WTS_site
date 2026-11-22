@@ -114,6 +114,14 @@ export const TEXTS = define({
   "home.materials-label": { value: "Статті та нормативні матеріали", section: "home", note: "Назва списку для екранних читачів" },
   "home.materials-more": { value: "Показати ще", section: "home", note: "Кнопка під матеріалами на телефоні, показує решту карток" },
   "home.materials-new-tab": { value: "(відкриється в новій вкладці)", section: "home", note: "Для екранних читачів біля зовнішніх посилань" },
+  "home.faq-eyebrow": { value: "Перед початком", section: "home", note: "Секція питань, напис над заголовком" },
+  "home.faq-title": { value: "Залишились питання?", section: "home", note: "Секція питань, заголовок" },
+  "home.faq-1-question": { value: "З якого рівня почати?", section: "home", note: "Питання 1" },
+  "home.faq-1-answer": { value: "Орієнтуйтеся на тему, зміст програми та свої робочі завдання. Перед вибором перегляньте програму навчання.", section: "home", note: "Відповідь 1" },
+  "home.faq-2-question": { value: "Де буде обраний курс після реєстрації?", section: "home", note: "Питання 2" },
+  "home.faq-2-answer": { value: "Обраний курс зберігається в замовленні. Повторно шукати його в каталозі не потрібно.", section: "home", note: "Відповідь 2" },
+  "home.faq-3-question": { value: "Де знайти сертифікат?", section: "home", note: "Питання 3" },
+  "home.faq-3-answer": { value: "В особистому кабінеті для документів є окремий розділ. Умови отримання зазначаються в програмі конкретного курсу.", section: "home", note: "Відповідь 3" },
 
   "general.loading": { value: "Завантаження…", section: "general", note: "Для екранних читачів, поки відкривається сторінка" },
 
