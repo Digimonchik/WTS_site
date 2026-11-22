@@ -148,6 +148,9 @@ export const TEXTS = define({
   "library.documents-eyebrow": { value: "Законодавство", section: "library", note: "Розділ документів, напис над заголовком" },
   "library.documents-title": { value: "Нормативні документи", section: "library", note: "Розділ документів, заголовок і кнопка вгорі сторінки" },
   "library.documents-lead": { value: "Офіційні тексти на сайті Верховної Ради України. Відкриваються в новій вкладці.", section: "library", note: "Розділ документів, текст під заголовком" },
+  "library.breadcrumbs-label": { value: "Ви тут", section: "library", note: "Навігаційний ланцюжок над заголовком статті, для екранних читачів" },
+  "library.more-title": { value: "Інші статті", section: "library", note: "Блок під статтею" },
+  "library.more-all": { value: "Усі матеріали", section: "library", note: "Посилання в блоці під статтею" },
 
   "general.loading": { value: "Завантаження…", section: "general", note: "Для екранних читачів, поки відкривається сторінка" },
 

@@ -22,9 +22,9 @@ const CoursePage = lazy(() => import("./Pages/Courses/CoursePage/CoursePage"));
 const Cabinet = lazy(() => import("./Pages/Cabinet/Cabinet"));
 const AboutPage = lazy(() => import("./Pages/About/AboutPage"));
 const PDFPage = lazy(() => import("./Pages/CreatePDF/PDFPage"));
-const ArticleOne = lazy(() => import("./Pages/Articles/Pages/ArticleOne"));
-const ArticleTwo = lazy(() => import("./Pages/Articles/Pages/ArticleTwo"));
-const ArticleThree = lazy(() => import("./Pages/Articles/Pages/ArticleThree"));
+const HaccpBasics = lazy(() => import("./Pages/Library/articles/HaccpBasics"));
+const HaccpAdvanced = lazy(() => import("./Pages/Library/articles/HaccpAdvanced"));
+const Toxics = lazy(() => import("./Pages/Library/articles/Toxics"));
 const Certificates = lazy(() => import("./Pages/Certificates/Certificates"));
 const Programs = lazy(() => import("./Pages/Programs/Programs"));
 const LegalInfo = lazy(() => import("./Pages/About/Components/LegalInfo/LegalInfo"));
@@ -66,13 +66,13 @@ function App() {
         <Route element={<SiteLayout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="articles" element={<LibraryPage />} />
+          <Route path="articles/article-basics" element={<HaccpBasics />} />
+          <Route path="articles/article-advanced" element={<HaccpAdvanced />} />
+          <Route path="articles/article-toxics" element={<Toxics />} />
           <Route element={<LegacyFrame />}>
             <Route path="courses" element={<Courses />} />
             <Route path="course/:id" element={<CoursePage />} />
             <Route path="programs" element={<Programs />} />
-            <Route path="articles/article-toxics" element={<ArticleThree />} />
-            <Route path="articles/article-basics" element={<ArticleOne />} />
-            <Route path="articles/article-advanced" element={<ArticleTwo />} />
             <Route path="about" element={<AboutPage />} />
             <Route path="about/legal-info" element={<LegalInfo />} />
             <Route path="about/offer" element={<Offer />} />
