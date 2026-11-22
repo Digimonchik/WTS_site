@@ -117,6 +117,10 @@
     }
   }
 
+  &.active {
+    background-color: var(--color-surface-muted);
+  }
+
   svg {
     width: 20px;
     height: 20px;

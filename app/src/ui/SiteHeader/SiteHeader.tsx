@@ -29,6 +29,7 @@ export interface SiteHeaderProps {
   accountHref?: string;
   accountLabel?: string;
   accountIcon?: ReactNode;
+  accountActive?: boolean;
   ctaHref?: string;
   ctaLabel?: string;
   ctaIcon?: ReactNode;
@@ -62,6 +63,7 @@ export function SiteHeader({
   accountHref,
   accountLabel = "Особистий кабінет",
   accountIcon,
+  accountActive = false,
   ctaHref,
   ctaLabel = "Обрати курс",
   ctaIcon,
@@ -136,7 +138,8 @@ export function SiteHeader({
             <span className={styles.wideOnly}>
               {renderLink({
                 href: accountHref,
-                className: styles.iconButton,
+                className: cx(styles.iconButton, accountActive && styles.active),
+                current: accountActive,
                 label: accountLabel,
                 children: accountIcon,
               })}
@@ -182,7 +185,8 @@ export function SiteHeader({
               <li className={styles.narrowOnly}>
                 {renderLink({
                   href: accountHref,
-                  className: styles.panelLink,
+                  className: cx(styles.panelLink, accountActive && styles.active),
+                  current: accountActive,
                   onClick: close,
                   children: (
                     <>

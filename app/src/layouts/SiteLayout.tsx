@@ -61,6 +61,7 @@ export default function SiteLayout() {
         accountHref={isAuth ? "/cabinet" : "/auth/login"}
         accountLabel={isAuth ? t("header.account") : t("header.login")}
         accountIcon={<UserIcon />}
+        accountActive={under("/cabinet", "/auth")}
         ctaHref="/courses"
         ctaLabel={t("header.cta")}
         ctaIcon={<ArrowUpRightIcon />}
