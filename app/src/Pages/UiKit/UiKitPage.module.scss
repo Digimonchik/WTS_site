@@ -5,11 +5,6 @@
   min-height: 100dvh;
   background-color: var(--color-surface);
   padding-block: var(--space-48);
-
-  &,
-  :global(*) {
-    font-family: var(--font-sans);
-  }
 }
 
 .inner {

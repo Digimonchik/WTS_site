@@ -4,11 +4,6 @@
   min-height: 100dvh;
   width: 100%;
   background-color: var(--color-surface-muted);
-
-  &,
-  :global(*) {
-    font-family: var(--font-sans);
-  }
 }
 
 .bar {
