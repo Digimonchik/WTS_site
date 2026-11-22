@@ -43,31 +43,6 @@ export default function AboutPage() {
         <p className={styles.lead}>{t("about.lead")}</p>
       </section>
 
-      <section className={styles.areas} aria-labelledby="about-areas-title">
-        <div className={styles.areasInner}>
-          <h2 id="about-areas-title" className={styles.sectionTitle}>
-            {t("about.areas-title")}
-          </h2>
-          <ul className={styles.areaList}>
-            {AREAS.map((area) => (
-              <li key={area.id} className={styles.area}>
-                <span className={`${styles.areaIcon} ${styles[area.tone]}`} aria-hidden="true">
-                  {area.icon}
-                </span>
-                <h3 className={styles.areaTitle}>{t(area.title)}</h3>
-                <p className={styles.areaText}>{t(area.text)}</p>
-                <Link to={area.href} className={styles.areaLink}>
-                  {t(area.link)}
-                  <span className={styles.areaLinkIcon} aria-hidden="true">
-                    <ArrowRightIcon />
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
       <section className={styles.documents} aria-labelledby="about-docs-title">
         <div className={styles.docsHead}>
           <p className={styles.eyebrow}>{t("legal.eyebrow")}</p>
@@ -93,6 +68,31 @@ export default function AboutPage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className={styles.areas} aria-labelledby="about-areas-title">
+        <div className={styles.areasInner}>
+          <h2 id="about-areas-title" className={styles.sectionTitle}>
+            {t("about.areas-title")}
+          </h2>
+          <ul className={styles.areaList}>
+            {AREAS.map((area) => (
+              <li key={area.id} className={styles.area}>
+                <span className={`${styles.areaIcon} ${styles[area.tone]}`} aria-hidden="true">
+                  {area.icon}
+                </span>
+                <h3 className={styles.areaTitle}>{t(area.title)}</h3>
+                <p className={styles.areaText}>{t(area.text)}</p>
+                <Link to={area.href} className={styles.areaLink}>
+                  {t(area.link)}
+                  <span className={styles.areaLinkIcon} aria-hidden="true">
+                    <ArrowRightIcon />
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <FinalCta />
