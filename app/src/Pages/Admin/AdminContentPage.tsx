@@ -18,6 +18,7 @@ const SECTION_TITLES: Record<string, string> = {
   header: "Шапка",
   footer: "Підвал",
   home: "Головна",
+  library: "Корисні матеріали",
   "not-found": "Сторінка 404",
   general: "Загальне",
 };

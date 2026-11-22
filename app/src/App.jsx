@@ -13,7 +13,7 @@ import { checkAuth, setLoading } from "./store/ReduxStore/authSlice";
 import { fetchContent } from "./store/ReduxStore/contentSlice";
 
 const Courses = lazy(() => import("./Pages/Courses/Courses"));
-const Articles = lazy(() => import("./Pages/Articles/Articles"));
+const LibraryPage = lazy(() => import("./Pages/Library/LibraryPage"));
 const Tests = lazy(() => import("./Pages/Tests/Tests"));
 const AuthPage = lazy(() => import("./Pages/Auth/AuthPage"));
 const RegistrationForm = lazy(() => import("./Pages/Auth/Components/RegistrationPage/RegistrationForm"));
@@ -65,11 +65,11 @@ function App() {
       <Routes>
         <Route element={<SiteLayout />}>
           <Route path="/" element={<HomePage />} />
+          <Route path="articles" element={<LibraryPage />} />
           <Route element={<LegacyFrame />}>
             <Route path="courses" element={<Courses />} />
             <Route path="course/:id" element={<CoursePage />} />
             <Route path="programs" element={<Programs />} />
-            <Route path="articles" element={<Articles />} />
             <Route path="articles/article-toxics" element={<ArticleThree />} />
             <Route path="articles/article-basics" element={<ArticleOne />} />
             <Route path="articles/article-advanced" element={<ArticleTwo />} />

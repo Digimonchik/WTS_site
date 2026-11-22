@@ -137,6 +137,18 @@ export const TEXTS = define({
   "home.cta-title": { value: "Почніть із потрібних знань.", section: "home", note: "Останній блок головної, заголовок" },
   "home.cta-button": { value: "Обрати курс", section: "home", note: "Помаранчева кнопка в останньому блоці" },
 
+  "library.eyebrow": { value: "Статті та корисні матеріали", section: "library", note: "Напис над заголовком сторінки" },
+  "library.title": { value: "Корисні матеріали", section: "library", note: "Заголовок сторінки" },
+  "library.lead": { value: "Статті для підготовки до навчання і тестування та нормативні документи, на які варто зважати в роботі.", section: "library", note: "Текст під заголовком" },
+  "library.jump-label": { value: "Розділи сторінки", section: "library", note: "Для екранних читачів" },
+  "library.articles-eyebrow": { value: "Для підготовки", section: "library", note: "Розділ статей, напис над заголовком" },
+  "library.articles-title": { value: "Статті", section: "library", note: "Розділ статей, заголовок і кнопка вгорі сторінки" },
+  "library.article-label": { value: "Стаття", section: "library", note: "Підпис над назвою статті, поруч номер" },
+  "library.article-action": { value: "Читати статтю", section: "library", note: "Посилання внизу картки статті" },
+  "library.documents-eyebrow": { value: "Законодавство", section: "library", note: "Розділ документів, напис над заголовком" },
+  "library.documents-title": { value: "Нормативні документи", section: "library", note: "Розділ документів, заголовок і кнопка вгорі сторінки" },
+  "library.documents-lead": { value: "Офіційні тексти на сайті Верховної Ради України. Відкриваються в новій вкладці.", section: "library", note: "Розділ документів, текст під заголовком" },
+
   "general.loading": { value: "Завантаження…", section: "general", note: "Для екранних читачів, поки відкривається сторінка" },
 
   "not-found.code": { value: "Помилка 404", section: "not-found", note: "Невеликий напис над заголовком" },
