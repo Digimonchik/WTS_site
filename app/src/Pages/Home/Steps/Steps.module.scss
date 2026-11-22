@@ -2,6 +2,9 @@
 @use "../../../styles/breakpoints" as bp;
 
 .section {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
   background-color: var(--color-surface-muted);
   font-family: var(--font-sans);
 }
