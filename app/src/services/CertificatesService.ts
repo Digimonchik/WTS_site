@@ -63,11 +63,6 @@ class CertificatesService {
     }
   }
 
-  static async getAll(): Promise<Certificate[]> {
-    const response = await api.get("/certificates/getall");
-    return response.data;
-  }
-
   static async list(page = 1, limit = 20, q = ""): Promise<CertificatePage> {
     const response = await api.get("/certificates", { params: { page, limit, q } });
     return response.data;

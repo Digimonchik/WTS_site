@@ -1,7 +1,7 @@
 import React, { useEffect, lazy, Suspense } from "react";
 
 import Main from "./Pages/Main/Components/Main/Main";
-import { Route, Routes } from "react-router";
+import { Navigate, Route, Routes } from "react-router";
 import LoginForm from "./Pages/Login/LoginForm";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchBalance } from "./store/ReduxStore/balanceSlice";
@@ -26,10 +26,10 @@ const Programs = lazy(() => import("./Pages/Programs/Programs"));
 const LegalInfo = lazy(() => import("./Pages/About/Components/LegalInfo/LegalInfo"));
 const Offer = lazy(() => import("./Pages/About/Components/Offer/Offer"));
 const Payment = lazy(() => import("./Pages/About/Components/Payment/Payment"));
-const AddCertificatePage = lazy(() => import("./Pages/AddCertificate/AddCertificatePage"));
 const UiKitPage = lazy(() => import("./Pages/UiKit/UiKitPage"));
 const RequireAdmin = lazy(() => import("./Pages/Admin/RequireAdmin"));
 const AdminContentPage = lazy(() => import("./Pages/Admin/AdminContentPage"));
+const AdminCertificatesPage = lazy(() => import("./Pages/Admin/AdminCertificatesPage"));
 
 function App() {
   const dispatch = useDispatch();
@@ -74,12 +74,11 @@ function App() {
             path="sertificates"
             element={<Certificates></Certificates>}
           ></Route>
-          <Route
-            path="/certificates/add"
-            element={<AddCertificatePage></AddCertificatePage>}
-          ></Route>
+          <Route path="/certificates/add" element={<Navigate to="/admin/certificates" replace />} />
           <Route path="ui-kit" element={<UiKitPage />} />
           <Route path="admin" element={<RequireAdmin />}>
+            <Route index element={<Navigate to="certificates" replace />} />
+            <Route path="certificates" element={<AdminCertificatesPage />} />
             <Route path="content" element={<AdminContentPage />} />
           </Route>
           <Route path="tests" element={<Tests />} />

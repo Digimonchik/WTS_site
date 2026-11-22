@@ -1,0 +1,191 @@
+@use "../../styles/mixins" as mx;
+@use "../../styles/breakpoints" as bp;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  max-width: 880px;
+}
+
+.head {
+  @include mx.stack(var(--space-8));
+}
+
+.title {
+  @include mx.text-h1;
+  margin: 0;
+}
+
+.lead {
+  @include mx.text-body;
+  margin: 0;
+  max-width: 66ch;
+}
+
+.card {
+  @include mx.stack(var(--space-24));
+  padding: var(--space-24);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-20);
+}
+
+.cardTitle {
+  @include mx.text-h3;
+  margin: 0;
+}
+
+.form {
+  @include mx.stack(var(--space-24));
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-16);
+
+  @include bp.up("md") {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.full {
+  @include bp.up("md") {
+    grid-column: 1 / -1;
+  }
+}
+
+.formActions,
+.itemActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.formError {
+  margin: 0;
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  color: var(--error-text);
+}
+
+.notice {
+  margin: 0;
+  padding: var(--space-16);
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  color: var(--success-text);
+  background-color: var(--success-background);
+  border: 1px solid var(--success-border);
+  border-radius: var(--radius-12);
+}
+
+.listSection {
+  @include mx.stack(var(--space-16));
+}
+
+.listHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-16);
+}
+
+.counter {
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  color: var(--color-text-strong);
+}
+
+.search {
+  max-width: 420px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &[aria-busy="true"] {
+    opacity: 0.6;
+  }
+}
+
+.item {
+  @include mx.stack(var(--space-8));
+  padding: var(--space-24);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-12);
+}
+
+.itemHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.itemTitle {
+  margin: 0;
+  font-size: var(--text-h3);
+  line-height: var(--leading-h3);
+  font-weight: var(--weight-bold);
+  color: var(--color-heading);
+}
+
+.itemDate {
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  color: var(--color-text);
+}
+
+.itemBearer {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-strong);
+}
+
+.itemName,
+.itemDescription {
+  margin: 0;
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  color: var(--color-text);
+}
+
+.itemActions {
+  margin-top: var(--space-8);
+}
+
+.confirm {
+  @include mx.stack(var(--space-8));
+  margin-top: var(--space-8);
+  padding: var(--space-16);
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  color: var(--error-text);
+  background-color: var(--error-background);
+  border: 1px solid var(--error-border);
+  border-radius: var(--radius-12);
+}
+
+.empty {
+  @include mx.text-body;
+  margin: 0;
+}
+
+.pager {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-16);
+}

@@ -38,7 +38,7 @@ const Cabinet = () => {
       <Header></Header>
       {role === "admin" && (
         <Link
-          to={"/certificates/add"}
+          to={"/admin/certificates"}
           className="button"
           style={{
             justifySelf: "center",

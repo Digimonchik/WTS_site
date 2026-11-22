@@ -36,6 +36,33 @@
   font-weight: var(--weight-bold);
 }
 
+.nav {
+  display: flex;
+  gap: var(--space-4);
+  margin-inline: var(--space-16) auto;
+}
+
+.navLink {
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  font-weight: var(--weight-semibold);
+  color: var(--color-accent);
+  text-decoration: none;
+  padding: var(--space-8) 12px;
+  border-radius: var(--radius-8);
+
+  @include mx.focus-ring;
+
+  &:hover {
+    background-color: var(--color-surface-muted);
+  }
+}
+
+.navActive {
+  background-color: var(--color-surface-muted);
+  color: var(--color-heading);
+}
+
 .back {
   font-size: var(--text-ui);
   line-height: var(--leading-ui);
