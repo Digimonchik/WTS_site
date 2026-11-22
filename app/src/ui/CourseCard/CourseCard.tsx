@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import Button from "../Button/Button";
+import Button, { buttonClassName } from "../Button/Button";
 import styles from "./CourseCard.module.scss";
 
 export type CourseLevel = "one" | "two" | "three";
@@ -13,6 +13,8 @@ export interface CourseCardProps {
   icon?: ReactNode;
   actionLabel: ReactNode;
   actionIcon?: ReactNode;
+  actionHref?: string;
+  actionNewTabLabel?: string;
   onAction?: () => void;
   className?: string;
 }
@@ -34,9 +36,17 @@ export function CourseCard({
   icon,
   actionLabel,
   actionIcon,
+  actionHref,
+  actionNewTabLabel,
   onAction,
   className,
 }: CourseCardProps) {
+  const iconNode = actionIcon ? (
+    <span className={styles.actionIcon} aria-hidden="true">
+      {actionIcon}
+    </span>
+  ) : null;
+
   return (
     <article className={cx(styles.card, className)}>
       <div className={cx(styles.header, LEVEL_CLASS[level])}>
@@ -51,15 +61,34 @@ export function CourseCard({
 
       <div className={styles.body}>
         <h3 className={styles.title}>{title}</h3>
-        <Button
-          variant="secondary"
-          size="lg"
-          fullWidth
-          onClick={onAction}
-          endIcon={actionIcon}
-        >
-          {actionLabel}
-        </Button>
+        {actionHref ? (
+          <a
+            href={actionHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={cx(
+              buttonClassName({ variant: "secondary", size: "lg", fullWidth: true }),
+              styles.action
+            )}
+          >
+            {actionLabel}
+            {actionNewTabLabel ? (
+              <span className="visually-hidden">{actionNewTabLabel}</span>
+            ) : null}
+            {iconNode}
+          </a>
+        ) : (
+          <Button
+            variant="secondary"
+            size="lg"
+            fullWidth
+            onClick={onAction}
+            className={styles.action}
+          >
+            {actionLabel}
+            {iconNode}
+          </Button>
+        )}
       </div>
     </article>
   );
