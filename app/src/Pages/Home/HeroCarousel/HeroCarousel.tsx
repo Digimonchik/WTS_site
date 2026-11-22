@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import type { KeyboardEvent, PointerEvent } from "react";
+import type { CSSProperties, KeyboardEvent, PointerEvent } from "react";
 import { Link } from "react-router-dom";
 
 import { useTexts } from "../../../content/useText";
@@ -133,6 +133,7 @@ export default function HeroCarousel() {
     >
       <div
         className={styles.track}
+        style={{ "--hero-index": active } as CSSProperties}
         aria-live="polite"
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
@@ -144,7 +145,7 @@ export default function HeroCarousel() {
           return (
             <div
               key={slide.id}
-              className={cx(styles.slide, styles[slide.layout], isActive && styles.active)}
+              className={cx(styles.slide, styles[slide.layout])}
               role="group"
               aria-roledescription="слайд"
               aria-label={`${index + 1} із ${count}`}
