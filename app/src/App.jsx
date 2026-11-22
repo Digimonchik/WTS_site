@@ -28,6 +28,8 @@ const Offer = lazy(() => import("./Pages/About/Components/Offer/Offer"));
 const Payment = lazy(() => import("./Pages/About/Components/Payment/Payment"));
 const AddCertificatePage = lazy(() => import("./Pages/AddCertificate/AddCertificatePage"));
 const UiKitPage = lazy(() => import("./Pages/UiKit/UiKitPage"));
+const RequireAdmin = lazy(() => import("./Pages/Admin/RequireAdmin"));
+const AdminContentPage = lazy(() => import("./Pages/Admin/AdminContentPage"));
 
 function App() {
   const dispatch = useDispatch();
@@ -77,6 +79,9 @@ function App() {
             element={<AddCertificatePage></AddCertificatePage>}
           ></Route>
           <Route path="ui-kit" element={<UiKitPage />} />
+          <Route path="admin" element={<RequireAdmin />}>
+            <Route path="content" element={<AdminContentPage />} />
+          </Route>
           <Route path="tests" element={<Tests />} />
           <Route path="createPdf" element={<PDFPage />}></Route>
           <Route path="auth" element={<AuthPage />}>

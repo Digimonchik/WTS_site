@@ -1,0 +1,129 @@
+@use "../../styles/mixins" as mx;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  max-width: 880px;
+}
+
+.head {
+  @include mx.stack(var(--space-8));
+}
+
+.title {
+  @include mx.text-h1;
+  margin: 0;
+}
+
+.lead {
+  @include mx.text-body;
+  margin: 0;
+  max-width: 64ch;
+}
+
+.counters {
+  margin: 0;
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  color: var(--color-text-strong);
+}
+
+.search {
+  max-width: 420px;
+}
+
+.section {
+  @include mx.stack(var(--space-16));
+}
+
+.sectionTitle {
+  @include mx.text-h2;
+  margin: 0;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding: var(--space-24);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-12);
+}
+
+.rowHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.key {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+  font-size: var(--text-ui);
+  color: var(--color-text-strong);
+}
+
+.badge,
+.badgeMuted {
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  padding: 2px var(--space-8);
+  border-radius: var(--radius-8);
+}
+
+.badge {
+  color: var(--success-text);
+  background-color: var(--success-background);
+}
+
+.badgeMuted {
+  color: var(--color-text);
+  background-color: var(--color-surface-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.ok,
+.error {
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+}
+
+.ok {
+  color: var(--success-text);
+}
+
+.error {
+  margin: 0;
+  color: var(--error-text);
+}
+
+.empty {
+  @include mx.text-body;
+  margin: 0;
+}
+
+.orphanValue {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-text);
+  white-space: pre-line;
+}

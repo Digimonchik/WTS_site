@@ -1,0 +1,65 @@
+@use "../../styles/mixins" as mx;
+
+.page {
+  min-height: 100dvh;
+  width: 100%;
+  background-color: var(--color-surface-muted);
+
+  &,
+  :global(*) {
+    font-family: var(--font-sans);
+  }
+}
+
+.bar {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.barInner {
+  @include mx.container;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 60px;
+}
+
+.brand {
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  font-weight: var(--weight-semibold);
+  color: var(--color-heading);
+}
+
+.brandMark {
+  color: var(--color-accent);
+  font-weight: var(--weight-bold);
+}
+
+.back {
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  font-weight: var(--weight-semibold);
+  color: var(--color-accent);
+  text-decoration: none;
+  padding: var(--space-8) 12px;
+  border-radius: var(--radius-8);
+
+  @include mx.focus-ring;
+
+  &:hover {
+    background-color: var(--color-surface-muted);
+  }
+}
+
+.main {
+  @include mx.container;
+  padding-block: var(--space-32) var(--space-64);
+}
+
+.state {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-text);
+}

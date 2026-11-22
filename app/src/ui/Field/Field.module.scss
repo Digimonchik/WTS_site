@@ -47,13 +47,6 @@
   }
 }
 
-textarea.control {
-  height: auto;
-  min-height: calc(var(--field-height) * 2);
-  line-height: var(--leading-body);
-  resize: vertical;
-}
-
 .invalid {
   padding: 12px 13px;
   background-color: var(--error-background);

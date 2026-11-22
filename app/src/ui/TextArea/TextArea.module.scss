@@ -1,0 +1,8 @@
+.textarea {
+  height: auto;
+  min-height: var(--field-height);
+  padding-block: 11px;
+  line-height: var(--leading-body);
+  resize: vertical;
+  field-sizing: content;
+}
