@@ -19,6 +19,8 @@ const SECTION_TITLES: Record<string, string> = {
   footer: "Підвал",
   home: "Головна",
   library: "Корисні матеріали",
+  legal: "Юридичні сторінки",
+  contacts: "Контакти й реквізити",
   "not-found": "Сторінка 404",
   general: "Загальне",
 };

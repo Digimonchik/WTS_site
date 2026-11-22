@@ -102,6 +102,13 @@
   color: var(--color-text);
 }
 
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+
 .prose {
   max-width: 760px;
   font-size: var(--text-body);
@@ -154,7 +161,21 @@
     color: var(--color-heading);
   }
 
-  ul:not(:global(.steps)) {
+  :global(.clauses) {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 0 0 var(--space-16);
+    padding: 0;
+    list-style: none;
+
+    strong {
+      color: var(--color-accent);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  ul:not(:global(.steps)):not(:global(.clauses)) {
     margin: 0 0 var(--space-16);
     padding-left: 22px;
 

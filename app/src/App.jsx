@@ -27,9 +27,9 @@ const HaccpAdvanced = lazy(() => import("./Pages/Library/articles/HaccpAdvanced"
 const Toxics = lazy(() => import("./Pages/Library/articles/Toxics"));
 const Certificates = lazy(() => import("./Pages/Certificates/Certificates"));
 const Programs = lazy(() => import("./Pages/Programs/Programs"));
-const LegalInfo = lazy(() => import("./Pages/About/Components/LegalInfo/LegalInfo"));
-const Offer = lazy(() => import("./Pages/About/Components/Offer/Offer"));
-const Payment = lazy(() => import("./Pages/About/Components/Payment/Payment"));
+const LegalInfoPage = lazy(() => import("./Pages/Legal/LegalInfoPage"));
+const OfferPage = lazy(() => import("./Pages/Legal/OfferPage"));
+const PaymentPage = lazy(() => import("./Pages/Legal/PaymentPage"));
 const UiKitPage = lazy(() => import("./Pages/UiKit/UiKitPage"));
 const RequireAdmin = lazy(() => import("./Pages/Admin/RequireAdmin"));
 const AdminContentPage = lazy(() => import("./Pages/Admin/AdminContentPage"));
@@ -69,14 +69,14 @@ function App() {
           <Route path="articles/article-basics" element={<HaccpBasics />} />
           <Route path="articles/article-advanced" element={<HaccpAdvanced />} />
           <Route path="articles/article-toxics" element={<Toxics />} />
+          <Route path="about/legal-info" element={<LegalInfoPage />} />
+          <Route path="about/offer" element={<OfferPage />} />
+          <Route path="about/payment" element={<PaymentPage />} />
           <Route element={<LegacyFrame />}>
             <Route path="courses" element={<Courses />} />
             <Route path="course/:id" element={<CoursePage />} />
             <Route path="programs" element={<Programs />} />
             <Route path="about" element={<AboutPage />} />
-            <Route path="about/legal-info" element={<LegalInfo />} />
-            <Route path="about/offer" element={<Offer />} />
-            <Route path="about/payment" element={<Payment />} />
             <Route path="sertificates" element={<Certificates />} />
             <Route path="cabinet" element={<Cabinet />} />
             <Route path="tests" element={<Tests />} />

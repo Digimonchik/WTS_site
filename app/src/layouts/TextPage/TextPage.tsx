@@ -14,6 +14,7 @@ export interface TextPageProps {
   lead?: ReactNode;
   breadcrumbs?: Crumb[];
   breadcrumbsLabel?: string;
+  actions?: ReactNode;
   children: ReactNode;
   after?: ReactNode;
 }
@@ -24,6 +25,7 @@ export default function TextPage({
   lead,
   breadcrumbs = [],
   breadcrumbsLabel = "Ви тут",
+  actions,
   children,
   after,
 }: TextPageProps) {
@@ -54,6 +56,7 @@ export default function TextPage({
           {eyebrow ? <p className={styles.eyebrow}>{eyebrow}</p> : null}
           <h1 className={styles.title}>{title}</h1>
           {lead ? <p className={styles.lead}>{lead}</p> : null}
+          {actions ? <div className={styles.actions}>{actions}</div> : null}
         </header>
 
         <div className={styles.prose}>{children}</div>
