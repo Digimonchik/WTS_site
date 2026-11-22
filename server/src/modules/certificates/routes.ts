@@ -24,8 +24,6 @@ const toCertificate = (r: CertificateRow) => ({
   description: r.description,
   bearer: r.bearer,
 });
-
-// Публичные поля для проверки сертификата по серии и номеру
 const toPublicCertificate = (r: CertificateRow) => {
   const { id: _id, ...rest } = toCertificate(r);
   return rest;
@@ -34,12 +32,16 @@ const toPublicCertificate = (r: CertificateRow) => {
 const COLUMNS = "id, name, seria, number, date, description, bearer";
 const DUPLICATE = "Сертифікат з таким номером вже є в базі";
 
+const LATIN_TO_CYRILLIC: Record<string, string> = {
+  A: "А", B: "В", C: "С", E: "Е", H: "Н", I: "І",
+  K: "К", M: "М", O: "О", P: "Р", T: "Т", X: "Х",
+};
+
 const seria = z
   .string()
   .trim()
   .regex(/^[\p{L}\p{N}]{1,10}$/u, "Серія: 1–10 літер або цифр")
-  .transform((s) => s.toUpperCase());
-// фронт шлёт номер то строкой, то числом
+  .transform((s) => s.toUpperCase().replace(/[ABCEHIKMOPTX]/g, (ch) => LATIN_TO_CYRILLIC[ch] ?? ch));
 const number = z
   .union([z.string(), z.number()])
   .transform((n) => String(n).trim())
@@ -54,8 +56,6 @@ const fields = {
   date: text(50),
   description: text(5000),
 };
-
-// фронт присылает ещё и id (равный номеру); сервер его игнорирует — id выдаёт БД
 const addSchema = z.object(fields);
 const updateSchema = z
   .object({ id: z.coerce.number().int().positive() })
@@ -81,8 +81,6 @@ export function createCertificatesRouter(deps: {
 }) {
   const { db, auth } = deps;
   const router = Router();
-
-  // Публичная проверка: только точное совпадение серии и номера, без выдачи всего реестра
   router.get("/check", deps.checkLimiter, async (req, res) => {
     const { seria, number } = parse(checkSchema, req.query);
     const { rows } = await db.query<CertificateRow>(
@@ -93,16 +91,12 @@ export function createCertificatesRouter(deps: {
     res.set("Cache-Control", "no-store");
     res.json(toPublicCertificate(rows[0]));
   });
-
-  // Весь реестр одним списком (используют текущие страницы админки)
   router.get("/getall", ...auth.adminOnly, async (_req, res) => {
     const { rows } = await db.query<CertificateRow>(
       `select ${COLUMNS} from certificates order by id`,
     );
     res.json(rows.map(toCertificate));
   });
-
-  // Список с пагинацией и поиском на сервере
   router.get("/", ...auth.adminOnly, async (req, res) => {
     const { page, limit, q } = parse(listSchema, req.query);
     const like = `%${q.replace(/[\\%_]/g, "\\$&")}%`;
@@ -150,7 +144,6 @@ export function createCertificatesRouter(deps: {
     const values: unknown[] = [];
     for (const [column, value] of Object.entries(changes)) {
       if (value === undefined) continue;
-      // имена колонок берутся из схемы выше, не из запроса
       values.push(value);
       sets.push(`${column} = $${values.length}`);
     }

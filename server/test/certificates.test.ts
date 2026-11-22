@@ -51,6 +51,28 @@ describe("публичная проверка GET /certificates/check", () => {
     expect(res.status).toBe(200);
   });
 
+  it("латинские двойники в серии приравниваются к кириллице при проверке", async () => {
+    await add(certificate({ seria: "АВ", number: "2127357" }));
+    const res = await request(ctx.app).get("/server/certificates/check?seria=AB&number=2127357");
+    expect(res.status).toBe(200);
+    expect(res.body.seria).toBe("АВ");
+  });
+
+  it("латиница при добавлении сохраняется кириллицей и находится по кириллице", async () => {
+    const created = await add(certificate({ seria: "ax", number: "7654321" }));
+    expect(created.status).toBe(201);
+    const res = await request(ctx.app).get("/server/certificates/check?seria=АХ&number=7654321");
+    expect(res.status).toBe(200);
+    expect(res.body.seria).toBe("АХ");
+  });
+
+  it("латиница без кириллического двойника остаётся как есть", async () => {
+    await add(certificate({ seria: "QZ", number: "1111111" }));
+    const res = await request(ctx.app).get("/server/certificates/check?seria=qz&number=1111111");
+    expect(res.status).toBe(200);
+    expect(res.body.seria).toBe("QZ");
+  });
+
   it("не работает по префиксу — реестр нельзя перебирать частичными номерами", async () => {
     const res = await request(ctx.app).get("/server/certificates/check?seria=АБ&number=12345");
     expect(res.status).toBe(404);
