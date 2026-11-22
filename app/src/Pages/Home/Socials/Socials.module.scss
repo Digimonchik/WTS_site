@@ -138,16 +138,21 @@
 .figure {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
   gap: 14px;
   width: 100%;
   max-width: 340px;
-  margin: 0 auto;
+  margin: 0;
   padding-top: 12px;
 
   @include bp.up("md") {
     max-width: 430px;
     padding-top: 18px;
+  }
+
+  @include bp.up("lg") {
+    align-items: center;
+    margin-inline: auto;
   }
 }
 
@@ -160,5 +165,8 @@
 .caption {
   font-size: var(--text-ui);
   line-height: var(--leading-ui);
-  text-align: center;
+
+  @include bp.up("lg") {
+    text-align: center;
+  }
 }
