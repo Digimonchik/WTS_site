@@ -1,0 +1,185 @@
+@use "../../styles/mixins" as mx;
+@use "../../styles/breakpoints" as bp;
+
+.dialog {
+  width: min(420px, calc(100vw - 2 * var(--container-gutter)));
+  max-width: none;
+  margin: auto;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-20);
+  background: transparent;
+  overflow: visible;
+  outline: none;
+  font-family: var(--font-sans);
+
+  &::backdrop {
+    background-color: rgba(23, 45, 67, 0.45);
+  }
+
+  &[open] {
+    animation: appear 0.2s ease;
+  }
+
+  &[open]::backdrop {
+    animation: fade 0.2s ease;
+  }
+
+  @include bp.reduced-motion {
+    &[open],
+    &[open]::backdrop {
+      animation: none;
+    }
+  }
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: var(--space-32);
+  border-radius: var(--radius-20);
+  background-color: var(--color-surface);
+  box-shadow: 0 24px 48px rgba(23, 45, 67, 0.24);
+  text-align: center;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 12px;
+  border: none;
+  border-radius: var(--radius-10);
+  background: none;
+  color: var(--color-text);
+  cursor: pointer;
+
+  @include mx.focus-ring;
+  @include mx.transition(background-color);
+
+  @include bp.hover-supported {
+    &:hover {
+      background-color: var(--color-surface-muted);
+    }
+  }
+
+  svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.loading {
+  background-color: var(--color-surface-muted);
+}
+
+.success {
+  background-color: var(--success-background);
+  color: var(--success-text);
+}
+
+.error {
+  background-color: var(--error-background);
+  color: var(--error-text);
+}
+
+.info {
+  background-color: var(--color-surface-muted);
+  color: var(--color-accent);
+}
+
+.mark {
+  font-size: 24px;
+  line-height: 1;
+  font-weight: var(--weight-bold);
+}
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-accent);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+
+  @include bp.reduced-motion {
+    animation-duration: 2.4s;
+  }
+}
+
+.title {
+  margin: 0;
+  padding-top: var(--space-8);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: var(--weight-bold);
+  color: var(--color-heading);
+  text-wrap: balance;
+}
+
+.body {
+  max-width: 300px;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-text);
+
+  p {
+    margin: 0;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}
+
+.auto {
+  margin: var(--space-8) 0 0;
+  font-size: 13px;
+  line-height: 19px;
+  color: var(--color-accent);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
