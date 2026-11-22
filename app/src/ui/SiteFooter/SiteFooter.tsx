@@ -80,7 +80,7 @@ export function SiteFooter({
             {socials.length > 0 ? (
               <ul className={styles.socials}>
                 {socials.map((s) => (
-                  <li key={s.href}>
+                  <li key={`${s.href}|${s.label}`}>
                     <a
                       className={styles.social}
                       href={s.href}
@@ -101,7 +101,7 @@ export function SiteFooter({
               <h3 className={styles.columnTitle}>{col.title}</h3>
               <ul className={styles.list}>
                 {col.links.map((l) => (
-                  <li key={l.href + l.label}>
+                  <li key={`${l.href}|${l.label}`}>
                     <a className={styles.link} href={l.href}>
                       {l.label}
                     </a>
@@ -134,7 +134,7 @@ export function SiteFooter({
             <nav aria-label="Юридична інформація">
               <ul className={styles.legal}>
                 {legal.map((l) => (
-                  <li key={l.href + l.label}>
+                  <li key={`${l.href}|${l.label}`}>
                     <a className={styles.legalLink} href={l.href}>
                       {l.label}
                     </a>

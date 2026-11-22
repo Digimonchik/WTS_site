@@ -59,7 +59,7 @@ export function SiteHeader({
               {nav.map((item) => {
                 const className = cx(styles.navLink, item.active && styles.active);
                 return (
-                  <li key={item.href}>
+                  <li key={`${item.href}|${item.label}`}>
                     {renderLink ? (
                       renderLink(item, className)
                     ) : (
