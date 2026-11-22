@@ -1,5 +1,4 @@
 import React from "react";
-import About from "../About/About";
 import Information from "../Information/Information";
 import Levels from "../Levels/Levels";
 import Example from "../Sertificate-example/Example";
@@ -9,7 +8,6 @@ import Socials from "../Socials/Socials";
 const Main = () => {
   return (
     <div className="main">
-      <About></About>
       <CoursesLink></CoursesLink>
       <Levels></Levels>
       <Information></Information>

@@ -1,5 +1,7 @@
-export { default as ArrowUpIcon } from "./arrow-up.svg?react";
+export { default as ArrowLeftIcon } from "./arrow-left.svg?react";
+export { default as ArrowRightIcon } from "./arrow-right.svg?react";
 export { default as ArrowUpRightIcon } from "./arrow-up-right.svg?react";
+export { default as ArrowUpIcon } from "./arrow-up.svg?react";
 export { default as ChartIcon } from "./chart.svg?react";
 export { default as ChefHatIcon } from "./chef-hat.svg?react";
 export { default as CloseIcon } from "./close.svg?react";

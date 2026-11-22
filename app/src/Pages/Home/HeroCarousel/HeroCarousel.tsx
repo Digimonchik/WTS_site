@@ -1,0 +1,227 @@
+import { useRef, useState } from "react";
+import type { KeyboardEvent, PointerEvent } from "react";
+import { Link } from "react-router-dom";
+
+import { useTexts } from "../../../content/useText";
+import type { TextKey } from "../../../content/texts";
+import { buttonClassName, buttonIconClassName } from "../../../ui/Button/Button";
+import { ArrowLeftIcon, ArrowRightIcon } from "../../../assets/icons";
+
+import kitchen640 from "../../../assets/images/home/hero-kitchen-640.webp";
+import kitchen1000 from "../../../assets/images/home/hero-kitchen-1000.webp";
+import culinary768 from "../../../assets/images/home/hero-culinary-768.webp";
+import culinary1536 from "../../../assets/images/home/hero-culinary-1536.webp";
+import service768 from "../../../assets/images/home/hero-service-768.webp";
+import service1536 from "../../../assets/images/home/hero-service-1536.webp";
+
+import styles from "./HeroCarousel.module.scss";
+
+type SlideLayout = "full" | "side";
+
+interface Slide {
+  id: string;
+  layout: SlideLayout;
+  href: string;
+  image: { src: string; srcSet: string; width: number; height: number };
+  eyebrow: TextKey;
+  title: TextKey;
+  text: TextKey;
+  cta: TextKey;
+}
+
+const SIZES: Record<SlideLayout, string> = {
+  full: "(min-width: 1400px) 1400px, 100vw",
+  side: "(min-width: 1400px) 1008px, (min-width: 1024px) 72vw, 100vw",
+};
+
+const SLIDES: Slide[] = [
+  {
+    id: "courses",
+    layout: "full",
+    href: "/courses",
+    image: {
+      src: kitchen1000,
+      srcSet: `${kitchen640} 640w, ${kitchen1000} 1000w`,
+      width: 1000,
+      height: 540,
+    },
+    eyebrow: "home.hero-1-eyebrow",
+    title: "home.hero-1-title",
+    text: "home.hero-1-text",
+    cta: "home.hero-1-cta",
+  },
+  {
+    id: "culinary",
+    layout: "side",
+    href: "/courses",
+    image: {
+      src: culinary1536,
+      srcSet: `${culinary768} 768w, ${culinary1536} 1536w`,
+      width: 1536,
+      height: 1024,
+    },
+    eyebrow: "home.hero-2-eyebrow",
+    title: "home.hero-2-title",
+    text: "home.hero-2-text",
+    cta: "home.hero-2-cta",
+  },
+  {
+    id: "service",
+    layout: "side",
+    href: "/programs",
+    image: {
+      src: service1536,
+      srcSet: `${service768} 768w, ${service1536} 1536w`,
+      width: 1536,
+      height: 1024,
+    },
+    eyebrow: "home.hero-3-eyebrow",
+    title: "home.hero-3-title",
+    text: "home.hero-3-text",
+    cta: "home.hero-3-cta",
+  },
+];
+
+const SWIPE_THRESHOLD = 50;
+
+const pad = (n: number) => String(n).padStart(2, "0");
+
+const cx = (...parts: Array<string | false | undefined>) => parts.filter(Boolean).join(" ");
+
+export default function HeroCarousel() {
+  const t = useTexts();
+  const [active, setActive] = useState(0);
+  const swipeStart = useRef<{ x: number; y: number } | null>(null);
+  const count = SLIDES.length;
+
+  const go = (index: number) => setActive((index + count) % count);
+  const prev = () => go(active - 1);
+  const next = () => go(active + 1);
+
+  const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      prev();
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      next();
+    }
+  };
+
+  const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === "mouse") return;
+    swipeStart.current = { x: event.clientX, y: event.clientY };
+  };
+
+  const onPointerUp = (event: PointerEvent<HTMLDivElement>) => {
+    const start = swipeStart.current;
+    swipeStart.current = null;
+    if (!start) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    if (Math.abs(dx) < SWIPE_THRESHOLD || Math.abs(dx) < Math.abs(dy)) return;
+    if (dx < 0) next();
+    else prev();
+  };
+
+  return (
+    <section
+      className={styles.hero}
+      aria-roledescription="карусель"
+      aria-label={t("home.hero-label")}
+      onKeyDown={onKeyDown}
+    >
+      <div
+        className={styles.track}
+        aria-live="polite"
+        onPointerDown={onPointerDown}
+        onPointerUp={onPointerUp}
+        onPointerCancel={() => (swipeStart.current = null)}
+      >
+        {SLIDES.map((slide, index) => {
+          const isActive = index === active;
+          const Title = index === 0 ? "h1" : "h2";
+          return (
+            <div
+              key={slide.id}
+              className={cx(styles.slide, styles[slide.layout], isActive && styles.active)}
+              role="group"
+              aria-roledescription="слайд"
+              aria-label={`${index + 1} із ${count}`}
+              aria-hidden={!isActive}
+              inert={!isActive}
+            >
+              <div className={styles.media}>
+                <img
+                  className={styles.image}
+                  src={slide.image.src}
+                  srcSet={slide.image.srcSet}
+                  sizes={SIZES[slide.layout]}
+                  width={slide.image.width}
+                  height={slide.image.height}
+                  alt=""
+                  decoding="async"
+                  fetchPriority={index === 0 ? "high" : "low"}
+                />
+              </div>
+
+              <div className={styles.content}>
+                <p className={styles.eyebrow}>{t(slide.eyebrow)}</p>
+                <Title className={styles.title}>{t(slide.title)}</Title>
+                <p className={styles.text}>{t(slide.text)}</p>
+                <Link
+                  to={slide.href}
+                  className={cx(buttonClassName({ variant: "cta" }), styles.cta)}
+                >
+                  {t(slide.cta)}
+                  <span className={buttonIconClassName} aria-hidden="true">
+                    <ArrowRightIcon />
+                  </span>
+                </Link>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className={styles.controls}>
+        <div className={styles.dots}>
+          {SLIDES.map((slide, index) => (
+            <button
+              key={slide.id}
+              type="button"
+              className={styles.dotButton}
+              aria-label={`Банер ${index + 1}: ${t(slide.eyebrow)}`}
+              aria-current={index === active ? "true" : undefined}
+              onClick={() => go(index)}
+            >
+              <span className={styles.dot} />
+            </button>
+          ))}
+        </div>
+
+        <div className={styles.nav}>
+          <span className={styles.counter} aria-hidden="true">
+            {pad(active + 1)} / {pad(count)}
+          </span>
+          <button
+            type="button"
+            className={styles.arrow}
+            aria-label={t("home.hero-prev")}
+            onClick={prev}
+          >
+            <ArrowLeftIcon />
+          </button>
+          <button
+            type="button"
+            className={styles.arrow}
+            aria-label={t("home.hero-next")}
+            onClick={next}
+          >
+            <ArrowRightIcon />
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+}

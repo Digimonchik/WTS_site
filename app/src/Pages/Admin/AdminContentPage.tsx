@@ -17,6 +17,7 @@ import styles from "./AdminContentPage.module.scss";
 const SECTION_TITLES: Record<string, string> = {
   header: "Шапка",
   footer: "Підвал",
+  home: "Головна",
   "not-found": "Сторінка 404",
   general: "Загальне",
 };

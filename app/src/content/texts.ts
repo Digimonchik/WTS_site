@@ -47,6 +47,34 @@ export const TEXTS = define({
   "footer.instagram": { value: "WTS School в Instagram", section: "footer", note: "Підказка для іконки" },
   "footer.facebook": { value: "WTS School у Facebook", section: "footer", note: "Підказка для іконки" },
 
+  "home.hero-label": { value: "Банери WTS School", section: "home", note: "Назва каруселі для екранних читачів" },
+  "home.hero-prev": { value: "Попередній банер", section: "home", note: "Підказка для стрілки" },
+  "home.hero-next": { value: "Наступний банер", section: "home", note: "Підказка для стрілки" },
+  "home.hero-1-eyebrow": { value: "WTS School · Підвищення кваліфікації", section: "home", note: "Банер 1, напис над заголовком" },
+  "home.hero-1-title": { value: "Нові знання.\nБільше можливостей у професії.", section: "home", note: "Банер 1. Перенос рядка зберігається" },
+  "home.hero-1-text": {
+    value: "Розвивайте професійні навички. Обирайте програму під свої інтереси, досвід і робочі завдання.",
+    section: "home",
+    note: "Банер 1",
+  },
+  "home.hero-1-cta": { value: "Обрати свій курс", section: "home", note: "Банер 1, кнопка" },
+  "home.hero-2-eyebrow": { value: "Кулінарна майстерність", section: "home", note: "Банер 2, напис над заголовком" },
+  "home.hero-2-title": { value: "Від нових технік\nдо власного стилю.", section: "home", note: "Банер 2. Перенос рядка зберігається" },
+  "home.hero-2-text": {
+    value: "Розширюйте знання про кухні світу та технології приготування. Знайдіть програму для свого професійного розвитку.",
+    section: "home",
+    note: "Банер 2",
+  },
+  "home.hero-2-cta": { value: "Обрати програму", section: "home", note: "Банер 2, кнопка" },
+  "home.hero-3-eyebrow": { value: "Сервіс та управління", section: "home", note: "Банер 3, напис над заголовком" },
+  "home.hero-3-title": { value: "Сильна команда.\nПродуманий сервіс.", section: "home", note: "Банер 3. Перенос рядка зберігається" },
+  "home.hero-3-text": {
+    value: "Розвивайте навички організації роботи, обслуговування та управління рестораном. Навчайтеся для нових професійних завдань.",
+    section: "home",
+    note: "Банер 3",
+  },
+  "home.hero-3-cta": { value: "Переглянути програми", section: "home", note: "Банер 3, кнопка" },
+
   "not-found.code": { value: "Помилка 404", section: "not-found", note: "Невеликий напис над заголовком" },
   "not-found.title": { value: "Сторінку не знайдено", section: "not-found" },
   "not-found.text": {

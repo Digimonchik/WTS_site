@@ -1,6 +1,6 @@
 import React, { useEffect, lazy, Suspense } from "react";
 
-import Main from "./Pages/Main/Components/Main/Main";
+import HomePage from "./Pages/Home/HomePage";
 import { Navigate, Route, Routes } from "react-router";
 import LoginForm from "./Pages/Login/LoginForm";
 import SiteLayout from "./layouts/SiteLayout";
@@ -62,8 +62,8 @@ function App() {
     <Suspense fallback={<div className="loading">загрузка...</div>}>
       <Routes>
         <Route element={<SiteLayout />}>
+          <Route path="/" element={<HomePage />} />
           <Route element={<LegacyFrame />}>
-            <Route path="/" element={<Main />} />
             <Route path="courses" element={<Courses />} />
             <Route path="course/:id" element={<CoursePage />} />
             <Route path="programs" element={<Programs />} />
