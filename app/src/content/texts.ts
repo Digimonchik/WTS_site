@@ -46,6 +46,15 @@ export const TEXTS = define({
   "footer.to-top": { value: "На початок", section: "footer" },
   "footer.instagram": { value: "WTS School в Instagram", section: "footer", note: "Підказка для іконки" },
   "footer.facebook": { value: "WTS School у Facebook", section: "footer", note: "Підказка для іконки" },
+
+  "not-found.code": { value: "Помилка 404", section: "not-found", note: "Невеликий напис над заголовком" },
+  "not-found.title": { value: "Сторінку не знайдено", section: "not-found" },
+  "not-found.text": {
+    value: "Можливо, посилання застаріло або в адресі помилка. Поверніться на головну або оберіть курс.",
+    section: "not-found",
+  },
+  "not-found.home": { value: "На головну", section: "not-found", note: "Синя кнопка" },
+  "not-found.courses": { value: "Обрати курс", section: "not-found", note: "Біла кнопка" },
 });
 
 export type TextKey = keyof typeof TEXTS;

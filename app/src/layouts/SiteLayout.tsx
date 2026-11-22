@@ -69,7 +69,7 @@ export default function SiteLayout() {
         renderLink={routerLink}
       />
 
-      <main className={`page ${styles.main}`}>
+      <main className={styles.main}>
         <Outlet />
       </main>
 

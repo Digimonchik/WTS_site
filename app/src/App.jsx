@@ -4,6 +4,7 @@ import Main from "./Pages/Main/Components/Main/Main";
 import { Navigate, Route, Routes } from "react-router";
 import LoginForm from "./Pages/Login/LoginForm";
 import SiteLayout from "./layouts/SiteLayout";
+import LegacyFrame from "./layouts/LegacyFrame";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchBalance } from "./store/ReduxStore/balanceSlice";
 import { checkAuth, setLoading } from "./store/ReduxStore/authSlice";
@@ -31,6 +32,7 @@ const UiKitPage = lazy(() => import("./Pages/UiKit/UiKitPage"));
 const RequireAdmin = lazy(() => import("./Pages/Admin/RequireAdmin"));
 const AdminContentPage = lazy(() => import("./Pages/Admin/AdminContentPage"));
 const AdminCertificatesPage = lazy(() => import("./Pages/Admin/AdminCertificatesPage"));
+const NotFoundPage = lazy(() => import("./Pages/NotFound/NotFoundPage"));
 
 function App() {
   const dispatch = useDispatch();
@@ -60,27 +62,30 @@ function App() {
     <Suspense fallback={<div className="loading">загрузка...</div>}>
       <Routes>
         <Route element={<SiteLayout />}>
-          <Route path="/" element={<Main />} />
-          <Route path="courses" element={<Courses />} />
-          <Route path="course/:id" element={<CoursePage />} />
-          <Route path="programs" element={<Programs />} />
-          <Route path="articles" element={<Articles />} />
-          <Route path="articles/article-toxics" element={<ArticleThree />} />
-          <Route path="articles/article-basics" element={<ArticleOne />} />
-          <Route path="articles/article-advanced" element={<ArticleTwo />} />
-          <Route path="about" element={<AboutPage />} />
-          <Route path="about/legal-info" element={<LegalInfo />} />
-          <Route path="about/offer" element={<Offer />} />
-          <Route path="about/payment" element={<Payment />} />
-          <Route path="sertificates" element={<Certificates />} />
-          <Route path="cabinet" element={<Cabinet />} />
-          <Route path="tests" element={<Tests />} />
-          <Route path="test/:id" element={<TestPage />} />
-          <Route path="createPdf" element={<PDFPage />} />
-          <Route path="auth" element={<AuthPage />}>
-            <Route path="login" element={<LoginForm />} />
-            <Route path="registration" element={<RegistrationForm />} />
+          <Route element={<LegacyFrame />}>
+            <Route path="/" element={<Main />} />
+            <Route path="courses" element={<Courses />} />
+            <Route path="course/:id" element={<CoursePage />} />
+            <Route path="programs" element={<Programs />} />
+            <Route path="articles" element={<Articles />} />
+            <Route path="articles/article-toxics" element={<ArticleThree />} />
+            <Route path="articles/article-basics" element={<ArticleOne />} />
+            <Route path="articles/article-advanced" element={<ArticleTwo />} />
+            <Route path="about" element={<AboutPage />} />
+            <Route path="about/legal-info" element={<LegalInfo />} />
+            <Route path="about/offer" element={<Offer />} />
+            <Route path="about/payment" element={<Payment />} />
+            <Route path="sertificates" element={<Certificates />} />
+            <Route path="cabinet" element={<Cabinet />} />
+            <Route path="tests" element={<Tests />} />
+            <Route path="test/:id" element={<TestPage />} />
+            <Route path="createPdf" element={<PDFPage />} />
+            <Route path="auth" element={<AuthPage />}>
+              <Route path="login" element={<LoginForm />} />
+              <Route path="registration" element={<RegistrationForm />} />
+            </Route>
           </Route>
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
 
         <Route path="certificates/add" element={<Navigate to="/admin/certificates" replace />} />
