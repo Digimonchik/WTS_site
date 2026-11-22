@@ -145,6 +145,22 @@
   }
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .track {
+    cursor: grab;
+  }
+}
+
+.dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+
+  a {
+    cursor: grabbing;
+  }
+}
+
 .item {
   min-width: 0;
   scroll-snap-align: start;
