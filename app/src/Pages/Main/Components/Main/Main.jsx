@@ -1,7 +1,6 @@
 import React from "react";
 import Information from "../Information/Information";
 import Levels from "../Levels/Levels";
-import Example from "../Sertificate-example/Example";
 import Socials from "../Socials/Socials";
 
 const Main = () => {
@@ -9,7 +8,6 @@ const Main = () => {
     <div className="main">
       <Levels></Levels>
       <Information></Information>
-      <Example></Example>
       <Socials></Socials>
     </div>
   );

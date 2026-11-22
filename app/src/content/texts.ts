@@ -103,6 +103,11 @@ export const TEXTS = define({
   "home.steps-2-text": { value: "Обраний курс залишиться з вами після реєстрації.", section: "home", note: "Крок 2" },
   "home.steps-3-title": { value: "Поверніться до навчання", section: "home", note: "Крок 3" },
   "home.steps-3-text": { value: "Наступний урок і прогрес — на першому екрані кабінету.", section: "home", note: "Крок 3" },
+  "home.check-title": { value: "Перевірте сертифікат WTS", section: "home", note: "Секція перевірки сертифіката, заголовок" },
+  "home.check-text": { value: "Скористайтеся онлайн-перевіркою, щоб підтвердити справжність сертифіката WTS School.", section: "home", note: "Секція перевірки сертифіката" },
+  "home.check-cta": { value: "Перевірити сертифікат", section: "home", note: "Кнопка, веде на сторінку перевірки" },
+  "home.check-caption": { value: "Зразки сертифікатів WTS", section: "home", note: "Підпис під картинкою" },
+  "home.check-image-alt": { value: "Зразки сертифікатів семінар-тренінг школи WTS", section: "home", note: "Опис картинки для екранних читачів" },
 
   "general.loading": { value: "Завантаження…", section: "general", note: "Для екранних читачів, поки відкривається сторінка" },
 
