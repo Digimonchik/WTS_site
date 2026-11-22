@@ -1,0 +1,50 @@
+@use "../../../styles/mixins" as mx;
+@use "../../../styles/breakpoints" as bp;
+
+.section {
+  @include mx.container(var(--container-max));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  padding-block: var(--space-32);
+  font-family: var(--font-sans);
+
+  @include bp.up("md") {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-24);
+    padding-block: var(--space-48);
+  }
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 4px;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  color: var(--color-text);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-h2);
+  line-height: var(--leading-h2);
+  font-weight: var(--weight-bold);
+  color: var(--color-heading);
+}
+
+.button {
+  flex-shrink: 0;
+  box-shadow: var(--shadow-raised);
+
+  @include bp.down("md") {
+    width: 100%;
+  }
+}

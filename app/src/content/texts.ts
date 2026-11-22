@@ -125,6 +125,17 @@ export const TEXTS = define({
   "home.faq-4-question": { value: "Як перевірити сертифікат?", section: "home", note: "Питання 4" },
   "home.faq-4-answer": { value: "На сторінці перевірки введіть серію та номер з бланка сертифіката — система покаже, чи видавала його школа WTS.", section: "home", note: "Відповідь 4" },
   "home.faq-4-link": { value: "Перевірити сертифікат", section: "home", note: "Посилання після відповіді 4, веде на сторінку перевірки" },
+  "home.social-title": { value: "WTS у соцмережах", section: "home", note: "Секція соцмереж, заголовок" },
+  "home.social-text": { value: "Слідкуйте за нами в Instagram та Facebook. Професійний розвиток — ближче, ніж здається.", section: "home", note: "Секція соцмереж" },
+  "home.social-instagram": { value: "Instagram", section: "home", note: "Картка Instagram, назва" },
+  "home.social-instagram-caption": { value: "@wts_school", section: "home", note: "Картка Instagram, підпис" },
+  "home.social-facebook": { value: "Facebook", section: "home", note: "Картка Facebook, назва" },
+  "home.social-facebook-caption": { value: "Семінар-тренінг школа WTS", section: "home", note: "Картка Facebook, підпис" },
+  "home.social-image-alt": { value: "Колаж публікацій WTS School в Instagram: кулінарні матеріали та навчальні дописи", section: "home", note: "Опис картинки для екранних читачів" },
+  "home.social-image-caption": { value: "Публікації WTS School в Instagram", section: "home", note: "Підпис під колажем" },
+  "home.cta-eyebrow": { value: "Наступний крок — за вами", section: "home", note: "Останній блок головної, напис над заголовком" },
+  "home.cta-title": { value: "Почніть із потрібних знань.", section: "home", note: "Останній блок головної, заголовок" },
+  "home.cta-button": { value: "Обрати курс", section: "home", note: "Помаранчева кнопка в останньому блоці" },
 
   "general.loading": { value: "Завантаження…", section: "general", note: "Для екранних читачів, поки відкривається сторінка" },
 
