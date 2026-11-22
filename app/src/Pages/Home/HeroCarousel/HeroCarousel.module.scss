@@ -76,17 +76,15 @@
 }
 
 .media {
-  height: 208px;
+  aspect-ratio: 390 / 208;
+  max-height: 480px;
   overflow: hidden;
-
-  @include bp.up("md") {
-    height: 340px;
-  }
 
   @include bp.up("lg") {
     position: absolute;
     inset: 0;
-    height: auto;
+    aspect-ratio: auto;
+    max-height: none;
   }
 }
 
@@ -105,8 +103,18 @@
 }
 
 .full .image {
+  object-position: center top;
+
   @include bp.up("lg") {
-    object-position: center top;
+    object-position: right top;
+  }
+}
+
+.side .image {
+  object-position: center 30%;
+
+  @include bp.up("lg") {
+    object-position: right center;
   }
 }
 
