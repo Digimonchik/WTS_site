@@ -24,30 +24,6 @@
   }
 }
 
-.logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  min-height: var(--control-height-sm);
-  color: var(--color-accent);
-  text-decoration: none;
-  flex-shrink: 0;
-
-  @include mx.focus-ring;
-}
-
-.logoMark {
-  font-size: 26px;
-  line-height: 32px;
-  font-weight: var(--weight-bold);
-}
-
-.logoWord {
-  font-size: 18px;
-  line-height: 24px;
-  font-weight: var(--weight-regular);
-}
-
 .nav {
   display: none;
 

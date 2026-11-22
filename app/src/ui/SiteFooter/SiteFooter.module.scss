@@ -38,29 +38,6 @@
   gap: 14px;
 }
 
-.logo {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 7px;
-  min-height: var(--control-height-sm);
-  color: var(--color-accent);
-  text-decoration: none;
-
-  @include mx.focus-ring;
-}
-
-.logoMark {
-  font-size: 30px;
-  line-height: 36px;
-  font-weight: var(--weight-bold);
-}
-
-.logoWord {
-  font-size: var(--text-h3);
-  line-height: var(--leading-h3);
-  font-weight: var(--weight-regular);
-}
-
 .tagline {
   margin: 0;
   font-size: var(--text-ui);

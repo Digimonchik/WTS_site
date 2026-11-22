@@ -2,6 +2,8 @@ import { useEffect, useId, useState } from "react";
 import type { ReactNode } from "react";
 
 import { buttonClassName, buttonIconClassName } from "../Button/Button";
+import { LogoText, logoClassName, logoLabel } from "../Logo/Logo";
+
 import styles from "./SiteHeader.module.scss";
 
 export interface NavItem {
@@ -106,15 +108,10 @@ export function SiteHeader({
       <div className={styles.inner}>
         {renderLink({
           href: logoHref,
-          className: styles.logo,
-          label: `${logoMark} ${logoWord} — головна`,
+          className: logoClassName,
+          label: logoLabel(logoMark, logoWord),
           onClick: close,
-          children: (
-            <>
-              <span className={styles.logoMark}>{logoMark}</span>
-              <span className={styles.logoWord}>{logoWord}</span>
-            </>
-          ),
+          children: <LogoText mark={logoMark} word={logoWord} />,
         })}
 
         {nav.length > 0 ? (

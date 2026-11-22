@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 import type { LinkRenderProps } from "../SiteHeader/SiteHeader";
+import { LogoText, logoClassName, logoLabel } from "../Logo/Logo";
 
 import styles from "./SiteFooter.module.scss";
 
@@ -80,14 +81,9 @@ export function SiteFooter({
           <div className={styles.brand}>
             {renderLink({
               href: logoHref,
-              className: styles.logo,
-              label: `${logoMark} ${logoWord} — головна`,
-              children: (
-                <>
-                  <span className={styles.logoMark}>{logoMark}</span>
-                  <span className={styles.logoWord}>{logoWord}</span>
-                </>
-              ),
+              className: logoClassName,
+              label: logoLabel(logoMark, logoWord),
+              children: <LogoText mark={logoMark} word={logoWord} />,
             })}
 
             {tagline ? <p className={styles.tagline}>{tagline}</p> : null}
