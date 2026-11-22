@@ -84,6 +84,19 @@ export const TEXTS = define({
   "home.audience-3-title": { value: "Фахівцям, які прагнуть розвитку", section: "home", note: "Секція «Кому підійде», картка 3" },
   "home.audience-3-text": { value: "Оновлювати знання та опановувати нові професійні навички.", section: "home", note: "Секція «Кому підійде», картка 3" },
 
+  "home.programs-eyebrow": { value: "Оберіть свій старт", section: "home", note: "Секція програм, напис над заголовком" },
+  "home.programs-title": { value: "Оберіть свою програму", section: "home", note: "Секція програм, заголовок" },
+  "home.programs-lead": { value: "Кулінарія, сервіс, управління та інші теми.", section: "home", note: "Секція програм, текст праворуч від заголовка" },
+  "home.programs-label": { value: "Курси WTS School", section: "home", note: "Назва каруселі для екранних читачів" },
+  "home.programs-status-many": { value: "Програми {from}–{to} із {total}", section: "home", note: "Лічильник, коли видно кілька карток. {from}, {to}, {total} підставляються автоматично" },
+  "home.programs-status-one": { value: "Програма {from} із {total}", section: "home", note: "Лічильник на телефоні. {from}, {total} підставляються автоматично" },
+  "home.programs-prev": { value: "Попередні курси", section: "home", note: "Підказка для стрілки" },
+  "home.programs-next": { value: "Наступні курси", section: "home", note: "Підказка для стрілки" },
+  "home.programs-card-eyebrow": { value: "Підвищення кваліфікації", section: "home", note: "Напис угорі кожної картки" },
+  "home.programs-card-action": { value: "Переглянути програму", section: "home", note: "Кнопка в картці, відкриває PDF" },
+  "home.programs-card-new-tab": { value: "(PDF, відкриється в новій вкладці)", section: "home", note: "Для екранних читачів, не видно на сторінці" },
+  "home.programs-note": { value: "Частина програм WTS School. Перелік буде доповнюватися.", section: "home", note: "Примітка під картками" },
+
   "not-found.code": { value: "Помилка 404", section: "not-found", note: "Невеликий напис над заголовком" },
   "not-found.title": { value: "Сторінку не знайдено", section: "not-found" },
   "not-found.text": {
