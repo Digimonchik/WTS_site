@@ -3,6 +3,7 @@ import Audience from "./Audience/Audience";
 import Programs from "./Programs/Programs";
 import Steps from "./Steps/Steps";
 import CertificateCheck from "./CertificateCheck/CertificateCheck";
+import Materials from "./Materials/Materials";
 import Main from "../Main/Components/Main/Main";
 
 import styles from "./HomePage.module.scss";
@@ -15,6 +16,7 @@ export default function HomePage() {
       <Programs />
       <Steps />
       <CertificateCheck />
+      <Materials />
       <div className="page">
         <Main />
       </div>

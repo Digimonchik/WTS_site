@@ -108,6 +108,12 @@ export const TEXTS = define({
   "home.check-cta": { value: "Перевірити сертифікат", section: "home", note: "Кнопка, веде на сторінку перевірки" },
   "home.check-caption": { value: "Зразки сертифікатів WTS", section: "home", note: "Підпис під картинкою" },
   "home.check-image-alt": { value: "Зразки сертифікатів семінар-тренінг школи WTS", section: "home", note: "Опис картинки для екранних читачів" },
+  "home.materials-eyebrow": { value: "Статті та корисні матеріали", section: "home", note: "Секція матеріалів, напис над заголовком" },
+  "home.materials-title": { value: "Знання, що стають у пригоді.", section: "home", note: "Секція матеріалів, заголовок" },
+  "home.materials-all": { value: "Усі матеріали", section: "home", note: "Посилання праворуч від заголовка" },
+  "home.materials-label": { value: "Статті та нормативні матеріали", section: "home", note: "Назва списку для екранних читачів" },
+  "home.materials-more": { value: "Показати ще", section: "home", note: "Кнопка під матеріалами на телефоні, показує решту карток" },
+  "home.materials-new-tab": { value: "(відкриється в новій вкладці)", section: "home", note: "Для екранних читачів біля зовнішніх посилань" },
 
   "general.loading": { value: "Завантаження…", section: "general", note: "Для екранних читачів, поки відкривається сторінка" },
 
