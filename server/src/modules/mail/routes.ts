@@ -25,8 +25,6 @@ export function createMailRouter(deps: {
 }) {
   const router = Router();
 
-  // Заявка на курс с контактной формы. Получатель задаётся в настройках,
-  // а не приходит от клиента.
   router.post("/send-email", deps.sendEmailLimiter, async (req, res) => {
     const { formData } = parse(requestSchema, req.body);
     const to = deps.config.mail.to;

@@ -2,10 +2,6 @@ import type { ErrorRequestHandler, RequestHandler } from "express";
 import type { Logger } from "../logger.js";
 import { HttpError } from "../lib/errors.js";
 
-/**
- * Единый формат ошибок. Поле message читают формы входа/регистрации,
- * поле error — страницы сертификатов, поэтому отдаём оба.
- */
 function body(message: string, errors?: unknown) {
   return errors === undefined ? { message, error: message } : { message, error: message, errors };
 }
@@ -23,7 +19,6 @@ export function createErrorHandler(log: Logger): ErrorRequestHandler {
       return;
     }
 
-    // Ошибки разбора тела запроса (битый JSON, слишком большое тело) от body-parser
     const status = (err as { status?: unknown }).status;
     if (typeof status === "number" && status >= 400 && status < 500) {
       const message =

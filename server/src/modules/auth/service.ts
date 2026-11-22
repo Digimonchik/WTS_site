@@ -36,7 +36,6 @@ export interface Session {
   };
 }
 
-/** Вход/регистрация/обновление сессии возвращают это: тело ответа + refresh-токен для cookie. */
 export interface SessionResult {
   session: Session;
   refreshToken: string;
@@ -78,7 +77,6 @@ export function createAuthService(deps: {
        values ($1, $2, now() + make_interval(days => $3::int), $4)`,
       [user.id, hash, config.refresh.ttlDays, userAgent?.slice(0, 300) ?? null],
     );
-    // заодно чистим просроченные сессии этого пользователя
     await db.query(
       "delete from refresh_tokens where user_id = $1 and expires_at < now()",
       [user.id],
@@ -99,7 +97,6 @@ export function createAuthService(deps: {
           `<p>Для підтвердження пошти, будь ласка, перейдіть за <a href="${escapeHtml(url)}">посиланням</a>.</p>`,
       });
     } catch (e) {
-      // Регистрация уже выполнена; письмо не должно её ронять
       log.error({ err: e, userId: user.id }, "не удалось отправить письмо активации");
     }
   }
@@ -137,7 +134,6 @@ export function createAuthService(deps: {
         );
         user = rows[0]!;
       } catch (e) {
-        // гонка двух одинаковых регистраций
         if (isUniqueViolation(e)) throw conflict("Користувач з таким логіном вже зареєстрований");
         throw e;
       }
@@ -153,7 +149,6 @@ export function createAuthService(deps: {
       );
       const user = rows[0];
 
-      // Одно и то же сообщение для «нет такого логина» и «неверный пароль»
       if (!user) {
         await hasher.verifyDummy(password);
         throw unauthorized(INVALID_CREDENTIALS);
@@ -162,7 +157,6 @@ export function createAuthService(deps: {
         throw unauthorized(INVALID_CREDENTIALS);
       }
 
-      // Если BCRYPT_COST повысили, хеш пользователя обновляется при его входе
       if (hasher.needsRehash(user.password_hash)) {
         const upgraded = await hasher.hash(password);
         await db.query("update users set password_hash = $1 where id = $2", [
@@ -173,7 +167,6 @@ export function createAuthService(deps: {
       return startSession(user, userAgent);
     },
 
-    /** Обновляет access-токен по refresh-cookie. Сам refresh-токен остаётся прежним. */
     async refresh(refreshToken: string | undefined): Promise<Session> {
       if (!refreshToken) throw unauthorized();
       const { rows } = await db.query<UserRow>(

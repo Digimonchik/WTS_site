@@ -21,7 +21,6 @@ function limiter(
 
 const MIN = 60_000;
 
-/** Ограничения по IP. Для каждого маршрута создаётся свой счётчик. */
 export function createLimiters(enabled: boolean) {
   const tooMany = "Забагато спроб, спробуйте пізніше";
   return {

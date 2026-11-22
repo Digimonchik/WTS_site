@@ -1,10 +1,3 @@
-// Создаёт файлы окружения для compose со свежими случайными секретами.
-//
-//   npm run init:env -- --local                  # для проверки на своём компьютере (http://localhost)
-//   npm run init:env -- --domain w-ts.com.ua     # для сервера (HTTPS, домен)
-//
-// Что создаётся в корне репозитория: .env (адрес сайта), .env.backend (бэкенд), .env.db (PostgreSQL).
-// Существующие файлы не перезаписываются. Значения секретов в консоль не выводятся.
 import { randomBytes } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -12,9 +5,7 @@ import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
 export interface InitEnvOptions {
-  /** Куда класть файлы (корень репозитория). */
   outDir: string;
-  /** Домен сайта; для локальной проверки не задаётся. */
   domain?: string | undefined;
   local: boolean;
   secret?: (bytes: number) => string;
@@ -22,7 +13,6 @@ export interface InitEnvOptions {
 
 const randomSecret = (bytes: number) => randomBytes(bytes).toString("base64url");
 
-/** Достаёт значение переменной из существующего env-файла. */
 function readVar(path: string, name: string): string | undefined {
   if (!existsSync(path)) return undefined;
   const line = readFileSync(path, "utf8")
@@ -42,7 +32,6 @@ export function initEnv(opts: InitEnvOptions): { created: string[]; kept: string
       kept.push(name);
       return;
     }
-    // 0600: файл с секретами читает только владелец
     writeFileSync(path, content, { mode: 0o600 });
     created.push(name);
   };
@@ -60,7 +49,6 @@ export function initEnv(opts: InitEnvOptions): { created: string[]; kept: string
     ].join("\n"),
   );
 
-  // Пароль БД должен совпадать в .env.db и в DATABASE_URL, поэтому при наличии .env.db берём его оттуда
   const dbPassword =
     readVar(join(opts.outDir, ".env.db"), "POSTGRES_PASSWORD") ?? secret(24);
   write(

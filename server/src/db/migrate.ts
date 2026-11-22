@@ -3,15 +3,12 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Db } from "./pool.js";
 
-// И из src/db, и из dist/db папка migrations лежит на два уровня выше.
 export const defaultMigrationsDir = fileURLToPath(
   new URL("../../migrations", import.meta.url),
 );
 
-// Произвольное число: защищает от одновременного запуска миграций двумя процессами
 const LOCK_ID = 7_340_001;
 
-/** Применяет по порядку все ещё не применённые *.sql из папки миграций. */
 export async function migrate(
   pool: Db,
   dir: string = defaultMigrationsDir,

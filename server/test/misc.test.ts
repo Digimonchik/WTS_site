@@ -129,7 +129,6 @@ describe("служебное", () => {
   it("не отдаёт внутренние детали ошибки БД клиенту", async () => {
     const broken = await createTestContext();
     await registerUser(broken);
-    // имитируем недоступную БД: пул закрыт, любой запрос падает
     await broken.db.end();
 
     const res = await request(broken.app)

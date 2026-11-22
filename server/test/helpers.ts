@@ -20,7 +20,6 @@ export const baseEnv = {
   MAIL_TO: "school@example.test",
 };
 
-/** Почтальон для тестов: запоминает письма, умеет «ломаться». */
 export class TestMailer implements Mailer {
   sent: MailMessage[] = [];
   fail = false;
@@ -38,7 +37,6 @@ export interface TestContext {
   close(): Promise<void>;
 }
 
-/** Поднимает приложение на чистой тестовой БД со свежими миграциями. */
 export async function createTestContext(
   env: Record<string, string> = {},
 ): Promise<TestContext> {
@@ -76,7 +74,6 @@ export interface RegisteredUser {
   body: Record<string, any>;
 }
 
-/** Регистрирует пользователя и возвращает agent, у которого уже есть refresh-cookie. */
 export async function registerUser(
   ctx: TestContext,
   over: Record<string, unknown> = {},
@@ -93,7 +90,6 @@ export async function makeAdmin(ctx: TestContext, userId: string) {
   await ctx.db.query("update users set role = 'admin' where id = $1", [userId]);
 }
 
-/** Регистрирует админа: роль в токене подтянется при следующем входе. */
 export async function registerAdmin(ctx: TestContext, over: Record<string, unknown> = {}) {
   const user = await registerUser(ctx, { login: "admin_boss", email: "admin@example.test", ...over });
   await makeAdmin(ctx, user.id);

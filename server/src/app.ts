@@ -25,13 +25,11 @@ export interface AppDeps {
   log: Logger;
 }
 
-/** Все маршруты API живут под /server: тот же домен, что у сайта, поэтому CORS не нужен. */
 export const API_PREFIX = "/server";
 
 export function createApp({ config, db, mailer, log }: AppDeps) {
   const app = express();
   app.disable("x-powered-by");
-  // За Caddy: иначе req.ip всегда будет адресом прокси, а rate limit сломается
   app.set("trust proxy", config.trustProxy);
 
   const tokens = createTokenService(config);

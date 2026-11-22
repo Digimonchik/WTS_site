@@ -15,7 +15,6 @@ export interface Mailer {
 }
 
 export function createMailer(mail: Config["mail"], log: Logger): Mailer {
-  // Без SMTP (разработка, тесты) письма не уходят, а пишутся в лог.
   if (!mail.smtp) {
     return {
       async send(message) {

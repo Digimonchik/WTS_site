@@ -80,7 +80,6 @@ describe("POST /updateBalance", () => {
       .send({ id: user.id });
     expect(seen.body).toBe(250.5);
 
-    // и баланс приходит в сессии при входе
     const session = await user.agent.get("/server/refresh");
     expect(session.body.info.balance).toBe(250.5);
   });
@@ -139,7 +138,6 @@ describe("POST /createSertificate", () => {
     expect(res.status).toBe(200);
     expect(res.body.testsDone).toEqual([{ bearer: "Коваленко Іван", testName: "Основи" }]);
 
-    // сертификат виден в кабинете после повторного входа
     const session = await user.agent.get("/server/refresh");
     expect(session.body.info.testsDone).toEqual([{ bearer: "Коваленко Іван", testName: "Основи" }]);
   });

@@ -12,7 +12,6 @@ export function createAuthRouter(deps: {
   const { config, service, limiters } = deps;
   const router = Router();
 
-  // Cookie видна только под /server и не отдаётся сторонним сайтам.
   const cookieOptions = {
     httpOnly: true,
     secure: config.cookieSecure,
@@ -38,7 +37,6 @@ export function createAuthRouter(deps: {
     sendSession(res, await service.login(login, password, req.get("user-agent")));
   });
 
-  // Фронт вызывает при загрузке страницы: по cookie выдаёт новый access-токен
   router.get("/refresh", async (req, res) => {
     const token = req.cookies?.[config.refresh.cookieName] as string | undefined;
     try {
@@ -53,8 +51,6 @@ export function createAuthRouter(deps: {
     const token = req.cookies?.[config.refresh.cookieName] as string | undefined;
     await service.logout(token);
     res.clearCookie(config.refresh.cookieName, cookieOptions);
-    // у прежних посетителей сайта в браузере может лежать cookie прошлой версии сервера
-    // (корень домена) — убираем и её
     res.clearCookie("refreshToken", { path: "/" });
     res.json({ ok: true });
   });

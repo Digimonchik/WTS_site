@@ -1,12 +1,6 @@
 import bcrypt from "bcryptjs";
 
-/**
- * Хеширование паролей (bcrypt). Если стоимость (BCRYPT_COST) со временем повысят,
- * хеши пользователей обновляются при их следующем входе (needsRehash).
- */
 export function createPasswordHasher(cost: number) {
-  // Для несуществующего логина всё равно считаем bcrypt, чтобы время ответа
-  // не выдавало, есть такой пользователь или нет.
   const dummyHash = bcrypt.hashSync("wts-dummy-password", cost);
 
   return {

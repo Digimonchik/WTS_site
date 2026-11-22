@@ -5,7 +5,6 @@ export type { Logger };
 export function createLogger(level: string): Logger {
   return pino({
     level,
-    // Токены и cookie не должны попадать в логи
     redact: {
       paths: [
         "req.headers.authorization",

@@ -6,8 +6,6 @@ import { parse } from "../../lib/validate.js";
 import type { AuthMiddleware } from "../../middleware/auth.js";
 import { toBalance, toTestDone, type TestDoneRow, type UserRow } from "./dto.js";
 
-// id в теле запроса оставлен ради совместимости с фронтом, но доверия ему нет:
-// пользователь определяется по access-токену.
 const ownIdSchema = z.object({ id: z.string().optional() });
 
 const updateBalanceSchema = z.object({
@@ -26,7 +24,6 @@ export function createUsersRouter(deps: { db: Db; auth: AuthMiddleware }) {
   const { db, auth } = deps;
   const router = Router();
 
-  // Возвращает просто число — так его читает фронт. Чужой баланс получить нельзя.
   router.post("/getBalance", auth.authenticate, async (req, res) => {
     const { id } = parse(ownIdSchema, req.body);
     const userId = req.auth!.userId;
@@ -40,7 +37,6 @@ export function createUsersRouter(deps: { db: Db; auth: AuthMiddleware }) {
     res.json(toBalance(rows[0]));
   });
 
-  // Баланс клиент выставлять не может: только админ (ручное пополнение).
   router.post("/updateBalance", ...auth.adminOnly, async (req, res) => {
     const { id, balance } = parse(updateBalanceSchema, req.body);
     const rounded = Math.round(balance * 100) / 100;
@@ -52,9 +48,6 @@ export function createUsersRouter(deps: { db: Db; auth: AuthMiddleware }) {
     res.json({ balance: toBalance(rows[0]) });
   });
 
-  // Запись о пройденном тесте. Имя владельца берём из профиля, а не из запроса.
-  // Результат теста пока проверяет фронтенд, поэтому сервер ему доверяет
-  // (серверная проверка ответов — отдельный этап).
   router.post("/createSertificate", auth.authenticate, async (req, res) => {
     const { id, data } = parse(createCertificateSchema, req.body);
     const userId = req.auth!.userId;

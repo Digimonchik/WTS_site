@@ -1,11 +1,3 @@
-// Создаёт администратора или назначает им уже зарегистрированного пользователя.
-//
-//   docker compose exec backend node dist/cli/create-admin.js \
-//     --login boss --email boss@w-ts.com.ua --first-name Імʼя --last-name Прізвище
-//
-// Пароль не передаётся аргументом (он остался бы в истории оболочки): скрипт спросит его
-// в терминале (скрытый ввод). Для автоматизации можно передать его через stdin или ADMIN_PASSWORD.
-// Если пользователь с таким логином уже есть, он просто становится админом, пароль не меняется.
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { loadConfig } from "../config.js";
@@ -42,7 +34,6 @@ export async function createOrPromoteAdmin(
     return { action: "promoted", login: found.login };
   }
 
-  // Новый пользователь: те же правила, что у обычной регистрации
   const parsed = registrationSchema.safeParse({
     login: input.login,
     password: input.password ?? "",
@@ -73,15 +64,12 @@ export async function createOrPromoteAdmin(
   return { action: "created", login: u.login };
 }
 
-// ───────────────────────── ввод пароля ─────────────────────────
-
 async function readStdinLine(): Promise<string> {
   let data = "";
   for await (const chunk of process.stdin) data += String(chunk);
   return data.split(/\r?\n/)[0] ?? "";
 }
 
-/** Спрашивает строку без отображения символов. */
 function promptHidden(question: string): Promise<string> {
   return new Promise((resolve) => {
     const stdin = process.stdin;
@@ -106,7 +94,7 @@ function promptHidden(question: string): Promise<string> {
         }
         if (ch === "\u0003") {
           finish();
-          process.exit(130); // Ctrl+C
+          process.exit(130);
         }
         if (ch === "\u007f" || ch === "\b") value = Array.from(value).slice(0, -1).join("");
         else value += ch;
@@ -125,8 +113,6 @@ async function obtainPassword(): Promise<string> {
   if (first !== second) throw new Error("Пароли не совпадают");
   return first;
 }
-
-// ───────────────────────── запуск ─────────────────────────
 
 async function main() {
   const { values } = parseArgs({
@@ -147,7 +133,6 @@ async function main() {
   const config = loadConfig();
   const pool = createPool(config.databaseUrl);
   try {
-    // чистая база: схема может быть ещё не создана, если сервер ни разу не запускался
     await migrate(pool);
 
     const exists = await pool.query("select 1 from users where lower(login) = lower($1)", [
@@ -173,7 +158,6 @@ async function main() {
   }
 }
 
-// Запускаем только при вызове как скрипта, а не при импорте из тестов
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   main().catch((e: unknown) => {
     console.error((e as Error).message);

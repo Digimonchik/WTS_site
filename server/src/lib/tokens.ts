@@ -11,7 +11,6 @@ export function hashToken(token: string): string {
 
 export function createTokenService(cfg: Pick<Config, "jwt">) {
   return {
-    /** Короткоживущий JWT; клиент передаёт его в заголовке Authorization: Bearer. */
     signAccess(userId: string, role: Role): string {
       return jwt.sign({ role }, cfg.jwt.accessSecret, {
         algorithm: "HS256",
@@ -35,10 +34,6 @@ export function createTokenService(cfg: Pick<Config, "jwt">) {
       }
     },
 
-    /**
-     * Refresh-токен — случайная строка, а не JWT: в БД хранится только её sha256,
-     * поэтому утечка БД не даёт готовых токенов, а сессию можно отозвать удалением строки.
-     */
     newRefreshToken(): { token: string; hash: string } {
       const token = randomBytes(32).toString("base64url");
       return { token, hash: hashToken(token) };

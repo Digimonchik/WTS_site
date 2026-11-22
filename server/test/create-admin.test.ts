@@ -69,7 +69,6 @@ describe("createOrPromoteAdmin", () => {
 
     const { rows } = await ctx.db.query("select role from users where id = $1", [user.id]);
     expect(rows[0].role).toBe("admin");
-    // прежний пароль работает, «новый» из аргументов проигнорирован
     const login = await request(ctx.app)
       .post("/server/login")
       .send({ login: "ivan_k", password: "correct-horse-1" });

@@ -24,12 +24,9 @@ const envSchema = z
     REFRESH_TOKEN_TTL_DAYS: z.coerce.number().int().positive().default(30),
     BCRYPT_COST: z.coerce.number().int().min(4).max(15).default(12),
 
-    // По умолчанию Secure-cookie включаются только в production (нужен HTTPS).
     COOKIE_SECURE: boolish.optional(),
-    // Сколько прокси (Caddy) стоит перед приложением: нужно для IP и Secure-cookie.
     TRUST_PROXY: z.coerce.number().int().min(0).default(1),
     SITE_URL: z.url().default("https://w-ts.com.ua"),
-    // Отправлять при регистрации письмо со ссылкой активации (вход не блокируется).
     SEND_ACTIVATION_EMAIL: boolish.default(false),
     RATE_LIMIT_ENABLED: boolish.default(true),
 
@@ -58,7 +55,6 @@ const envSchema = z
 export type Config = ReturnType<typeof loadConfig>;
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env) {
-  // Пустые значения (FOO=) считаем незаданными: так ведёт себя env_file в compose.
   const cleaned = Object.fromEntries(
     Object.entries(env).filter(([, v]) => v !== undefined && v !== ""),
   );

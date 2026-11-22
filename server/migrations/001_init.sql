@@ -1,5 +1,3 @@
--- Начальная схема WTS: пользователи и сессии, пройденные тесты, реестр сертификатов.
-
 create table users (
   id              uuid primary key default gen_random_uuid(),
   login           text not null,
@@ -15,12 +13,9 @@ create table users (
   created_at      timestamptz not null default now()
 );
 
--- логин регистронезависимый: "Ivan" и "ivan" — один и тот же пользователь
 create unique index users_login_key on users (lower(login));
--- уникальность почты при регистрации проверяет приложение (с нормализацией регистра)
 create index users_email_idx on users (lower(email));
 
--- Сессии (refresh-токены). В БД лежит только sha256 токена, не сам токен.
 create table refresh_tokens (
   id         uuid primary key default gen_random_uuid(),
   user_id    uuid not null references users (id) on delete cascade,
@@ -32,7 +27,6 @@ create table refresh_tokens (
 create index refresh_tokens_user_idx on refresh_tokens (user_id);
 create index refresh_tokens_expires_idx on refresh_tokens (expires_at);
 
--- Пройденные тесты пользователя (раньше UserInfo.testsDone)
 create table tests_done (
   id         bigint generated always as identity primary key,
   user_id    uuid not null references users (id) on delete cascade,
@@ -42,7 +36,6 @@ create table tests_done (
 );
 create index tests_done_user_idx on tests_done (user_id, id);
 
--- Реестр выданных сертификатов
 create table certificates (
   id          bigint generated always as identity primary key,
   name        text not null,

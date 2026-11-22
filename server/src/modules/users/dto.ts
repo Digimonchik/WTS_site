@@ -1,6 +1,5 @@
 import type { Role } from "../../lib/tokens.js";
 
-/** Строка таблицы users, как её возвращает pg (numeric приходит строкой). */
 export interface UserRow {
   id: string;
   login: string;
@@ -20,8 +19,6 @@ export interface TestDoneRow {
   test_name: string;
   bearer: string;
 }
-
-// Формы ответов — те, которые ожидает фронтенд (user, userInfo, info.testsDone).
 
 export const toUserDto = (u: UserRow) => ({ login: u.login, id: u.id });
 

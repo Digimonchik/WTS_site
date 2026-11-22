@@ -38,7 +38,6 @@ describe("регистрация", () => {
     });
     expect(res.body.info).toMatchObject({ balance: 0, testsDone: [] });
     expect(typeof res.body.accessToken).toBe("string");
-    // refresh-токен не должен попадать в тело ответа (его видел бы JS на странице)
     expect(JSON.stringify(res.body)).not.toContain("refreshToken");
     expect(JSON.stringify(res.body)).not.toContain("password");
   });
@@ -162,7 +161,6 @@ describe("вход", () => {
   it("при повышении BCRYPT_COST обновляет хеш пользователя при входе", async () => {
     const strong = await createTestContext({ BCRYPT_COST: "6" });
     try {
-      // хеш, созданный при меньшей стоимости (4), как после повышения настройки
       const weak = bcrypt.hashSync("some-password-1", 4);
       expect(weak).toMatch(/^\$2[aby]\$04\$/);
       await strong.db.query(
@@ -181,7 +179,6 @@ describe("вход", () => {
       );
       expect(rows[0].password_hash).toMatch(/^\$2[aby]\$06\$/);
 
-      // и после обновления хеша пароль по-прежнему подходит
       const again = await request(strong.app)
         .post("/server/login")
         .send({ login: "early_user", password: "some-password-1" });
@@ -249,7 +246,6 @@ describe("refresh и logout", () => {
     const left = await ctx.db.query("select count(*)::int as n from refresh_tokens");
     expect(left.rows[0].n).toBe(0);
 
-    // даже если украденную cookie отправить вручную — сессии уже нет
     const replay = await request(ctx.app).get("/server/refresh").set("Cookie", cookie);
     expect(replay.status).toBe(401);
   });
