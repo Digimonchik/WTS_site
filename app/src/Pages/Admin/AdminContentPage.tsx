@@ -18,6 +18,7 @@ const SECTION_TITLES: Record<string, string> = {
   header: "Шапка",
   footer: "Підвал",
   home: "Головна",
+  about: "Про школу",
   library: "Корисні матеріали",
   legal: "Юридичні сторінки",
   contacts: "Контакти й реквізити",

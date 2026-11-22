@@ -69,6 +69,7 @@ function App() {
           <Route path="articles/article-basics" element={<HaccpBasics />} />
           <Route path="articles/article-advanced" element={<HaccpAdvanced />} />
           <Route path="articles/article-toxics" element={<Toxics />} />
+          <Route path="about" element={<AboutPage />} />
           <Route path="about/legal-info" element={<LegalInfoPage />} />
           <Route path="about/offer" element={<OfferPage />} />
           <Route path="about/payment" element={<PaymentPage />} />
@@ -76,7 +77,6 @@ function App() {
             <Route path="courses" element={<Courses />} />
             <Route path="course/:id" element={<CoursePage />} />
             <Route path="programs" element={<Programs />} />
-            <Route path="about" element={<AboutPage />} />
             <Route path="sertificates" element={<Certificates />} />
             <Route path="cabinet" element={<Cabinet />} />
             <Route path="tests" element={<Tests />} />

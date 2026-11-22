@@ -12,6 +12,7 @@ export { default as CopyIcon } from "./copy.svg?react";
 export { default as CutleryIcon } from "./cutlery.svg?react";
 export { default as DownloadIcon } from "./download.svg?react";
 export { default as FacebookIcon } from "./facebook.svg?react";
+export { default as FileTextIcon } from "./file-text.svg?react";
 export { default as GearIcon } from "./gear.svg?react";
 export { default as GlobeIcon } from "./globe.svg?react";
 export { default as InstagramIcon } from "./instagram.svg?react";
