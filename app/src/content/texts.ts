@@ -75,6 +75,15 @@ export const TEXTS = define({
   },
   "home.hero-3-cta": { value: "Переглянути програми", section: "home", note: "Банер 3, кнопка" },
 
+  "home.audience-eyebrow": { value: "Навчання для вашої роботи", section: "home", note: "Секція «Кому підійде», напис над заголовком" },
+  "home.audience-title": { value: "Кому підійде навчання", section: "home", note: "Секція «Кому підійде», заголовок" },
+  "home.audience-1-title": { value: "Власникам і керівникам", section: "home", note: "Секція «Кому підійде», картка 1" },
+  "home.audience-1-text": { value: "Розвивати команду, організовувати роботу та вдосконалювати сервіс.", section: "home", note: "Секція «Кому підійде», картка 1" },
+  "home.audience-2-title": { value: "Працівникам кухні та сервісу", section: "home", note: "Секція «Кому підійде», картка 2" },
+  "home.audience-2-text": { value: "Вдосконалювати кулінарні навички та якість обслуговування.", section: "home", note: "Секція «Кому підійде», картка 2" },
+  "home.audience-3-title": { value: "Фахівцям, які прагнуть розвитку", section: "home", note: "Секція «Кому підійде», картка 3" },
+  "home.audience-3-text": { value: "Оновлювати знання та опановувати нові професійні навички.", section: "home", note: "Секція «Кому підійде», картка 3" },
+
   "not-found.code": { value: "Помилка 404", section: "not-found", note: "Невеликий напис над заголовком" },
   "not-found.title": { value: "Сторінку не знайдено", section: "not-found" },
   "not-found.text": {
