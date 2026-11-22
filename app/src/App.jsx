@@ -5,6 +5,8 @@ import { Navigate, Route, Routes } from "react-router";
 import LoginForm from "./Pages/Login/LoginForm";
 import SiteLayout from "./layouts/SiteLayout";
 import LegacyFrame from "./layouts/LegacyFrame";
+import PageLoader from "./ui/PageLoader/PageLoader";
+import { TEXTS } from "./content/texts";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchBalance } from "./store/ReduxStore/balanceSlice";
 import { checkAuth, setLoading } from "./store/ReduxStore/authSlice";
@@ -55,11 +57,11 @@ function App() {
   }, [isAuth]);
 
   if (isLoading) {
-    return <div className="loading">загрузка...</div>;
+    return <PageLoader label={TEXTS["general.loading"].value} fullScreen />;
   }
 
   return (
-    <Suspense fallback={<div className="loading">загрузка...</div>}>
+    <Suspense fallback={<PageLoader label={TEXTS["general.loading"].value} fullScreen />}>
       <Routes>
         <Route element={<SiteLayout />}>
           <Route path="/" element={<HomePage />} />

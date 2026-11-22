@@ -105,6 +105,8 @@ export const TEXTS = define({
   "home.steps-3-title": { value: "Поверніться до навчання", section: "home", note: "Крок 3" },
   "home.steps-3-text": { value: "Наступний урок і прогрес — на першому екрані кабінету.", section: "home", note: "Крок 3" },
 
+  "general.loading": { value: "Завантаження…", section: "general", note: "Для екранних читачів, поки відкривається сторінка" },
+
   "not-found.code": { value: "Помилка 404", section: "not-found", note: "Невеликий напис над заголовком" },
   "not-found.title": { value: "Сторінку не знайдено", section: "not-found" },
   "not-found.text": {

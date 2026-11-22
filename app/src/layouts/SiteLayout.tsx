@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Link, Outlet, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 
@@ -6,6 +7,7 @@ import { useTexts } from "../content/useText";
 import SiteHeader from "../ui/SiteHeader/SiteHeader";
 import type { LinkRenderProps } from "../ui/SiteHeader/SiteHeader";
 import SiteFooter from "../ui/SiteFooter/SiteFooter";
+import PageLoader from "../ui/PageLoader/PageLoader";
 import {
   ArrowUpIcon,
   ArrowUpRightIcon,
@@ -70,7 +72,9 @@ export default function SiteLayout() {
       />
 
       <main className={styles.main}>
-        <Outlet />
+        <Suspense fallback={<PageLoader label={t("general.loading")} />}>
+          <Outlet />
+        </Suspense>
       </main>
 
       <SiteFooter
