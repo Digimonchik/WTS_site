@@ -20,7 +20,11 @@
   }
 
   @include bp.up("lg") {
-    column-gap: 140px;
+    grid-template-columns: minmax(0, 620px) minmax(0, 480px);
+    column-gap: 88px;
+    padding: 80px 64px;
+    background-color: var(--brand-blue);
+    color: var(--color-on-accent);
   }
 }
 
@@ -40,6 +44,19 @@
     max-width: none;
     padding: 20px;
   }
+
+  @include bp.up("lg") {
+    gap: 28px;
+    padding: 0;
+    border-radius: 0;
+    background-color: transparent;
+  }
+}
+
+.frame {
+  position: relative;
+  display: block;
+  width: 100%;
 }
 
 .image {
@@ -47,6 +64,44 @@
   width: 100%;
   height: auto;
   aspect-ratio: 1;
+
+  @include bp.up("lg") {
+    aspect-ratio: 1280 / 905;
+    border-radius: 6px;
+    background-color: var(--neutral-0);
+    box-shadow: 0 28px 56px rgba(10, 24, 40, 0.35);
+    transform: rotate(-3deg);
+  }
+}
+
+.seal {
+  display: none;
+
+  @include bp.up("lg") {
+    position: absolute;
+    right: -20px;
+    bottom: -24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 112px;
+    height: 112px;
+    border: 6px solid var(--brand-blue);
+    border-radius: 50%;
+    background-color: var(--brand-green);
+    color: var(--color-ink);
+    box-shadow: 0 12px 24px rgba(10, 24, 40, 0.3);
+    transform: rotate(8deg);
+
+    svg {
+      width: 52px;
+      height: 52px;
+    }
+
+    path {
+      stroke-width: 2.4;
+    }
+  }
 }
 
 .caption {
@@ -54,6 +109,10 @@
   line-height: var(--leading-ui);
   color: var(--color-text);
   text-align: center;
+
+  @include bp.up("lg") {
+    color: rgba(255, 255, 255, 0.8);
+  }
 }
 
 .content {
@@ -66,6 +125,10 @@
   @include bp.up("md") {
     gap: var(--space-16);
   }
+
+  @include bp.up("lg") {
+    gap: 20px;
+  }
 }
 
 .title {
@@ -74,6 +137,13 @@
   line-height: var(--leading-h2);
   font-weight: var(--weight-bold);
   color: var(--color-heading);
+
+  @include bp.up("lg") {
+    font-size: 44px;
+    line-height: 50px;
+    color: var(--color-on-accent);
+    text-wrap: balance;
+  }
 }
 
 .text {
@@ -82,6 +152,12 @@
   font-size: var(--text-body);
   line-height: var(--leading-body);
   color: var(--color-text);
+
+  @include bp.up("lg") {
+    font-size: 18px;
+    line-height: 28px;
+    color: rgba(255, 255, 255, 0.88);
+  }
 }
 
 .cta {
@@ -90,5 +166,20 @@
 
   @include bp.down("md") {
     align-self: stretch;
+  }
+
+  @include bp.up("lg") {
+    .section & {
+      background-color: var(--color-cta);
+      color: var(--color-on-cta);
+    }
+
+    .section &:hover {
+      background-color: var(--color-cta-hover);
+    }
+
+    .section &:focus-visible {
+      outline-color: var(--neutral-0);
+    }
   }
 }
