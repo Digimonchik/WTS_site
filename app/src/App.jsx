@@ -3,7 +3,6 @@ import React, { useEffect, lazy, Suspense } from "react";
 import HomePage from "./Pages/Home/HomePage";
 import { Navigate, Route, Routes } from "react-router";
 import SiteLayout from "./layouts/SiteLayout";
-import LegacyFrame from "./layouts/LegacyFrame";
 import PageLoader from "./ui/PageLoader/PageLoader";
 import { TEXTS } from "./content/texts";
 import { useDispatch, useSelector } from "react-redux";
@@ -21,7 +20,6 @@ const ProfileSection = lazy(() => import("./Pages/Cabinet/ProfileSection"));
 const CoursesSection = lazy(() => import("./Pages/Cabinet/CoursesSection"));
 const CertificatesSection = lazy(() => import("./Pages/Cabinet/CertificatesSection"));
 const AboutPage = lazy(() => import("./Pages/About/AboutPage"));
-const PDFPage = lazy(() => import("./Pages/CreatePDF/PDFPage"));
 const HaccpBasics = lazy(() => import("./Pages/Library/articles/HaccpBasics"));
 const HaccpAdvanced = lazy(() => import("./Pages/Library/articles/HaccpAdvanced"));
 const Toxics = lazy(() => import("./Pages/Library/articles/Toxics"));
@@ -87,9 +85,6 @@ function App() {
           <Route path="about/legal-info" element={<LegalInfoPage />} />
           <Route path="about/offer" element={<OfferPage />} />
           <Route path="about/payment" element={<PaymentPage />} />
-          <Route element={<LegacyFrame />}>
-            <Route path="createPdf" element={<PDFPage />} />
-          </Route>
           <Route path="*" element={<NotFoundPage />} />
         </Route>
 
