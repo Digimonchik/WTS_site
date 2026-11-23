@@ -34,6 +34,7 @@ const UiKitPage = lazy(() => import("./Pages/UiKit/UiKitPage"));
 const RequireAdmin = lazy(() => import("./Pages/Admin/RequireAdmin"));
 const AdminContentPage = lazy(() => import("./Pages/Admin/AdminContentPage"));
 const AdminCertificatesPage = lazy(() => import("./Pages/Admin/AdminCertificatesPage"));
+const AdminCoursesPage = lazy(() => import("./Pages/Admin/AdminCoursesPage"));
 const NotFoundPage = lazy(() => import("./Pages/NotFound/NotFoundPage"));
 
 function App() {
@@ -95,6 +96,7 @@ function App() {
         <Route path="admin" element={<RequireAdmin />}>
           <Route index element={<Navigate to="certificates" replace />} />
           <Route path="certificates" element={<AdminCertificatesPage />} />
+          <Route path="courses" element={<AdminCoursesPage />} />
           <Route path="content" element={<AdminContentPage />} />
         </Route>
       </Routes>

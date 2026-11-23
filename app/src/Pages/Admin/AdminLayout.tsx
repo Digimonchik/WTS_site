@@ -5,6 +5,7 @@ import styles from "./AdminLayout.module.scss";
 
 const NAV = [
   { to: "/admin/certificates", label: "Сертифікати" },
+  { to: "/admin/courses", label: "Курси" },
   { to: "/admin/content", label: "Тексти сайту" },
 ];
 
