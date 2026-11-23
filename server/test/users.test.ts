@@ -121,58 +121,16 @@ describe("POST /updateBalance", () => {
 });
 
 describe("POST /createSertificate", () => {
-  it("требует авторизации", async () => {
-    const res = await request(ctx.app)
-      .post("/server/createSertificate")
-      .send({ data: { testName: "Тест" } });
-    expect(res.status).toBe(401);
-  });
-
-  it("записывает пройденный тест; имя владельца берёт из профиля", async () => {
+  it("удалён: нельзя записать себе сертификат без теста", async () => {
     const user = await registerUser(ctx);
     const res = await request(ctx.app)
       .post("/server/createSertificate")
       .set(bearer(user.accessToken))
-      .send({ id: user.id, data: { testName: "Основи", bearer: "Підроблене Імʼя" } });
-
-    expect(res.status).toBe(200);
-    expect(res.body.testsDone).toMatchObject([{ bearer: "Коваленко Іван", testName: "Основи" }]);
-
-    const session = await user.agent.get("/server/refresh");
-    expect(session.body.info.testsDone).toMatchObject([{ bearer: "Коваленко Іван", testName: "Основи" }]);
-  });
-
-  it("нельзя записать тест другому пользователю", async () => {
-    const a = await registerUser(ctx);
-    const b = await registerUser(ctx, { login: "petro_b", email: "b@example.test" });
-    const res = await request(ctx.app)
-      .post("/server/createSertificate")
-      .set(bearer(a.accessToken))
-      .send({ id: b.id, data: { testName: "Основи" } });
-    expect(res.status).toBe(403);
+      .send({ data: { testName: "Основи" } });
+    expect(res.status).toBe(404);
 
     const { rows } = await ctx.db.query("select count(*)::int as n from tests_done");
     expect(rows[0].n).toBe(0);
-  });
-
-  it("отклоняет пустое название теста", async () => {
-    const user = await registerUser(ctx);
-    const res = await request(ctx.app)
-      .post("/server/createSertificate")
-      .set(bearer(user.accessToken))
-      .send({ data: { testName: "   " } });
-    expect(res.status).toBe(400);
-  });
-
-  it("админ не получает лишних прав на чужие записи через этот маршрут", async () => {
-    const admin = await registerAdmin(ctx);
-    const user = await registerUser(ctx, { login: "petro_b", email: "b@example.test" });
-    await makeAdmin(ctx, admin.id);
-    const res = await request(ctx.app)
-      .post("/server/createSertificate")
-      .set(bearer(admin.accessToken))
-      .send({ id: user.id, data: { testName: "Основи" } });
-    expect(res.status).toBe(403);
   });
 });
 
@@ -264,11 +222,12 @@ describe("PUT /profile", () => {
 describe("testsDone", () => {
   it("содержит дату выдачи", async () => {
     const user = await registerUser(ctx);
-    const res = await request(ctx.app)
-      .post("/server/createSertificate")
-      .set(bearer(user.accessToken))
-      .send({ data: { testName: "Основи" } });
-    expect(res.status).toBe(200);
-    expect(Number.isNaN(Date.parse(res.body.testsDone[0].issuedAt))).toBe(false);
+    await ctx.db.query(
+      "insert into tests_done (user_id, test_name, bearer) values ($1, 'Основи', 'Коваленко Іван')",
+      [user.id],
+    );
+    const session = await user.agent.get("/server/refresh");
+    expect(session.body.info.testsDone).toMatchObject([{ bearer: "Коваленко Іван", testName: "Основи" }]);
+    expect(Number.isNaN(Date.parse(session.body.info.testsDone[0].issuedAt))).toBe(false);
   });
 });
