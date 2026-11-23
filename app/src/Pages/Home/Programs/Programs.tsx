@@ -246,8 +246,6 @@ export default function Programs() {
           ))}
         </ul>
       </div>
-
-      <p className={styles.note}>{t("home.programs-note")}</p>
     </section>
   );
 }

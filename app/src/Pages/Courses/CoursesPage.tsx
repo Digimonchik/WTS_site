@@ -94,9 +94,6 @@ export default function CoursesPage() {
           </ul>
         ) : null}
 
-        {state.status === "ready" && state.items.length > 0 ? (
-          <p className={styles.note}>{t("courses.note")}</p>
-        ) : null}
       </section>
     </div>
   );
