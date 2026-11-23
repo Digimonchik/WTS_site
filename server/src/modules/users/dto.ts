@@ -7,6 +7,7 @@ export interface UserRow {
   first_name: string;
   last_name: string;
   patronymic: string;
+  phone: string;
   password_hash: string;
   role: Role;
   is_activated: boolean;
@@ -18,6 +19,7 @@ export interface UserRow {
 export interface TestDoneRow {
   test_name: string;
   bearer: string;
+  created_at: Date;
 }
 
 export const toUserDto = (u: UserRow) => ({ login: u.login, id: u.id });
@@ -29,12 +31,14 @@ export const toUserInfoDto = (u: UserRow) => ({
   lastName: u.last_name,
   patronymic: u.patronymic,
   email: u.email,
+  phone: u.phone,
   role: u.role,
 });
 
 export const toTestDone = (t: TestDoneRow) => ({
   bearer: t.bearer,
   testName: t.test_name,
+  issuedAt: t.created_at.toISOString(),
 });
 
 export const toBalance = (u: Pick<UserRow, "balance">) => Number(u.balance);

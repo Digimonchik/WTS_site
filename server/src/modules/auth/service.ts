@@ -65,7 +65,7 @@ export function createAuthService(deps: {
 
   async function buildSession(user: UserRow): Promise<Session> {
     const { rows } = await db.query<TestDoneRow>(
-      "select test_name, bearer from tests_done where user_id = $1 order by id",
+      "select test_name, bearer, created_at from tests_done where user_id = $1 order by id",
       [user.id],
     );
     return {
