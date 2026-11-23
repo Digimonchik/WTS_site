@@ -6,7 +6,6 @@ import SiteLayout from "./layouts/SiteLayout";
 import PageLoader from "./ui/PageLoader/PageLoader";
 import { TEXTS } from "./content/texts";
 import { useDispatch, useSelector } from "react-redux";
-import { fetchBalance } from "./store/ReduxStore/balanceSlice";
 import { checkAuth, setLoading } from "./store/ReduxStore/authSlice";
 import { fetchContent } from "./store/ReduxStore/contentSlice";
 
@@ -46,8 +45,6 @@ function App() {
 
   useEffect(() => {
     if (localStorage.getItem("token")) {
-      const id = localStorage.getItem("user");
-      dispatch(fetchBalance(id));
       dispatch(checkAuth());
       dispatch(setLoading(false));
     } else {
