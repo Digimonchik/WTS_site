@@ -36,7 +36,8 @@ describe("регистрация", () => {
       email: "ivan@example.test",
       role: "user",
     });
-    expect(res.body.info).toMatchObject({ balance: 0, testsDone: [] });
+    expect(res.body.info).toMatchObject({ testsDone: [] });
+    expect(res.body.info).not.toHaveProperty("balance");
     expect(typeof res.body.accessToken).toBe("string");
     expect(JSON.stringify(res.body)).not.toContain("refreshToken");
     expect(JSON.stringify(res.body)).not.toContain("password");
@@ -268,9 +269,9 @@ describe("refresh и logout", () => {
 describe("access-токен", () => {
   const protectedCall = (token?: string) =>
     request(ctx.app)
-      .post("/server/getBalance")
+      .put("/server/profile")
       .set(token ? bearer(token) : {})
-      .send({});
+      .send({ lastName: "Коваленко", firstName: "Іван", email: "ivan@example.test" });
 
   it("без токена — 401", async () => {
     expect((await protectedCall()).status).toBe(401);

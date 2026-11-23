@@ -1,17 +1,10 @@
 import { Router } from "express";
 import { z } from "zod";
 import type { Db } from "../../db/pool.js";
-import { conflict, forbidden, notFound } from "../../lib/errors.js";
+import { conflict, notFound } from "../../lib/errors.js";
 import { parse } from "../../lib/validate.js";
 import type { AuthMiddleware } from "../../middleware/auth.js";
-import { toBalance, toUserInfoDto, type UserRow } from "./dto.js";
-
-const ownIdSchema = z.object({ id: z.string().optional() });
-
-const updateBalanceSchema = z.object({
-  id: z.uuid("Некоректний id користувача"),
-  balance: z.coerce.number().min(0).max(9_999_999_999.99),
-});
+import { toUserInfoDto, type UserRow } from "./dto.js";
 
 const name = z.string().trim().min(1, "Обов'язкове поле").max(100);
 
@@ -36,30 +29,6 @@ const profileSchema = z.object({
 export function createUsersRouter(deps: { db: Db; auth: AuthMiddleware }) {
   const { db, auth } = deps;
   const router = Router();
-
-  router.post("/getBalance", auth.authenticate, async (req, res) => {
-    const { id } = parse(ownIdSchema, req.body);
-    const userId = req.auth!.userId;
-    if (id !== undefined && id !== userId) throw forbidden();
-
-    const { rows } = await db.query<Pick<UserRow, "balance">>(
-      "select balance from users where id = $1",
-      [userId],
-    );
-    if (!rows[0]) throw notFound("Користувача не знайдено");
-    res.json(toBalance(rows[0]));
-  });
-
-  router.post("/updateBalance", ...auth.adminOnly, async (req, res) => {
-    const { id, balance } = parse(updateBalanceSchema, req.body);
-    const rounded = Math.round(balance * 100) / 100;
-    const { rows } = await db.query<Pick<UserRow, "balance">>(
-      "update users set balance = $2 where id = $1 returning balance",
-      [id, rounded],
-    );
-    if (!rows[0]) throw notFound("Користувача не знайдено");
-    res.json({ balance: toBalance(rows[0]) });
-  });
 
   router.put("/profile", auth.authenticate, async (req, res) => {
     const data = parse(profileSchema, req.body);

@@ -8,7 +8,6 @@ import { hashToken, type TokenService } from "../../lib/tokens.js";
 import type { Logger } from "../../logger.js";
 import type { Mailer } from "../mail/mailer.js";
 import {
-  toBalance,
   toTestDone,
   toUserDto,
   toUserInfoDto,
@@ -41,7 +40,6 @@ export interface Session {
   userInfo: ReturnType<typeof toUserInfoDto>;
   info: {
     user: string;
-    balance: number;
     testsDone: ReturnType<typeof toTestDone>[];
   };
 }
@@ -74,7 +72,6 @@ export function createAuthService(deps: {
       userInfo: toUserInfoDto(user),
       info: {
         user: user.id,
-        balance: toBalance(user),
         testsDone: rows.map(toTestDone),
       },
     };

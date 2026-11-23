@@ -40,5 +40,3 @@ export const toTestDone = (t: TestDoneRow) => ({
   testName: t.test_name,
   issuedAt: t.created_at.toISOString(),
 });
-
-export const toBalance = (u: Pick<UserRow, "balance">) => Number(u.balance);
