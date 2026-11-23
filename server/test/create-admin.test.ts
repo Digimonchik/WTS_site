@@ -33,7 +33,7 @@ const admin = {
   email: "boss@example.test",
   firstName: "Директор",
   lastName: "Школи",
-  password: "strong-pass-123",
+  password: "Strong-pass-123",
 };
 
 describe("createOrPromoteAdmin", () => {
@@ -63,7 +63,7 @@ describe("createOrPromoteAdmin", () => {
     const user = await registerUser(ctx, { login: "Ivan_K" });
     const result = await createOrPromoteAdmin(ctx.db, hasher, {
       login: "ivan_k",
-      password: "ignored-password-1",
+      password: "Ignored-password-1",
     });
     expect(result).toEqual({ action: "promoted", login: "Ivan_K" });
 
@@ -71,11 +71,11 @@ describe("createOrPromoteAdmin", () => {
     expect(rows[0].role).toBe("admin");
     const login = await request(ctx.app)
       .post("/server/login")
-      .send({ login: "ivan_k", password: "correct-horse-1" });
+      .send({ login: "ivan_k", password: "Correct-horse-1" });
     expect(login.status).toBe(200);
     const wrong = await request(ctx.app)
       .post("/server/login")
-      .send({ login: "ivan_k", password: "ignored-password-1" });
+      .send({ login: "ivan_k", password: "Ignored-password-1" });
     expect(wrong.status).toBe(401);
   });
 
@@ -122,13 +122,13 @@ describe("команда create-admin (через stdin)", () => {
       ],
       { env: { ...process.env, ...baseEnv, ADMIN_PASSWORD: "" }, timeout: 30_000 },
     );
-    child.child.stdin?.end("pipe-password-123\n");
+    child.child.stdin?.end("Pipe-password-123\n");
     const { stdout } = await child;
     expect(stdout).toContain("Администратор «cli_boss» создан");
 
     const login = await request(ctx.app)
       .post("/server/login")
-      .send({ login: "cli_boss", password: "pipe-password-123" });
+      .send({ login: "cli_boss", password: "Pipe-password-123" });
     expect(login.status).toBe(200);
     expect(login.body.userInfo.role).toBe("admin");
   });

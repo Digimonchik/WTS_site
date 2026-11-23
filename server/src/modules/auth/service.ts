@@ -17,12 +17,22 @@ import {
 } from "../users/dto.js";
 
 export interface RegistrationInput {
-  login: string;
+  login?: string | undefined;
   password: string;
   firstName: string;
   lastName: string;
   patronymic: string;
   email: string;
+}
+
+export function loginBaseFromEmail(email: string): string {
+  const local = (email.split("@")[0] ?? "")
+    .toLowerCase()
+    .replace(/[^a-z0-9._-]/g, "")
+    .replace(/^[._-]+|[._-]+$/g, "")
+    .slice(0, 50);
+  if (!local) return "user";
+  return local.length >= 4 ? local : local.padEnd(4, "0");
 }
 
 export interface Session {
@@ -101,17 +111,34 @@ export function createAuthService(deps: {
     }
   }
 
+  async function freeLogin(base: string): Promise<string> {
+    const { rows } = await db.query<{ login: string }>(
+      "select lower(login) as login from users where lower(login) = $1 or lower(login) like $1 || '%'",
+      [base],
+    );
+    const used = new Set(rows.map((r) => r.login));
+    if (!used.has(base)) return base;
+    for (let n = 2; ; n++) {
+      const candidate = `${base}${n}`;
+      if (!used.has(candidate)) return candidate;
+    }
+  }
+
   return {
     async register(input: RegistrationInput, userAgent?: string): Promise<SessionResult> {
-      const taken = await db.query(
-        "select (lower(login) = lower($1)) as by_login from users where lower(login) = lower($1) or lower(email) = lower($2) limit 2",
-        [input.login, input.email],
-      );
-      if (taken.rows.some((r: { by_login: boolean }) => r.by_login)) {
-        throw conflict("Користувач з таким логіном вже зареєстрований");
-      }
-      if (taken.rows.length > 0) {
+      const emailTaken = await db.query("select 1 from users where lower(email) = lower($1) limit 1", [
+        input.email,
+      ]);
+      if (emailTaken.rowCount) {
         throw conflict("Користувач з такою поштою вже зареєстрований");
+      }
+
+      let login = input.login;
+      if (login) {
+        const loginTaken = await db.query("select 1 from users where lower(login) = lower($1) limit 1", [login]);
+        if (loginTaken.rowCount) throw conflict("Користувач з таким логіном вже зареєстрований");
+      } else {
+        login = await freeLogin(loginBaseFromEmail(input.email));
       }
 
       const passwordHash = await hasher.hash(input.password);
@@ -123,7 +150,7 @@ export function createAuthService(deps: {
            values ($1, $2, $3, $4, $5, $6, $7)
            returning *`,
           [
-            input.login,
+            login,
             input.email,
             input.firstName,
             input.lastName,
@@ -144,7 +171,7 @@ export function createAuthService(deps: {
 
     async login(login: string, password: string, userAgent?: string): Promise<SessionResult> {
       const { rows } = await db.query<UserRow>(
-        "select * from users where lower(login) = lower($1)",
+        "select * from users where lower(login) = lower($1) or lower(email) = lower($1) order by (lower(login) = lower($1)) desc limit 1",
         [login],
       );
       const user = rows[0];

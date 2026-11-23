@@ -59,7 +59,7 @@ export async function resetData(db: Db) {
 
 export const newUser = (over: Record<string, unknown> = {}) => ({
   login: "ivan_k",
-  password: "correct-horse-1",
+  password: "Correct-horse-1",
   firstName: "Іван",
   lastName: "Коваленко",
   patronymic: "Петрович",

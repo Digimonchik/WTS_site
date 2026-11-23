@@ -138,7 +138,7 @@ describe("вход", () => {
     await registerUser(ctx);
     const res = await request(ctx.app)
       .post("/server/login")
-      .send({ login: "IVAN_K", password: "correct-horse-1" });
+      .send({ login: "IVAN_K", password: "Correct-horse-1" });
     expect(res.status).toBe(200);
     expect(res.body.user.login).toBe("ivan_k");
     expect(res.body.accessToken).toBeTruthy();
@@ -151,7 +151,7 @@ describe("вход", () => {
       .send({ login: "ivan_k", password: "wrong-password" });
     const unknownLogin = await request(ctx.app)
       .post("/server/login")
-      .send({ login: "nobody", password: "whatever-123" });
+      .send({ login: "nobody", password: "Whatever-123" });
 
     expect(wrongPassword.status).toBe(401);
     expect(unknownLogin.status).toBe(401);
@@ -161,7 +161,7 @@ describe("вход", () => {
   it("при повышении BCRYPT_COST обновляет хеш пользователя при входе", async () => {
     const strong = await createTestContext({ BCRYPT_COST: "6" });
     try {
-      const weak = bcrypt.hashSync("some-password-1", 4);
+      const weak = bcrypt.hashSync("Some-password-1", 4);
       expect(weak).toMatch(/^\$2[aby]\$04\$/);
       await strong.db.query(
         `insert into users (login, email, first_name, last_name, password_hash)
@@ -171,7 +171,7 @@ describe("вход", () => {
 
       const res = await request(strong.app)
         .post("/server/login")
-        .send({ login: "early_user", password: "some-password-1" });
+        .send({ login: "early_user", password: "Some-password-1" });
       expect(res.status).toBe(200);
 
       const { rows } = await strong.db.query(
@@ -181,7 +181,7 @@ describe("вход", () => {
 
       const again = await request(strong.app)
         .post("/server/login")
-        .send({ login: "early_user", password: "some-password-1" });
+        .send({ login: "early_user", password: "Some-password-1" });
       expect(again.status).toBe(200);
     } finally {
       await strong.close();
@@ -195,7 +195,7 @@ describe("вход", () => {
       for (let i = 0; i < 21; i++) {
         const res = await request(limited.app)
           .post("/server/login")
-          .send({ login: "nobody", password: "whatever-123" });
+          .send({ login: "nobody", password: "Whatever-123" });
         last = res.status;
       }
       expect(last).toBe(429);
@@ -258,7 +258,7 @@ describe("refresh и logout", () => {
   it("несколько устройств: вход на втором не выкидывает первое", async () => {
     const first = await registerUser(ctx);
     const second = request.agent(ctx.app);
-    await second.post("/server/login").send({ login: "ivan_k", password: "correct-horse-1" });
+    await second.post("/server/login").send({ login: "ivan_k", password: "Correct-horse-1" });
 
     expect((await first.agent.get("/server/refresh")).status).toBe(200);
     expect((await second.get("/server/refresh")).status).toBe(200);

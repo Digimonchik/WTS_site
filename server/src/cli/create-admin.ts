@@ -59,9 +59,9 @@ export async function createOrPromoteAdmin(
     `insert into users (login, email, first_name, last_name, patronymic, password_hash,
                         role, is_activated)
      values ($1, $2, $3, $4, $5, $6, 'admin', true)`,
-    [u.login, u.email, u.firstName, u.lastName, u.patronymic, await hasher.hash(u.password)],
+    [input.login.trim(), u.email, u.firstName, u.lastName, u.patronymic, await hasher.hash(u.password)],
   );
-  return { action: "created", login: u.login };
+  return { action: "created", login: input.login.trim() };
 }
 
 async function readStdinLine(): Promise<string> {
