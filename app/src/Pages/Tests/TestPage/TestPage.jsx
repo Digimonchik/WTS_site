@@ -5,12 +5,10 @@ import TestForm from "./TestForm";
 import { useDispatch, useSelector } from "react-redux";
 import { TestsArray } from "../../../Arrays/TestsArray";
 import { updateBalance } from "../../../store/ReduxStore/balanceSlice";
-import WarningPopup from "../../../CommonComponents/WarningPopup/WarningPopup";
 
 const TestPage = () => {
   const [isBought, setBought] = useState(false);
   const [isHidden, setHidden] = useState(false);
-  const [warning, showWarning] = useState(false);
 
   const id = useParams();
 
@@ -19,12 +17,6 @@ const TestPage = () => {
   const balance = useSelector((state) => state.balance.balance);
   const isAuth = useSelector((state) => state.auth.isAuth);
   const userInfo = useSelector((state) => state.auth.userInfo);
-
-  const handleWarning = () => {
-    alert('функція ще у розробці')
-    showWarning(!warning)
-    console.log(warning)
-  }
 
   const handleClick = () => {
      console.log(isAuth)
@@ -43,8 +35,6 @@ const TestPage = () => {
 
   return (
     <div className="testPage">
-      {warning && <WarningPopup showWarning={handleWarning()}/>}
-
       {!isBought && 
         <div className="testPage__container">
           <div className="testPage__header_container">
