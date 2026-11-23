@@ -3,6 +3,9 @@ import { Link } from "react-router-dom";
 import { useTexts } from "../../../content/useText";
 import type { TextKey } from "../../../content/texts";
 
+import faqClass440 from "../../../assets/images/home/faq-class-440.webp";
+import faqClass880 from "../../../assets/images/home/faq-class-880.webp";
+
 import styles from "./Faq.module.scss";
 
 interface FaqItem {
@@ -32,6 +35,17 @@ export default function Faq() {
         <h2 id="home-faq-title" className={styles.title}>
           {t("home.faq-title")}
         </h2>
+        <img
+          className={styles.image}
+          src={faqClass440}
+          srcSet={`${faqClass440} 440w, ${faqClass880} 880w`}
+          sizes="440px"
+          width={880}
+          height={704}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
       </div>
 
       <div className={styles.list}>

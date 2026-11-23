@@ -25,6 +25,20 @@
   padding-top: 4px;
 }
 
+.image {
+  display: none;
+
+  @include bp.up("lg") {
+    display: block;
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    margin-top: var(--space-16);
+    border-radius: var(--radius-20);
+    object-fit: cover;
+  }
+}
+
 .eyebrow {
   margin: 0;
   font-size: var(--text-ui);
