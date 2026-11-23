@@ -1,11 +1,11 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent, PointerEvent } from "react";
 import { Link } from "react-router-dom";
 
 import { useTexts } from "../../../content/useText";
 import type { TextKey } from "../../../content/texts";
 import { buttonClassName, buttonIconClassName } from "../../../ui/Button/Button";
-import { ArrowLeftIcon, ArrowRightIcon } from "../../../assets/icons";
+import { ArrowLeftIcon, ArrowRightIcon, PauseIcon, PlayIcon } from "../../../assets/icons";
 
 import kitchen700 from "../../../assets/images/home/hero-kitchen-700.webp";
 import kitchen1400 from "../../../assets/images/home/hero-kitchen-1400.webp";
@@ -84,6 +84,11 @@ const SLIDES: Slide[] = [
 
 const SWIPE_THRESHOLD = 50;
 
+const AUTOPLAY_MS = 7000;
+
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 const pad = (n: number) => String(n).padStart(2, "0");
 
 const cx = (...parts: Array<string | false | undefined>) => parts.filter(Boolean).join(" ");
@@ -93,6 +98,23 @@ export default function HeroCarousel() {
   const [active, setActive] = useState(0);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
   const count = SLIDES.length;
+  const [playing, setPlaying] = useState(() => !prefersReducedMotion());
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [hidden, setHidden] = useState(() => typeof document !== "undefined" && document.hidden);
+  const running = playing && !hovered && !focused && !hidden;
+
+  useEffect(() => {
+    const onVisibility = () => setHidden(document.hidden);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+
+  useEffect(() => {
+    if (!running) return;
+    const timer = window.setTimeout(() => setActive((current) => (current + 1) % count), AUTOPLAY_MS);
+    return () => window.clearTimeout(timer);
+  }, [running, active, count]);
 
   const go = (index: number) => setActive((index + count) % count);
   const prev = () => go(active - 1);
@@ -130,11 +152,17 @@ export default function HeroCarousel() {
       aria-roledescription="карусель"
       aria-label={t("home.hero-label")}
       onKeyDown={onKeyDown}
+      onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(true)}
+      onPointerLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFocused(false);
+      }}
     >
       <div
         className={styles.track}
         style={{ "--hero-index": active } as CSSProperties}
-        aria-live="polite"
+        aria-live={running ? "off" : "polite"}
         onPointerDown={onPointerDown}
         onPointerUp={onPointerUp}
         onPointerCancel={() => (swipeStart.current = null)}
@@ -202,6 +230,14 @@ export default function HeroCarousel() {
         </div>
 
         <div className={styles.nav}>
+          <button
+            type="button"
+            className={styles.arrow}
+            aria-label={playing ? t("home.hero-pause") : t("home.hero-play")}
+            onClick={() => setPlaying((value) => !value)}
+          >
+            {playing ? <PauseIcon /> : <PlayIcon />}
+          </button>
           <span className={styles.counter} aria-hidden="true">
             {pad(active + 1)} / {pad(count)}
           </span>

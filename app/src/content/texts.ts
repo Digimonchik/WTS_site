@@ -49,6 +49,8 @@ export const TEXTS = define({
 
   "home.hero-label": { value: "Банери WTS School", section: "home", note: "Назва каруселі для екранних читачів" },
   "home.hero-prev": { value: "Попередній банер", section: "home", note: "Підказка для стрілки" },
+  "home.hero-pause": { value: "Зупинити автопрокрутку банерів", section: "home", note: "Підказка для кнопки паузи" },
+  "home.hero-play": { value: "Увімкнути автопрокрутку банерів", section: "home", note: "Підказка для кнопки відтворення" },
   "home.hero-next": { value: "Наступний банер", section: "home", note: "Підказка для стрілки" },
   "home.hero-1-eyebrow": { value: "WTS School · Підвищення кваліфікації", section: "home", note: "Банер 1, напис над заголовком" },
   "home.hero-1-title": { value: "Нові знання.\nБільше можливостей у професії.", section: "home", note: "Банер 1. Перенос рядка зберігається" },

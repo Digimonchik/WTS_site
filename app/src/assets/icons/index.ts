@@ -19,6 +19,8 @@ export { default as InstagramIcon } from "./instagram.svg?react";
 export { default as MailIcon } from "./mail.svg?react";
 export { default as MapPinIcon } from "./map-pin.svg?react";
 export { default as MenuIcon } from "./menu.svg?react";
+export { default as PauseIcon } from "./pause.svg?react";
 export { default as PeopleIcon } from "./people.svg?react";
 export { default as PhoneIcon } from "./phone.svg?react";
+export { default as PlayIcon } from "./play.svg?react";
 export { default as UserIcon } from "./user.svg?react";
