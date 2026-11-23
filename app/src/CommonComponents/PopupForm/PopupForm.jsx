@@ -1,5 +1,4 @@
 import React from 'react';
-import LoginForm from '../../Pages/Login/LoginForm';
 
 const PopupForm = ({child}) => {
     return (

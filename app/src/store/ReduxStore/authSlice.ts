@@ -1,6 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
 import { AuthService } from "../../services/AuthService";
+import type { RegistrationData } from "../../services/AuthService";
 
 export type AuthUser = {
   id?: string;
@@ -45,6 +46,23 @@ const initialState: AuthState = {
   role: "роль",
 };
 
+export interface AuthError {
+  message: string;
+  status?: number;
+  fields: Record<string, string>;
+}
+
+function authError(e: unknown, fallback: string): AuthError {
+  const response = (e as { response?: { status?: number; data?: unknown } })?.response;
+  const fields: Record<string, string> = {};
+  const list = (response?.data as { errors?: { path?: string; message?: string }[] } | undefined)?.errors;
+  for (const item of list ?? []) {
+    const key = item.path?.split(".")[0];
+    if (key && item.message && !fields[key]) fields[key] = item.message;
+  }
+  return { message: serverMessage(e, fallback), status: response?.status, fields };
+}
+
 function serverMessage(e: unknown, fallback: string): string {
   const data = (e as { response?: { data?: unknown } })?.response?.data;
 
@@ -64,7 +82,7 @@ type LoginPayload = {
 export const login = createAsyncThunk<
   LoginPayload,
   { login: string; password: string },
-  { rejectValue: string }
+  { rejectValue: AuthError }
 >("auth/login", async ({ login: userLogin, password }, { rejectWithValue }) => {
   try {
     const response = await AuthService.login(userLogin, password);
@@ -79,7 +97,7 @@ export const login = createAsyncThunk<
       role: response.data.userInfo?.role ?? "",
     };
   } catch (e) {
-    return rejectWithValue(serverMessage(e, "Не вдалося увійти"));
+    return rejectWithValue(authError(e, "Не вдалося увійти"));
   }
 });
 
@@ -91,28 +109,11 @@ type RegistrationPayload = {
 
 export const registration = createAsyncThunk<
   RegistrationPayload,
-  {
-    login: string;
-    password: string;
-    firstName: string;
-    lastName: string;
-    patronymic: string;
-    email: string;
-  },
-  { rejectValue: string }
+  RegistrationData,
+  { rejectValue: AuthError }
 >("auth/registration", async (form, { rejectWithValue }) => {
-  const { login: userLogin, password, firstName, lastName, patronymic, email } =
-    form;
-
   try {
-    const response = await AuthService.registration(
-      userLogin,
-      password,
-      firstName,
-      lastName,
-      patronymic,
-      email,
-    );
+    const response = await AuthService.registration(form);
 
     const user = response.data.user;
 
@@ -125,7 +126,7 @@ export const registration = createAsyncThunk<
       role: response.data.userInfo?.role ?? "",
     };
   } catch (e) {
-    return rejectWithValue(serverMessage(e, "Не вдалося зареєструватися"));
+    return rejectWithValue(authError(e, "Не вдалося зареєструватися"));
   }
 });
 
@@ -204,7 +205,7 @@ const authSlice = createSlice({
         state.error = "";
       })
       .addCase(login.rejected, (state, action) => {
-        state.error = action.payload ?? "Не вдалося увійти";
+        state.error = action.payload?.message ?? "Не вдалося увійти";
       })
 
       .addCase(registration.fulfilled, (state, action) => {
@@ -216,7 +217,7 @@ const authSlice = createSlice({
         state.error = "";
       })
       .addCase(registration.rejected, (state, action) => {
-        state.error = action.payload ?? "Не вдалося зареєструватися";
+        state.error = action.payload?.message ?? "Не вдалося зареєструватися";
       })
 
       .addCase(checkAuth.fulfilled, (state, action) => {

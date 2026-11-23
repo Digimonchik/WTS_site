@@ -35,13 +35,13 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
         {...rest}
         ref={ref}
         id={inputId}
-        className={cx(styles.control, error && styles.invalid, className)}
+        className={cx(styles.control, Boolean(error) && styles.invalid, className)}
         aria-invalid={error ? true : undefined}
         aria-describedby={message ? messageId : undefined}
       />
 
       {message ? (
-        <span className={styles.message} id={messageId}>
+        <span className={cx(styles.message, Boolean(error) && styles.messageError)} id={messageId}>
           {message}
         </span>
       ) : null}

@@ -2,7 +2,6 @@ import React, { useEffect, lazy, Suspense } from "react";
 
 import HomePage from "./Pages/Home/HomePage";
 import { Navigate, Route, Routes } from "react-router";
-import LoginForm from "./Pages/Login/LoginForm";
 import SiteLayout from "./layouts/SiteLayout";
 import LegacyFrame from "./layouts/LegacyFrame";
 import PageLoader from "./ui/PageLoader/PageLoader";
@@ -15,8 +14,9 @@ import { fetchContent } from "./store/ReduxStore/contentSlice";
 const CoursesPage = lazy(() => import("./Pages/Courses/CoursesPage"));
 const LibraryPage = lazy(() => import("./Pages/Library/LibraryPage"));
 const Tests = lazy(() => import("./Pages/Tests/Tests"));
-const AuthPage = lazy(() => import("./Pages/Auth/AuthPage"));
-const RegistrationForm = lazy(() => import("./Pages/Auth/Components/RegistrationPage/RegistrationForm"));
+const AuthLayout = lazy(() => import("./Pages/Auth/AuthLayout"));
+const LoginPage = lazy(() => import("./Pages/Auth/LoginPage"));
+const RegisterPage = lazy(() => import("./Pages/Auth/RegisterPage"));
 const TestPage = lazy(() => import("./Pages/Tests/TestPage/TestPage"));
 const Cabinet = lazy(() => import("./Pages/Cabinet/Cabinet"));
 const AboutPage = lazy(() => import("./Pages/About/AboutPage"));
@@ -66,6 +66,11 @@ function App() {
         <Route element={<SiteLayout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="courses" element={<CoursesPage />} />
+          <Route path="auth" element={<AuthLayout />}>
+            <Route index element={<Navigate to="login" replace />} />
+            <Route path="login" element={<LoginPage />} />
+            <Route path="registration" element={<RegisterPage />} />
+          </Route>
           <Route path="articles" element={<LibraryPage />} />
           <Route path="articles/article-basics" element={<HaccpBasics />} />
           <Route path="articles/article-advanced" element={<HaccpAdvanced />} />
@@ -81,10 +86,6 @@ function App() {
             <Route path="tests" element={<Tests />} />
             <Route path="test/:id" element={<TestPage />} />
             <Route path="createPdf" element={<PDFPage />} />
-            <Route path="auth" element={<AuthPage />}>
-              <Route path="login" element={<LoginForm />} />
-              <Route path="registration" element={<RegistrationForm />} />
-            </Route>
           </Route>
           <Route path="*" element={<NotFoundPage />} />
         </Route>

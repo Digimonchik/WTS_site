@@ -38,7 +38,7 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
           className={cx(
             fieldStyles.control,
             styles.textarea,
-            error && fieldStyles.invalid,
+            Boolean(error) && fieldStyles.invalid,
             className
           )}
           aria-invalid={error ? true : undefined}
@@ -46,7 +46,7 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(
         />
 
         {message ? (
-          <span className={fieldStyles.message} id={messageId}>
+          <span className={error ? `${fieldStyles.message} ${fieldStyles.messageError}` : fieldStyles.message} id={messageId}>
             {message}
           </span>
         ) : null}

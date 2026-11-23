@@ -1,0 +1,141 @@
+@use "../../styles/mixins" as mx;
+@use "../../styles/breakpoints" as bp;
+
+.page {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding: var(--space-24) var(--container-gutter) var(--space-48);
+  background-color: var(--color-surface-muted);
+  font-family: var(--font-sans);
+
+  @include bp.up("md") {
+    padding-block: var(--space-48);
+  }
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  width: 100%;
+  max-width: 460px;
+  padding: var(--space-24) 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-20);
+  background-color: var(--color-surface);
+
+  @include bp.up("md") {
+    padding: 32px;
+  }
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.title {
+  margin: 0;
+  font-size: 28px;
+  line-height: 36px;
+  font-weight: var(--weight-bold);
+  color: var(--color-heading);
+
+  @include bp.up("md") {
+    font-size: 32px;
+    line-height: 38px;
+  }
+}
+
+.lead {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: 24px;
+  color: var(--color-text);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.consentWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: var(--text-ui);
+  line-height: 21px;
+  color: var(--color-text);
+  cursor: pointer;
+
+  input {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--color-accent);
+    cursor: pointer;
+  }
+}
+
+.consentError {
+  padding-left: 32px;
+  font-size: var(--text-ui);
+  line-height: 21px;
+  color: var(--error-text);
+}
+
+.inlineLink {
+  color: var(--color-accent);
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  border-radius: 4px;
+
+  @include mx.focus-ring(2px);
+}
+
+.switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--color-text);
+}
+
+.switchLink {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-height-sm);
+  padding: 0 6px;
+  border-radius: var(--radius-8);
+  color: var(--color-accent);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  cursor: pointer;
+
+  @include mx.focus-ring;
+
+  @include bp.hover-supported {
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
