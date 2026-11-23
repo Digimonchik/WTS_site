@@ -29,6 +29,7 @@ type Stage = "static" | "waiting" | "falling";
 export default function Materials() {
   const t = useTexts();
   const areaRef = useRef<HTMLUListElement>(null);
+  const landed = useRef(0);
   const [stage, setStage] = useState<Stage>("static");
   const [expanded, setExpanded] = useState(false);
   const hiddenCount = Math.max(0, MATERIALS.length - MOBILE_VISIBLE);
@@ -87,6 +88,10 @@ export default function Materials() {
             .filter(Boolean)
             .join(" ")}
           aria-label={t("home.materials-label")}
+          onAnimationEnd={() => {
+            landed.current += 1;
+            if (landed.current >= MATERIALS.length) setStage("static");
+          }}
         >
           {MATERIALS.map((item, index) => {
             const layout = LAYOUT[index % LAYOUT.length];
