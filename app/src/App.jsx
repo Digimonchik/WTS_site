@@ -13,11 +13,9 @@ import { fetchContent } from "./store/ReduxStore/contentSlice";
 
 const CoursesPage = lazy(() => import("./Pages/Courses/CoursesPage"));
 const LibraryPage = lazy(() => import("./Pages/Library/LibraryPage"));
-const Tests = lazy(() => import("./Pages/Tests/Tests"));
 const AuthLayout = lazy(() => import("./Pages/Auth/AuthLayout"));
 const LoginPage = lazy(() => import("./Pages/Auth/LoginPage"));
 const RegisterPage = lazy(() => import("./Pages/Auth/RegisterPage"));
-const TestPage = lazy(() => import("./Pages/Tests/TestPage/TestPage"));
 const CabinetLayout = lazy(() => import("./Pages/Cabinet/CabinetLayout"));
 const ProfileSection = lazy(() => import("./Pages/Cabinet/ProfileSection"));
 const CoursesSection = lazy(() => import("./Pages/Cabinet/CoursesSection"));
@@ -90,8 +88,6 @@ function App() {
           <Route path="about/offer" element={<OfferPage />} />
           <Route path="about/payment" element={<PaymentPage />} />
           <Route element={<LegacyFrame />}>
-            <Route path="tests" element={<Tests />} />
-            <Route path="test/:id" element={<TestPage />} />
             <Route path="createPdf" element={<PDFPage />} />
           </Route>
           <Route path="*" element={<NotFoundPage />} />
