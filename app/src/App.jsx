@@ -28,7 +28,7 @@ const HaccpBasics = lazy(() => import("./Pages/Library/articles/HaccpBasics"));
 const HaccpAdvanced = lazy(() => import("./Pages/Library/articles/HaccpAdvanced"));
 const Toxics = lazy(() => import("./Pages/Library/articles/Toxics"));
 const CertificateCheckPage = lazy(() => import("./Pages/Certificates/CertificateCheckPage"));
-const Programs = lazy(() => import("./Pages/Programs/Programs"));
+const ProgramsPage = lazy(() => import("./Pages/Programs/ProgramsPage"));
 const LegalInfoPage = lazy(() => import("./Pages/Legal/LegalInfoPage"));
 const OfferPage = lazy(() => import("./Pages/Legal/OfferPage"));
 const PaymentPage = lazy(() => import("./Pages/Legal/PaymentPage"));
@@ -69,6 +69,7 @@ function App() {
         <Route element={<SiteLayout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="courses" element={<CoursesPage />} />
+          <Route path="programs" element={<ProgramsPage />} />
           <Route path="cabinet" element={<CabinetLayout />}>
             <Route index element={<ProfileSection />} />
             <Route path="courses" element={<CoursesSection />} />
@@ -89,7 +90,6 @@ function App() {
           <Route path="about/offer" element={<OfferPage />} />
           <Route path="about/payment" element={<PaymentPage />} />
           <Route element={<LegacyFrame />}>
-            <Route path="programs" element={<Programs />} />
             <Route path="tests" element={<Tests />} />
             <Route path="test/:id" element={<TestPage />} />
             <Route path="createPdf" element={<PDFPage />} />

@@ -336,6 +336,12 @@ export const TEXTS = define({
   "cabinet.certificates-empty-title": { value: "Сертифікатів поки немає", section: "cabinet", note: "Порожній список сертифікатів" },
   "cabinet.certificates-empty-text": { value: "Після завершення навчання отримані сертифікати з’являться в цьому розділі.", section: "cabinet", note: "Порожній список сертифікатів" },
 
+  "programs.eyebrow": { value: "Програми навчання", section: "programs", note: "Напис над заголовком" },
+  "programs.title": { value: "Програми підвищення кваліфікації", section: "programs", note: "Заголовок сторінки" },
+  "programs.lead": { value: "Типові програми WTS School. Відкрийте програму, щоб переглянути зміст, обсяг і результати навчання.", section: "programs", note: "Текст під заголовком" },
+  "programs.list-label": { value: "Список програм", section: "programs", note: "Для екранних читачів" },
+  "programs.note": { value: "Програми відкриваються у форматі PDF. Перелік буде доповнюватися.", section: "programs", note: "Примітка під картками" },
+
   "general.loading": { value: "Завантаження…", section: "general", note: "Для екранних читачів, поки відкривається сторінка" },
 
   "not-found.code": { value: "Помилка 404", section: "not-found", note: "Невеликий напис над заголовком" },
