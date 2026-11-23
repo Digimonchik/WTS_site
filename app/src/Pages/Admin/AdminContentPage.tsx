@@ -7,7 +7,7 @@ import { ContentService } from "../../services/ContentService";
 import type { ContentEntry } from "../../services/ContentService";
 import { getApiErrorMessage } from "../../services/CertificatesService";
 import { TEXTS, TEXT_KEYS } from "../../content/texts";
-import type { TextKey } from "../../content/texts";
+import type { TextEntry, TextKey } from "../../content/texts";
 import Button from "../../ui/Button/Button";
 import Field from "../../ui/Field/Field";
 import TextArea from "../../ui/TextArea/TextArea";
@@ -58,7 +58,7 @@ function TextRow({
   onSaved: (entry: ContentEntry | null) => void;
 }) {
   const dispatch = useDispatch<AppDispatch>();
-  const def = TEXTS[textKey];
+  const def: TextEntry = TEXTS[textKey];
   const current = override ?? def.value;
   const [draft, setDraft] = useState(current);
   const [busy, setBusy] = useState(false);
@@ -169,7 +169,7 @@ export default function AdminContentPage() {
   const sections = useMemo(() => {
     const matches = (key: TextKey) => {
       if (!q) return true;
-      const t = TEXTS[key];
+      const t: TextEntry = TEXTS[key];
       return [key, t.value, t.note ?? "", overrides[key] ?? ""].some((s) =>
         s.toLowerCase().includes(q)
       );
