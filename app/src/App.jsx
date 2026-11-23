@@ -12,13 +12,12 @@ import { fetchBalance } from "./store/ReduxStore/balanceSlice";
 import { checkAuth, setLoading } from "./store/ReduxStore/authSlice";
 import { fetchContent } from "./store/ReduxStore/contentSlice";
 
-const Courses = lazy(() => import("./Pages/Courses/Courses"));
+const CoursesPage = lazy(() => import("./Pages/Courses/CoursesPage"));
 const LibraryPage = lazy(() => import("./Pages/Library/LibraryPage"));
 const Tests = lazy(() => import("./Pages/Tests/Tests"));
 const AuthPage = lazy(() => import("./Pages/Auth/AuthPage"));
 const RegistrationForm = lazy(() => import("./Pages/Auth/Components/RegistrationPage/RegistrationForm"));
 const TestPage = lazy(() => import("./Pages/Tests/TestPage/TestPage"));
-const CoursePage = lazy(() => import("./Pages/Courses/CoursePage/CoursePage"));
 const Cabinet = lazy(() => import("./Pages/Cabinet/Cabinet"));
 const AboutPage = lazy(() => import("./Pages/About/AboutPage"));
 const PDFPage = lazy(() => import("./Pages/CreatePDF/PDFPage"));
@@ -66,6 +65,7 @@ function App() {
       <Routes>
         <Route element={<SiteLayout />}>
           <Route path="/" element={<HomePage />} />
+          <Route path="courses" element={<CoursesPage />} />
           <Route path="articles" element={<LibraryPage />} />
           <Route path="articles/article-basics" element={<HaccpBasics />} />
           <Route path="articles/article-advanced" element={<HaccpAdvanced />} />
@@ -76,8 +76,6 @@ function App() {
           <Route path="about/offer" element={<OfferPage />} />
           <Route path="about/payment" element={<PaymentPage />} />
           <Route element={<LegacyFrame />}>
-            <Route path="courses" element={<Courses />} />
-            <Route path="course/:id" element={<CoursePage />} />
             <Route path="programs" element={<Programs />} />
             <Route path="cabinet" element={<Cabinet />} />
             <Route path="tests" element={<Tests />} />

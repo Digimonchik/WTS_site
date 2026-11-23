@@ -1,0 +1,132 @@
+@use "../../styles/mixins" as mx;
+@use "../../styles/breakpoints" as bp;
+
+.page {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-sans);
+}
+
+.intro {
+  @include mx.container(var(--container-max));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding-top: var(--space-48);
+
+  @include bp.up("lg") {
+    padding-top: var(--space-64);
+  }
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  color: var(--color-accent);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-h1);
+  line-height: var(--leading-h1);
+  font-weight: var(--weight-bold);
+  color: var(--color-heading);
+}
+
+.lead {
+  margin: 0;
+  max-width: 680px;
+  font-size: 18px;
+  line-height: 28px;
+  color: var(--color-text);
+}
+
+.catalog {
+  @include mx.container(var(--container-max));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: var(--space-32);
+  padding-bottom: var(--space-48);
+
+  @include bp.up("lg") {
+    padding-top: var(--space-48);
+    padding-bottom: var(--space-64);
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include bp.up("md") {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-24);
+  }
+
+  @include bp.up("lg") {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.item {
+  display: flex;
+  min-width: 0;
+}
+
+.description,
+.meta {
+  margin: 0;
+}
+
+.meta {
+  font-weight: var(--weight-semibold);
+  color: var(--color-text-strong);
+}
+
+.note {
+  margin: var(--space-8) 0 0;
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  color: var(--color-text);
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-8);
+  padding: var(--space-32);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-20);
+  background-color: var(--color-surface-muted);
+}
+
+.messageTitle {
+  margin: 0;
+  font-size: var(--text-h3);
+  line-height: var(--leading-h3);
+  font-weight: var(--weight-bold);
+  color: var(--color-heading);
+}
+
+.messageText {
+  margin: 0;
+  max-width: 560px;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-text);
+}
+
+.messageActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-top: var(--space-8);
+}

@@ -228,6 +228,18 @@ export const TEXTS = define({
   "check.date": { value: "Дата видачі", section: "check", note: "Підпис у картці результату" },
   "check.description": { value: "Опис", section: "check", note: "Підпис у картці результату" },
 
+  "courses.eyebrow": { value: "Актуальні курси", section: "courses", note: "Напис над заголовком" },
+  "courses.title": { value: "Оберіть свій курс", section: "courses", note: "Заголовок сторінки" },
+  "courses.lead": { value: "Курси, на які зараз відкрито запис. Перелік оновлюється — повертайтеся, щоб не пропустити нові.", section: "courses", note: "Текст під заголовком" },
+  "courses.list-label": { value: "Список курсів", section: "courses", note: "Для екранних читачів" },
+  "courses.note": { value: "Частина програм WTS School. Перелік буде доповнюватися.", section: "courses", note: "Примітка під картками" },
+  "courses.empty-title": { value: "Нових курсів поки немає", section: "courses", note: "Якщо в адмінці немає опублікованих курсів" },
+  "courses.empty-text": { value: "Скоро тут з’являться нові дати. Поки що можна переглянути програми навчання або зв’язатися зі школою.", section: "courses", note: "Якщо в адмінці немає опублікованих курсів" },
+  "courses.empty-programs": { value: "Програми навчання", section: "courses", note: "Кнопка в порожньому стані" },
+  "courses.empty-contacts": { value: "Контакти школи", section: "courses", note: "Кнопка в порожньому стані" },
+  "courses.error-title": { value: "Не вдалося завантажити курси", section: "courses", note: "Якщо сервер недоступний" },
+  "courses.error-text": { value: "Оновіть сторінку трохи пізніше.", section: "courses", note: "Якщо сервер недоступний" },
+
   "general.loading": { value: "Завантаження…", section: "general", note: "Для екранних читачів, поки відкривається сторінка" },
 
   "not-found.code": { value: "Помилка 404", section: "not-found", note: "Невеликий напис над заголовком" },

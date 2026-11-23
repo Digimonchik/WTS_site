@@ -11,7 +11,8 @@ export interface CourseCardProps {
   category: ReactNode;
   title: ReactNode;
   icon?: ReactNode;
-  actionLabel: ReactNode;
+  details?: ReactNode;
+  actionLabel?: ReactNode;
   actionIcon?: ReactNode;
   actionHref?: string;
   actionNewTabLabel?: string;
@@ -34,6 +35,7 @@ export function CourseCard({
   category,
   title,
   icon,
+  details,
   actionLabel,
   actionIcon,
   actionHref,
@@ -60,8 +62,11 @@ export function CourseCard({
       </div>
 
       <div className={styles.body}>
-        <h3 className={styles.title}>{title}</h3>
-        {actionHref ? (
+        <div className={styles.text}>
+          <h3 className={styles.title}>{title}</h3>
+          {details ? <div className={styles.details}>{details}</div> : null}
+        </div>
+        {!actionLabel ? null : actionHref ? (
           <a
             href={actionHref}
             target="_blank"
