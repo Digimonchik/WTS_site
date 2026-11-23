@@ -18,7 +18,10 @@ const AuthLayout = lazy(() => import("./Pages/Auth/AuthLayout"));
 const LoginPage = lazy(() => import("./Pages/Auth/LoginPage"));
 const RegisterPage = lazy(() => import("./Pages/Auth/RegisterPage"));
 const TestPage = lazy(() => import("./Pages/Tests/TestPage/TestPage"));
-const Cabinet = lazy(() => import("./Pages/Cabinet/Cabinet"));
+const CabinetLayout = lazy(() => import("./Pages/Cabinet/CabinetLayout"));
+const ProfileSection = lazy(() => import("./Pages/Cabinet/ProfileSection"));
+const CoursesSection = lazy(() => import("./Pages/Cabinet/CoursesSection"));
+const CertificatesSection = lazy(() => import("./Pages/Cabinet/CertificatesSection"));
 const AboutPage = lazy(() => import("./Pages/About/AboutPage"));
 const PDFPage = lazy(() => import("./Pages/CreatePDF/PDFPage"));
 const HaccpBasics = lazy(() => import("./Pages/Library/articles/HaccpBasics"));
@@ -66,6 +69,11 @@ function App() {
         <Route element={<SiteLayout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="courses" element={<CoursesPage />} />
+          <Route path="cabinet" element={<CabinetLayout />}>
+            <Route index element={<ProfileSection />} />
+            <Route path="courses" element={<CoursesSection />} />
+            <Route path="certificates" element={<CertificatesSection />} />
+          </Route>
           <Route path="auth" element={<AuthLayout />}>
             <Route index element={<Navigate to="login" replace />} />
             <Route path="login" element={<LoginPage />} />
@@ -82,7 +90,6 @@ function App() {
           <Route path="about/payment" element={<PaymentPage />} />
           <Route element={<LegacyFrame />}>
             <Route path="programs" element={<Programs />} />
-            <Route path="cabinet" element={<Cabinet />} />
             <Route path="tests" element={<Tests />} />
             <Route path="test/:id" element={<TestPage />} />
             <Route path="createPdf" element={<PDFPage />} />

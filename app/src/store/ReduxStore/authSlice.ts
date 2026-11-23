@@ -14,6 +14,7 @@ export type UserInfo = {
   lastName?: string;
   patronymic?: string;
   email?: string;
+  phone?: string;
   role?: string;
   [key: string]: unknown;
 };
@@ -21,6 +22,7 @@ export type UserInfo = {
 export type TestDone = {
   bearer?: string;
   testName?: string;
+  issuedAt?: string;
   [key: string]: unknown;
 };
 
@@ -75,6 +77,7 @@ function serverMessage(e: unknown, fallback: string): string {
 
 type LoginPayload = {
   user: AuthUser;
+  userInfo: UserInfo;
   testsDone: TestDone[];
   role: string;
 };
@@ -93,6 +96,7 @@ export const login = createAsyncThunk<
 
     return {
       user,
+      userInfo: response.data.userInfo ?? {},
       testsDone: response.data.info?.testsDone ?? [],
       role: response.data.userInfo?.role ?? "",
     };
@@ -200,6 +204,7 @@ const authSlice = createSlice({
         state.isAuth = true;
         state.checked = true;
         state.user = action.payload.user;
+        state.userInfo = action.payload.userInfo;
         state.testsDone = action.payload.testsDone;
         state.role = action.payload.role;
         state.error = "";
