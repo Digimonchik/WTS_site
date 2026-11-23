@@ -68,6 +68,17 @@
     border-top: 1px solid var(--color-divider-on-brand);
   }
 
+  @include bp.between("md", "lg") {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    align-items: start;
+    gap: 4px 20px;
+
+    & + & {
+      padding-top: 20px;
+    }
+  }
+
   @include bp.up("lg") {
     flex: 1 1 0;
     min-width: 0;
@@ -84,6 +95,7 @@
 }
 
 .icon {
+  grid-row: span 2;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -120,6 +132,10 @@
   line-height: var(--leading-h3);
   font-weight: var(--weight-bold);
 
+  @include bp.between("md", "lg") {
+    padding-top: 0;
+  }
+
   @include bp.up("lg") {
     padding-top: var(--space-8);
     font-size: 22px;
@@ -132,4 +148,8 @@
   max-width: 360px;
   font-size: var(--text-body);
   line-height: var(--leading-body);
+
+  @include bp.between("md", "lg") {
+    max-width: 560px;
+  }
 }
