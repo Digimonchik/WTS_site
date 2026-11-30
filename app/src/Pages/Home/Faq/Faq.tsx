@@ -3,8 +3,8 @@ import { Link } from "react-router-dom";
 import { useTexts } from "../../../content/useText";
 import type { TextKey } from "../../../content/texts";
 
-import faqClass440 from "../../../assets/images/home/faq-class-440.webp";
-import faqClass880 from "../../../assets/images/home/faq-class-880.webp";
+import faqKitchen440 from "../../../assets/images/home/faq-kitchen-440.webp";
+import faqKitchen880 from "../../../assets/images/home/faq-kitchen-880.webp";
 
 import styles from "./Faq.module.scss";
 
@@ -37,8 +37,8 @@ export default function Faq() {
         </h2>
         <img
           className={styles.image}
-          src={faqClass440}
-          srcSet={`${faqClass440} 440w, ${faqClass880} 880w`}
+          src={faqKitchen440}
+          srcSet={`${faqKitchen440} 440w, ${faqKitchen880} 880w`}
           sizes="440px"
           width={880}
           height={704}
