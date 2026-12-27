@@ -54,6 +54,11 @@ export class CoursesService {
     return response.data.items;
   }
 
+  static async get(id: number): Promise<PublicCourse> {
+    const response = await api.get<PublicCourse>(`/courses/${id}`);
+    return response.data;
+  }
+
   static async listAll(): Promise<Course[]> {
     const response = await api.get<{ items: Course[] }>("/courses/all");
     return response.data.items;

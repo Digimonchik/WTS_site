@@ -22,6 +22,7 @@ const SECTION_TITLES: Record<string, string> = {
   auth: "Вхід і реєстрація",
   cabinet: "Особистий кабінет",
   courses: "Курси",
+  course: "Сторінка курсу",
   programs: "Програми",
   check: "Перевірка сертифіката",
   library: "Корисні матеріали",

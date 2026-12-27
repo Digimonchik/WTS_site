@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Link } from "react-router-dom";
 
 import Button, { buttonClassName } from "../Button/Button";
 import styles from "./CourseCard.module.scss";
@@ -15,6 +16,7 @@ export interface CourseCardProps {
   actionLabel?: ReactNode;
   actionIcon?: ReactNode;
   actionHref?: string;
+  actionTo?: string;
   actionNewTabLabel?: string;
   onAction?: () => void;
   className?: string;
@@ -39,6 +41,7 @@ export function CourseCard({
   actionLabel,
   actionIcon,
   actionHref,
+  actionTo,
   actionNewTabLabel,
   onAction,
   className,
@@ -50,7 +53,7 @@ export function CourseCard({
   ) : null;
 
   return (
-    <article className={cx(styles.card, className)}>
+    <article className={cx(styles.card, Boolean(actionTo) && styles.linked, className)}>
       <div className={cx(styles.header, LEVEL_CLASS[level])}>
         <span className={styles.eyebrow}>{eyebrow}</span>
         <span className={styles.category}>{category}</span>
@@ -66,7 +69,19 @@ export function CourseCard({
           <h3 className={styles.title}>{title}</h3>
           {details ? <div className={styles.details}>{details}</div> : null}
         </div>
-        {!actionLabel ? null : actionHref ? (
+        {!actionLabel ? null : actionTo ? (
+          <Link
+            to={actionTo}
+            className={cx(
+              buttonClassName({ variant: "secondary", size: "lg", fullWidth: true }),
+              styles.action,
+              styles.stretched
+            )}
+          >
+            {actionLabel}
+            {iconNode}
+          </Link>
+        ) : actionHref ? (
           <a
             href={actionHref}
             target="_blank"

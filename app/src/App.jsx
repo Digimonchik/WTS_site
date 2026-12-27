@@ -10,6 +10,7 @@ import { checkAuth, setLoading } from "./store/ReduxStore/authSlice";
 import { hasSession } from "./http/session";
 import { fetchContent } from "./store/ReduxStore/contentSlice";
 
+const CoursePage = lazy(() => import("./Pages/Courses/CoursePage"));
 const CoursesPage = lazy(() => import("./Pages/Courses/CoursesPage"));
 const LibraryPage = lazy(() => import("./Pages/Library/LibraryPage"));
 const AuthLayout = lazy(() => import("./Pages/Auth/AuthLayout"));
@@ -58,6 +59,7 @@ function App() {
         <Route element={<SiteLayout />}>
           <Route path="/" element={<HomePage />} />
           <Route path="courses" element={<CoursesPage />} />
+          <Route path="courses/:id" element={<CoursePage />} />
           <Route path="programs" element={<ProgramsPage />} />
           <Route path="cabinet" element={<CabinetLayout />}>
             <Route index element={<ProfileSection />} />

@@ -8,7 +8,7 @@ import { courseIcon } from "../../data/courseIcons";
 import CourseCard from "../../ui/CourseCard/CourseCard";
 import { buttonClassName } from "../../ui/Button/Button";
 import PageLoader from "../../ui/PageLoader/PageLoader";
-import { ArrowUpRightIcon } from "../../assets/icons";
+import { ArrowRightIcon } from "../../assets/icons";
 
 import styles from "./CoursesPage.module.scss";
 
@@ -83,10 +83,9 @@ export default function CoursesPage() {
                         </>
                       ) : undefined
                     }
-                    actionLabel={course.programUrl ? t("home.programs-card-action") : undefined}
-                    actionIcon={<ArrowUpRightIcon />}
-                    actionHref={course.programUrl || undefined}
-                    actionNewTabLabel={t("home.materials-new-tab")}
+                    actionLabel={t("course.card-action")}
+                    actionIcon={<ArrowRightIcon />}
+                    actionTo={`/courses/${course.id}`}
                   />
                 </li>
               );

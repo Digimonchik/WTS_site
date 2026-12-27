@@ -121,6 +121,24 @@
   }
 }
 
+.linked {
+  position: relative;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+
+  @include bp.hover-supported {
+    &:hover {
+      box-shadow: var(--shadow-raised);
+      transform: translateY(-2px);
+    }
+  }
+}
+
+.stretched::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
 .actionIcon {
   display: inline-flex;
   flex-shrink: 0;
