@@ -14,6 +14,9 @@ import {
   PeopleIcon,
 } from "../../assets/icons";
 
+import aboutService560 from "../../assets/images/about/about-service-560.webp";
+import aboutService976 from "../../assets/images/about/about-service-976.webp";
+
 import styles from "./AboutPage.module.scss";
 
 type Tone = "blue" | "orange" | "green";
@@ -36,11 +39,23 @@ export default function AboutPage() {
   return (
     <div className={styles.page}>
       <section className={styles.intro} aria-labelledby="about-title">
-        <p className={styles.eyebrow}>{t("about.eyebrow")}</p>
-        <h1 id="about-title" className={styles.title}>
-          {t("about.title")}
-        </h1>
-        <p className={styles.lead}>{t("about.lead")}</p>
+        <div className={styles.introText}>
+          <p className={styles.eyebrow}>{t("about.eyebrow")}</p>
+          <h1 id="about-title" className={styles.title}>
+            {t("about.title")}
+          </h1>
+          <p className={styles.lead}>{t("about.lead")}</p>
+        </div>
+        <img
+          className={styles.introImage}
+          src={aboutService976}
+          srcSet={`${aboutService560} 560w, ${aboutService976} 976w`}
+          sizes="(min-width: 1024px) 520px, 100vw"
+          width={976}
+          height={780}
+          alt=""
+          decoding="async"
+        />
       </section>
 
       <section className={styles.documents} aria-labelledby="about-docs-title">
