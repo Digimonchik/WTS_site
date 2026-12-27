@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 
+import Photo from "../../ui/Photo/Photo";
 import styles from "./TextPage.module.scss";
 
 export interface Crumb {
@@ -25,7 +26,7 @@ export interface TextPageProps {
   after?: ReactNode;
   toc?: TocItem[];
   tocLabel?: string;
-  image?: { src: string; srcSet: string };
+  image?: { src: string; srcSet: string; mobileSrcSet: string };
 }
 
 export default function TextPage({
@@ -90,15 +91,14 @@ export default function TextPage({
             {actions ? <div className={styles.actions}>{actions}</div> : null}
           </div>
           {image ? (
-            <img
+            <Photo
               className={styles.headerImage}
               src={image.src}
+              mobileSrcSet={image.mobileSrcSet}
               srcSet={image.srcSet}
               sizes="(min-width: 1024px) 480px, 100vw"
               width={1120}
               height={896}
-              alt=""
-              decoding="async"
             />
           ) : null}
         </header>

@@ -14,7 +14,9 @@ import {
   PeopleIcon,
 } from "../../assets/icons";
 
+import Photo from "../../ui/Photo/Photo";
 import classroom560 from "../../assets/images/about/classroom-560.webp";
+import classroom800 from "../../assets/images/about/classroom-800.webp";
 import classroom1120 from "../../assets/images/about/classroom-1120.webp";
 
 import styles from "./AboutPage.module.scss";
@@ -46,15 +48,14 @@ export default function AboutPage() {
           </h1>
           <p className={styles.lead}>{t("about.lead")}</p>
         </div>
-        <img
+        <Photo
           className={styles.introImage}
           src={classroom560}
-          srcSet={`${classroom560} 560w, ${classroom1120} 1120w`}
+          mobileSrcSet={`${classroom560} 560w, ${classroom800} 800w`}
+          srcSet={`${classroom560} 560w, ${classroom800} 800w, ${classroom1120} 1120w`}
           sizes="(min-width: 1024px) 520px, 100vw"
           width={1120}
           height={896}
-          alt=""
-          decoding="async"
         />
       </section>
 

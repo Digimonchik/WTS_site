@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 
 import { useTexts } from "../../content/useText";
 import { ARTICLES, DOCUMENTS } from "../../data/library";
+import Photo from "../../ui/Photo/Photo";
 import { ArrowRightIcon, ArrowUpRightIcon } from "../../assets/icons";
 import FinalCta from "../Home/FinalCta/FinalCta";
 
@@ -44,15 +45,15 @@ export default function LibraryPage() {
           {ARTICLES.map((article, index) => (
             <li key={article.id} className={styles.cardItem}>
               <Link to={article.href} className={`${styles.card} ${styles[article.tone]}`}>
-                <img
+                <Photo
                   className={styles.cardImage}
                   src={article.image.src}
+                  mobileSrcSet={article.image.mobileSrcSet}
                   srcSet={article.image.srcSet}
                   sizes="(min-width: 1024px) 430px, (min-width: 768px) 50vw, 100vw"
                   width={1120}
                   height={896}
-                  alt=""
-                  decoding="async"
+                  loading="lazy"
                 />
                 <span className={styles.cardMeta}>
                   {t("library.article-label")} {pad(index + 1)}

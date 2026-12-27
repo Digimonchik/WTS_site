@@ -5,12 +5,14 @@ import { useTexts } from "../../content/useText";
 import { CoursesService } from "../../services/CoursesService";
 import type { PublicCourse } from "../../services/CoursesService";
 import { courseIcon } from "../../data/courseIcons";
+import Photo from "../../ui/Photo/Photo";
 import CourseCard from "../../ui/CourseCard/CourseCard";
 import { buttonClassName } from "../../ui/Button/Button";
 import PageLoader from "../../ui/PageLoader/PageLoader";
 import { ArrowRightIcon } from "../../assets/icons";
 
 import kitchen560 from "../../assets/images/courses/training-kitchen-560.webp";
+import kitchen800 from "../../assets/images/courses/training-kitchen-800.webp";
 import kitchen1280 from "../../assets/images/courses/training-kitchen-1280.webp";
 
 import styles from "./CoursesPage.module.scss";
@@ -42,15 +44,14 @@ export default function CoursesPage() {
           <p className={styles.lead}>{t("courses.lead")}</p>
         </div>
         <div className={styles.introMedia}>
-          <img
+          <Photo
             className={styles.introImage}
             src={kitchen560}
-            srcSet={`${kitchen560} 560w, ${kitchen1280} 1280w`}
+            mobileSrcSet={`${kitchen560} 560w, ${kitchen800} 800w`}
+            srcSet={`${kitchen560} 560w, ${kitchen800} 800w, ${kitchen1280} 1280w`}
             sizes="(min-width: 1400px) 960px, (min-width: 1024px) 69vw, 100vw"
             width={1280}
             height={1024}
-            alt=""
-            decoding="async"
           />
         </div>
       </section>

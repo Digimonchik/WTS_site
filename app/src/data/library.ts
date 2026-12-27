@@ -1,11 +1,20 @@
 import type { MaterialTone } from "./materials";
 
 import allergens560 from "../assets/images/articles/allergens-560.webp";
+import allergens800 from "../assets/images/articles/allergens-800.webp";
 import allergens1120 from "../assets/images/articles/allergens-1120.webp";
 import records560 from "../assets/images/articles/haccp-records-560.webp";
+import records800 from "../assets/images/articles/haccp-records-800.webp";
 import records1120 from "../assets/images/articles/haccp-records-1120.webp";
 import storage560 from "../assets/images/articles/cleaning-storage-560.webp";
+import storage800 from "../assets/images/articles/cleaning-storage-800.webp";
 import storage1120 from "../assets/images/articles/cleaning-storage-1120.webp";
+
+export interface LibraryImage {
+  src: string;
+  srcSet: string;
+  mobileSrcSet: string;
+}
 
 export interface LibraryArticle {
   id: string;
@@ -13,7 +22,7 @@ export interface LibraryArticle {
   description: string;
   href: string;
   tone: MaterialTone;
-  image: { src: string; srcSet: string };
+  image: LibraryImage;
 }
 
 export interface LibraryDocument {
@@ -23,6 +32,12 @@ export interface LibraryDocument {
   href: string;
 }
 
+const photo = (small: string, medium: string, large: string): LibraryImage => ({
+  src: small,
+  srcSet: `${small} 560w, ${medium} 800w, ${large} 1120w`,
+  mobileSrcSet: `${small} 560w, ${medium} 800w`,
+});
+
 export const ARTICLES: LibraryArticle[] = [
   {
     id: "haccp-basics",
@@ -31,7 +46,7 @@ export const ARTICLES: LibraryArticle[] = [
       "Для офіціантів, працівників служби доставки, обслуговуючого персоналу та інших працівників, які не мають прямого контакту з продуктами харчування або процесом їх приготування.",
     href: "/articles/article-basics",
     tone: "blue",
-    image: { src: allergens560, srcSet: `${allergens560} 560w, ${allergens1120} 1120w` },
+    image: photo(allergens560, allergens800, allergens1120),
   },
   {
     id: "haccp-advanced",
@@ -39,7 +54,7 @@ export const ARTICLES: LibraryArticle[] = [
     description: "Для працівників, які розробляють і впроваджують систему харчової безпеки на підприємстві.",
     href: "/articles/article-advanced",
     tone: "orange",
-    image: { src: records560, srcSet: `${records560} 560w, ${records1120} 1120w` },
+    image: photo(records560, records800, records1120),
   },
   {
     id: "toxics",
@@ -48,7 +63,7 @@ export const ARTICLES: LibraryArticle[] = [
       "Для працівників, які мають справу з токсичними сполуками: мийними та дезінфекційними засобами, приманками для шкідників, реагентами тощо.",
     href: "/articles/article-toxics",
     tone: "plum",
-    image: { src: storage560, srcSet: `${storage560} 560w, ${storage1120} 1120w` },
+    image: photo(storage560, storage800, storage1120),
   },
 ];
 
