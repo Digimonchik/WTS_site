@@ -1,6 +1,5 @@
 import ArticleLayout from "../ArticleLayout";
-import schema480 from "../../../assets/images/articles/haccp-decision-tree-480.webp";
-import schema767 from "../../../assets/images/articles/haccp-decision-tree-767.webp";
+import DecisionTree from "../DecisionTree/DecisionTree";
 
 export default function HaccpAdvanced() {
   return (
@@ -88,10 +87,7 @@ export default function HaccpAdvanced() {
       <li>
       <h3>Визначення критичних контрольних точок.</h3>
       <p>Для значущих небезпечних факторів, які не можуть контролюватися програмами-передумовами, необхідно обрати інші засоби керування: контрольні або критичні контрольні точки (ККТ).Для визначення ККТ рекомендовано використовувати наступне дерево рішень:</p>
-      <figure className="figure">
-        <img src={schema767} srcSet={`${schema480} 480w, ${schema767} 767w`} sizes="(min-width: 768px) 480px, 100vw" width={767} height={1024} alt="Дерево рішень для визначення критичних контрольних точок" loading="lazy" decoding="async" />
-        <figcaption>Дерево рішень для визначення критичних контрольних точок (ККТ)</figcaption>
-      </figure>
+      <DecisionTree />
       </li>
       <li>
       <h3>Встановлення граничних значень.</h3>
