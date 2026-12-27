@@ -4,16 +4,16 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=20.12"
   },
   "scripts": {
-    "dev": "tsx watch --env-file-if-exists=.env src/index.ts",
+    "dev": "tsx watch src/index.ts",
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/index.js",
-    "migrate": "node --env-file-if-exists=.env dist/db/migrate-cli.js",
+    "migrate": "node dist/db/migrate-cli.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "admin:create": "node --env-file-if-exists=.env dist/cli/create-admin.js",
+    "admin:create": "node dist/cli/create-admin.js",
     "init:env": "tsx scripts/init-env.ts"
   },
   "dependencies": {

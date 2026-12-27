@@ -15,6 +15,7 @@ const envSchema = z
       .default("info"),
 
     DATABASE_URL: z.string().min(1, "обязательная переменная"),
+    DB_POOL_MAX: z.coerce.number().int().min(1).max(50).default(10),
     RUN_MIGRATIONS: boolish.default(true),
 
     JWT_ACCESS_SECRET: z
@@ -71,6 +72,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env) {
     port: e.PORT,
     logLevel: e.LOG_LEVEL,
     databaseUrl: e.DATABASE_URL,
+    dbPoolMax: e.DB_POOL_MAX,
     runMigrations: e.RUN_MIGRATIONS,
     jwt: {
       accessSecret: e.JWT_ACCESS_SECRET,

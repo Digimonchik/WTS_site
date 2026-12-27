@@ -2,10 +2,10 @@ import pg from "pg";
 
 export type Db = pg.Pool;
 
-export function createPool(connectionString: string): Db {
+export function createPool(connectionString: string, max = 10): Db {
   return new pg.Pool({
     connectionString,
-    max: 10,
+    max,
     idleTimeoutMillis: 30_000,
     connectionTimeoutMillis: 5_000,
   });

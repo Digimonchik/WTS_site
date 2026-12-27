@@ -4,6 +4,7 @@ import { parseArgs } from "node:util";
 import { loadConfig } from "../config.js";
 import { migrate } from "../db/migrate.js";
 import { createPool, type Db } from "../db/pool.js";
+import { loadEnvFile } from "../lib/load-env.js";
 import { createPasswordHasher, type PasswordHasher } from "../lib/password.js";
 import { registrationSchema } from "../modules/auth/schemas.js";
 
@@ -131,6 +132,7 @@ async function main() {
     );
   }
 
+  loadEnvFile();
   const config = loadConfig();
   const pool = createPool(config.databaseUrl);
   try {

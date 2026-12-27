@@ -2,12 +2,14 @@ import { createApp } from "./app.js";
 import { loadConfig } from "./config.js";
 import { migrate } from "./db/migrate.js";
 import { createPool } from "./db/pool.js";
+import { loadEnvFile } from "./lib/load-env.js";
 import { createLogger } from "./logger.js";
 import { createMailer } from "./modules/mail/mailer.js";
 
+loadEnvFile();
 const config = loadConfig();
 const log = createLogger(config.logLevel);
-const db = createPool(config.databaseUrl);
+const db = createPool(config.databaseUrl, config.dbPoolMax);
 
 try {
   if (config.runMigrations) {
