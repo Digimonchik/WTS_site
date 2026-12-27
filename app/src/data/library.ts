@@ -1,11 +1,11 @@
 import type { MaterialTone } from "./materials";
 
-import serving560 from "../assets/images/articles/serving-dishes-560.webp";
-import serving1120 from "../assets/images/articles/serving-dishes-1120.webp";
-import temperature560 from "../assets/images/articles/temperature-control-560.webp";
-import temperature1120 from "../assets/images/articles/temperature-control-1120.webp";
-import cleaning560 from "../assets/images/articles/cleaning-supplies-560.webp";
-import cleaning1120 from "../assets/images/articles/cleaning-supplies-1120.webp";
+import allergens560 from "../assets/images/articles/allergens-560.webp";
+import allergens1120 from "../assets/images/articles/allergens-1120.webp";
+import records560 from "../assets/images/articles/haccp-records-560.webp";
+import records1120 from "../assets/images/articles/haccp-records-1120.webp";
+import storage560 from "../assets/images/articles/cleaning-storage-560.webp";
+import storage1120 from "../assets/images/articles/cleaning-storage-1120.webp";
 
 export interface LibraryArticle {
   id: string;
@@ -31,7 +31,7 @@ export const ARTICLES: LibraryArticle[] = [
       "Для офіціантів, працівників служби доставки, обслуговуючого персоналу та інших працівників, які не мають прямого контакту з продуктами харчування або процесом їх приготування.",
     href: "/articles/article-basics",
     tone: "blue",
-    image: { src: serving560, srcSet: `${serving560} 560w, ${serving1120} 1120w` },
+    image: { src: allergens560, srcSet: `${allergens560} 560w, ${allergens1120} 1120w` },
   },
   {
     id: "haccp-advanced",
@@ -39,7 +39,7 @@ export const ARTICLES: LibraryArticle[] = [
     description: "Для працівників, які розробляють і впроваджують систему харчової безпеки на підприємстві.",
     href: "/articles/article-advanced",
     tone: "orange",
-    image: { src: temperature560, srcSet: `${temperature560} 560w, ${temperature1120} 1120w` },
+    image: { src: records560, srcSet: `${records560} 560w, ${records1120} 1120w` },
   },
   {
     id: "toxics",
@@ -48,7 +48,7 @@ export const ARTICLES: LibraryArticle[] = [
       "Для працівників, які мають справу з токсичними сполуками: мийними та дезінфекційними засобами, приманками для шкідників, реагентами тощо.",
     href: "/articles/article-toxics",
     tone: "plum",
-    image: { src: cleaning560, srcSet: `${cleaning560} 560w, ${cleaning1120} 1120w` },
+    image: { src: storage560, srcSet: `${storage560} 560w, ${storage1120} 1120w` },
   },
 ];
 
