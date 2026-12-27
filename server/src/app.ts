@@ -40,6 +40,10 @@ export function createApp({ config, db, mailer, log }: AppDeps) {
   const authService = createAuthService({ config, db, tokens, hasher, mailer, log });
 
   app.use(helmet());
+  app.use((_req, res, next) => {
+    res.set({ "Cache-Control": "private, no-store", "X-Accel-Expires": "0" });
+    next();
+  });
   app.use(pinoHttp({ logger: log, autoLogging: { ignore: (req) => req.url?.endsWith("/health") ?? false } }));
   app.use(express.json({ limit: "100kb" }));
   app.use(cookieParser());
