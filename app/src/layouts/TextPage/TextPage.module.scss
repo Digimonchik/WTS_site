@@ -24,7 +24,6 @@
   flex-direction: column;
   align-items: flex-start;
   gap: 14px;
-  max-width: 880px;
   padding-bottom: var(--space-32);
   margin-bottom: var(--space-32);
   border-bottom: 1px solid var(--color-border);
@@ -87,6 +86,7 @@
 
 .title {
   margin: 0;
+  max-width: 880px;
   font-size: var(--text-h1);
   line-height: var(--leading-h1);
   font-weight: var(--weight-bold);
@@ -116,10 +116,13 @@
 
   @include bp.up("lg") {
     display: grid;
-    grid-template-columns: minmax(0, 760px) 300px;
-    justify-content: space-between;
+    grid-template-columns: minmax(0, 1fr) 300px;
     align-items: start;
     gap: 64px;
+
+    .prose {
+      max-width: none;
+    }
   }
 }
 
