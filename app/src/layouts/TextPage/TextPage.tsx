@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 
@@ -6,6 +7,11 @@ import styles from "./TextPage.module.scss";
 export interface Crumb {
   label: string;
   href?: string;
+}
+
+export interface TocItem {
+  id: string;
+  label: string;
 }
 
 export interface TextPageProps {
@@ -17,6 +23,8 @@ export interface TextPageProps {
   actions?: ReactNode;
   children: ReactNode;
   after?: ReactNode;
+  toc?: TocItem[];
+  tocLabel?: string;
 }
 
 export default function TextPage({
@@ -28,7 +36,27 @@ export default function TextPage({
   actions,
   children,
   after,
+  toc,
+  tocLabel = "Зміст",
 }: TextPageProps) {
+  const [active, setActive] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!toc?.length || typeof IntersectionObserver === "undefined") return;
+    const targets = toc
+      .map((item) => document.getElementById(item.id))
+      .filter((el): el is HTMLElement => Boolean(el));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.filter((entry) => entry.isIntersecting);
+        if (visible.length) setActive(visible[0].target.id);
+      },
+      { rootMargin: "0px 0px -70% 0px" }
+    );
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [toc]);
+
   return (
     <div className={styles.page}>
       <article className={styles.article}>
@@ -59,7 +87,29 @@ export default function TextPage({
           {actions ? <div className={styles.actions}>{actions}</div> : null}
         </header>
 
-        <div className={styles.prose}>{children}</div>
+        {toc?.length ? (
+          <div className={styles.withToc}>
+            <nav className={styles.toc} aria-label={tocLabel}>
+              <p className={styles.tocTitle}>{tocLabel}</p>
+              <ol className={styles.tocList}>
+                {toc.map((item) => (
+                  <li key={item.id}>
+                    <a
+                      href={`#${item.id}`}
+                      className={active === item.id ? `${styles.tocLink} ${styles.tocActive}` : styles.tocLink}
+                      aria-current={active === item.id ? "location" : undefined}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+            <div className={styles.prose}>{children}</div>
+          </div>
+        ) : (
+          <div className={styles.prose}>{children}</div>
+        )}
       </article>
 
       {after}

@@ -109,6 +109,80 @@
   margin-top: var(--space-8);
 }
 
+.withToc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+
+  @include bp.up("lg") {
+    display: grid;
+    grid-template-columns: minmax(0, 760px) 300px;
+    justify-content: space-between;
+    align-items: start;
+    gap: 64px;
+  }
+}
+
+.toc {
+  box-sizing: border-box;
+  padding: 20px var(--space-24);
+  border-radius: var(--radius-20);
+  background-color: var(--color-surface-muted);
+
+  @include bp.up("lg") {
+    order: 2;
+    position: sticky;
+    top: var(--space-24);
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
+  }
+}
+
+.tocTitle {
+  margin: 0 0 12px;
+  font-size: 12px;
+  line-height: var(--leading-ui);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text);
+}
+
+.tocList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tocLink {
+  display: block;
+  padding: 6px 12px;
+  border-left: 2px solid transparent;
+  border-radius: 0 var(--radius-8) var(--radius-8) 0;
+  font-size: var(--text-ui);
+  line-height: var(--leading-ui);
+  color: var(--color-text);
+  cursor: pointer;
+
+  @include mx.focus-ring;
+
+  @include bp.hover-supported {
+    &:hover {
+      color: var(--color-accent);
+    }
+  }
+}
+
+.tocActive {
+  border-left-color: var(--color-accent);
+  background-color: var(--color-surface);
+  color: var(--color-accent);
+  font-weight: var(--weight-semibold);
+}
+
 .prose {
   max-width: 760px;
   font-size: var(--text-body);
@@ -117,6 +191,10 @@
 
   > :first-child {
     margin-top: 0;
+  }
+
+  [id] {
+    scroll-margin-top: var(--space-24);
   }
 
   h2 {

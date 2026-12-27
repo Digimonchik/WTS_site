@@ -155,6 +155,7 @@ export const TEXTS = define({
 
   "legal.eyebrow": { value: "Документи школи", section: "legal", note: "Напис над заголовком юридичних сторінок" },
   "legal.about-crumb": { value: "Про школу", section: "legal", note: "Перший пункт навігаційного ланцюжка" },
+  "legal.toc": { value: "Зміст", section: "legal", note: "Заголовок оглавлення на сторінці оферти" },
   "legal.offer-title": { value: "Публічна оферта", section: "legal", note: "Заголовок сторінки оферти" },
   "legal.offer-lead": { value: "Договір про надання інформаційних послуг на користь третьої особи.", section: "legal", note: "Текст під заголовком оферти" },
   "legal.offer-download": { value: "Завантажити PDF", section: "legal", note: "Кнопка завантаження оферти" },
