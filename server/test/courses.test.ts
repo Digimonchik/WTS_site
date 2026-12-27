@@ -64,6 +64,29 @@ describe("публичный список GET /courses", () => {
   });
 });
 
+describe("публичная страница курса GET /courses/:id", () => {
+  it("отдаёт опубликованный курс без служебных полей", async () => {
+    const created = await create(course());
+    const res = await request(ctx.app).get(`/server/courses/${created.body.course.id}`);
+    expect(res.status).toBe(200);
+    expect(res.body).toMatchObject({ id: created.body.course.id, title: "Особливості кухонь народів світу", price: "4 500 грн" });
+    expect(res.body).not.toHaveProperty("isPublished");
+  });
+
+  it("черновик и несуществующий курс — 404, мусор вместо id — 400", async () => {
+    const draft = await create(course({ isPublished: false }));
+    expect((await request(ctx.app).get(`/server/courses/${draft.body.course.id}`)).status).toBe(404);
+    expect((await request(ctx.app).get("/server/courses/999999")).status).toBe(404);
+    expect((await request(ctx.app).get("/server/courses/abc")).status).toBe(400);
+  });
+
+  it("не перекрывает список для админа /courses/all", async () => {
+    const res = await request(ctx.app).get("/server/courses/all").set(bearer(admin.accessToken));
+    expect(res.status).toBe(200);
+    expect(res.body).toHaveProperty("items");
+  });
+});
+
 describe("администрирование курсов", () => {
   it("создаёт курс и возвращает его", async () => {
     const res = await create(course());

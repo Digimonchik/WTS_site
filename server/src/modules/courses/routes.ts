@@ -108,6 +108,17 @@ export function createCoursesRouter(deps: { db: Db; auth: AuthMiddleware }) {
     res.json({ items: rows.map(toCourse) });
   });
 
+  router.get("/:id", async (req, res) => {
+    const { id } = parse(idParam, req.params);
+    const { rows } = await db.query<CourseRow>(
+      `select ${COLUMNS} from courses where id = $1 and is_published`,
+      [id],
+    );
+    if (!rows[0]) throw notFound("Курс не знайдено");
+    res.set("Cache-Control", "no-cache");
+    res.json(toPublicCourse(rows[0]));
+  });
+
   router.post("/", ...auth.adminOnly, async (req, res) => {
     const c = parse(courseSchema, req.body);
     const { rows } = await db.query<CourseRow>(
