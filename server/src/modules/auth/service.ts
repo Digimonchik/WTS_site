@@ -80,9 +80,9 @@ export function createAuthService(deps: {
   async function startSession(user: UserRow, userAgent?: string): Promise<SessionResult> {
     const { token, hash } = tokens.newRefreshToken();
     await db.query(
-      `insert into refresh_tokens (user_id, token_hash, expires_at, user_agent)
-       values ($1, $2, now() + make_interval(days => $3::int), $4)`,
-      [user.id, hash, config.refresh.ttlDays, userAgent?.slice(0, 300) ?? null],
+      `insert into refresh_tokens (id, user_id, token_hash, expires_at, user_agent)
+       values ($1, $2, $3, now() + $4::int * interval '1 day', $5)`,
+      [randomUUID(), user.id, hash, config.refresh.ttlDays, userAgent?.slice(0, 300) ?? null],
     );
     await db.query(
       "delete from refresh_tokens where user_id = $1 and expires_at < now()",
@@ -143,10 +143,11 @@ export function createAuthService(deps: {
       let user: UserRow;
       try {
         const { rows } = await db.query<UserRow>(
-          `insert into users (login, email, first_name, last_name, patronymic, password_hash, activation_link)
-           values ($1, $2, $3, $4, $5, $6, $7)
+          `insert into users (id, login, email, first_name, last_name, patronymic, password_hash, activation_link)
+           values ($1, $2, $3, $4, $5, $6, $7, $8)
            returning *`,
           [
+            randomUUID(),
             login,
             input.email,
             input.firstName,

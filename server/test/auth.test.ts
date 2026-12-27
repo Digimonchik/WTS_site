@@ -165,8 +165,8 @@ describe("вход", () => {
       const weak = bcrypt.hashSync("Some-password-1", 4);
       expect(weak).toMatch(/^\$2[aby]\$04\$/);
       await strong.db.query(
-        `insert into users (login, email, first_name, last_name, password_hash)
-         values ('early_user', 'early@example.test', 'Олег', 'Перший', $1)`,
+        `insert into users (id, login, email, first_name, last_name, password_hash)
+         values ('00000000-0000-4000-8000-000000000002', 'early_user', 'early@example.test', 'Олег', 'Перший', $1)`,
         [weak],
       );
 

@@ -1,5 +1,5 @@
 create table users (
-  id              uuid primary key default gen_random_uuid(),
+  id              uuid primary key,
   login           text not null,
   email           text not null,
   first_name      text not null,
@@ -17,7 +17,7 @@ create unique index users_login_key on users (lower(login));
 create index users_email_idx on users (lower(email));
 
 create table refresh_tokens (
-  id         uuid primary key default gen_random_uuid(),
+  id         uuid primary key,
   user_id    uuid not null references users (id) on delete cascade,
   token_hash text not null unique,
   expires_at timestamptz not null,
@@ -28,7 +28,7 @@ create index refresh_tokens_user_idx on refresh_tokens (user_id);
 create index refresh_tokens_expires_idx on refresh_tokens (expires_at);
 
 create table tests_done (
-  id         bigint generated always as identity primary key,
+  id         bigserial primary key,
   user_id    uuid not null references users (id) on delete cascade,
   test_name  text not null,
   bearer     text not null,
@@ -37,7 +37,7 @@ create table tests_done (
 create index tests_done_user_idx on tests_done (user_id, id);
 
 create table certificates (
-  id          bigint generated always as identity primary key,
+  id          bigserial primary key,
   name        text not null,
   seria       text not null,
   number      text not null,

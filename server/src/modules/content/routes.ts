@@ -53,6 +53,42 @@ const toEntry = (r: ContentRow) => ({
   updatedAt: r.updated_at,
 });
 
+type EntryInput = z.infer<typeof bulkSchema>["items"][number];
+
+async function saveEntries(db: Db, items: EntryInput[]): Promise<ContentRow[]> {
+  const client = await db.connect();
+  try {
+    await client.query("begin");
+    await client.query("lock table content in share row exclusive mode");
+    const saved: ContentRow[] = [];
+    for (const item of items) {
+      const params = [item.key, item.value, item.section, item.note ?? null];
+      let { rows } = await client.query<ContentRow>(
+        `update content set value = $2, section = $3, note = $4, updated_at = now()
+          where key = $1
+          returning key, value, section, note, updated_at`,
+        params,
+      );
+      if (!rows[0]) {
+        ({ rows } = await client.query<ContentRow>(
+          `insert into content (key, value, section, note)
+           values ($1, $2, $3, $4)
+           returning key, value, section, note, updated_at`,
+          params,
+        ));
+      }
+      saved.push(rows[0]!);
+    }
+    await client.query("commit");
+    return saved;
+  } catch (e) {
+    await client.query("rollback");
+    throw e;
+  } finally {
+    client.release();
+  }
+}
+
 export function createContentRouter(deps: { db: Db; auth: AuthMiddleware }) {
   const { db, auth } = deps;
   const router = Router();
@@ -78,45 +114,13 @@ export function createContentRouter(deps: { db: Db; auth: AuthMiddleware }) {
     const { key } = parse(keyParamSchema, req.params);
     const { value, section, note } = parse(upsertSchema, req.body);
 
-    const { rows } = await db.query<ContentRow>(
-      `insert into content (key, value, section, note)
-       values ($1, $2, $3, $4)
-       on conflict (key) do update
-         set value = excluded.value,
-             section = excluded.section,
-             note = excluded.note,
-             updated_at = now()
-       returning key, value, section, note, updated_at`,
-      [key, value, section, note ?? null],
-    );
-
-    res.json({ message: "Текст збережено", entry: toEntry(rows[0]!) });
+    const [entry] = await saveEntries(db, [{ key, value, section, note }]);
+    res.json({ message: "Текст збережено", entry: toEntry(entry!) });
   });
 
   router.post("/bulk", ...auth.adminOnly, async (req, res) => {
     const { items } = parse(bulkSchema, req.body);
-    const client = await db.connect();
-    try {
-      await client.query("begin");
-      for (const item of items) {
-        await client.query(
-          `insert into content (key, value, section, note)
-           values ($1, $2, $3, $4)
-           on conflict (key) do update
-             set value = excluded.value,
-                 section = excluded.section,
-                 note = excluded.note,
-                 updated_at = now()`,
-          [item.key, item.value, item.section, item.note ?? null],
-        );
-      }
-      await client.query("commit");
-    } catch (e) {
-      await client.query("rollback");
-      throw e;
-    } finally {
-      client.release();
-    }
+    await saveEntries(db, items);
     res.json({ message: "Тексти збережено", count: items.length });
   });
 

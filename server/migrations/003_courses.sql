@@ -1,5 +1,5 @@
 create table courses (
-  id           bigint generated always as identity primary key,
+  id           bigserial primary key,
   title        text not null,
   kind         text not null default 'Підвищення кваліфікації',
   category     text not null,

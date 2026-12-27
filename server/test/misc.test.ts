@@ -215,8 +215,8 @@ describe("схема БД", () => {
   it("не даёт отрицательный баланс на уровне БД", async () => {
     await expect(
       ctx.db.query(
-        `insert into users (login, email, first_name, last_name, password_hash, balance)
-         values ('neg_user', 'n@example.test', 'А', 'Б', 'x', -1)`,
+        `insert into users (id, login, email, first_name, last_name, password_hash, balance)
+         values ('00000000-0000-4000-8000-000000000001', 'neg_user', 'n@example.test', 'А', 'Б', 'x', -1)`,
       ),
     ).rejects.toThrow(/balance/);
   });

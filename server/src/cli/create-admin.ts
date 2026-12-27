@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { loadConfig } from "../config.js";
@@ -56,10 +57,10 @@ export async function createOrPromoteAdmin(
   }
 
   await db.query(
-    `insert into users (login, email, first_name, last_name, patronymic, password_hash,
+    `insert into users (id, login, email, first_name, last_name, patronymic, password_hash,
                         role, is_activated)
-     values ($1, $2, $3, $4, $5, $6, 'admin', true)`,
-    [input.login.trim(), u.email, u.firstName, u.lastName, u.patronymic, await hasher.hash(u.password)],
+     values ($1, $2, $3, $4, $5, $6, $7, 'admin', true)`,
+    [randomUUID(), input.login.trim(), u.email, u.firstName, u.lastName, u.patronymic, await hasher.hash(u.password)],
   );
   return { action: "created", login: input.login.trim() };
 }
