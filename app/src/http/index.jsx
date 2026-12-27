@@ -1,4 +1,5 @@
 import axios from "axios";
+import { endSession, getAccessToken, startSession } from "./session";
 
 export const API_URL = "/server";
 
@@ -10,7 +11,7 @@ const api = axios.create({
 const NO_REFRESH = ["/login", "/registration", "/refresh", "/logout"];
 
 api.interceptors.request.use((config) => {
-  const token = localStorage.getItem("token");
+  const token = getAccessToken();
   if (token) {
     config.headers.Authorization = `Bearer ${token}`;
   }
@@ -40,12 +41,11 @@ api.interceptors.response.use(
       refreshing =
         refreshing ?? axios.get(`${API_URL}/refresh`, { withCredentials: true });
       const { data } = await refreshing;
-      localStorage.setItem("token", data.accessToken);
+      startSession(data.accessToken);
       original.headers.Authorization = `Bearer ${data.accessToken}`;
       return api(original);
     } catch {
-      localStorage.removeItem("token");
-      localStorage.removeItem("user");
+      endSession();
       return Promise.reject(error);
     } finally {
       refreshing = null;

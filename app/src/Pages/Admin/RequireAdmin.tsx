@@ -2,15 +2,14 @@ import { useSelector } from "react-redux";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 
 import type { RootState } from "../../store/ReduxStore";
+import { hasSession } from "../../http/session";
 import AdminLayout from "./AdminLayout";
 import styles from "./AdminLayout.module.scss";
 
 export default function RequireAdmin() {
   const location = useLocation();
   const { isAuth, checked, role } = useSelector((state: RootState) => state.auth);
-  const hasToken = Boolean(localStorage.getItem("token"));
-
-  if (!hasToken && !isAuth) {
+  if (!hasSession() && !isAuth) {
     return <Navigate to="/auth/login" replace state={{ from: location.pathname }} />;
   }
 

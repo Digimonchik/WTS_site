@@ -1,6 +1,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
 import { AuthService } from "../../services/AuthService";
+import { endSession, startSession } from "../../http/session";
 import type { RegistrationData } from "../../services/AuthService";
 
 export type AuthUser = {
@@ -91,8 +92,7 @@ export const login = createAsyncThunk<
     const response = await AuthService.login(userLogin, password);
     const user = response.data.user;
 
-    localStorage.setItem("token", response.data.accessToken);
-    localStorage.setItem("user", user?.id ?? "");
+    startSession(response.data.accessToken);
 
     return {
       user,
@@ -121,8 +121,7 @@ export const registration = createAsyncThunk<
 
     const user = response.data.user;
 
-    localStorage.setItem("token", response.data.accessToken);
-    localStorage.setItem("user", user?.id ?? "");
+    startSession(response.data.accessToken);
 
     return {
       user,
@@ -150,8 +149,7 @@ export const checkAuth = createAsyncThunk<
     const response = await AuthService.checkUser();
     const user = response.data.user;
 
-    localStorage.setItem("token", response.data.accessToken);
-    localStorage.setItem("user", user?.id ?? "");
+    startSession(response.data.accessToken);
 
     return {
       user,
@@ -160,6 +158,7 @@ export const checkAuth = createAsyncThunk<
       role: response.data.userInfo?.role ?? "",
     };
   } catch (e) {
+    endSession();
     return rejectWithValue(serverMessage(e, "Сесія недійсна"));
   }
 });
@@ -169,6 +168,8 @@ export const logout = createAsyncThunk("auth/logout", async () => {
     await AuthService.logout();
   } catch {
     return;
+  } finally {
+    endSession();
   }
 });
 

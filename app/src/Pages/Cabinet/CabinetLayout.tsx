@@ -6,6 +6,7 @@ import type { ReactNode } from "react";
 import { useTexts } from "../../content/useText";
 import type { AppDispatch, RootState } from "../../store/ReduxStore";
 import { logout } from "../../store/ReduxStore/authSlice";
+import { hasSession } from "../../http/session";
 import PageLoader from "../../ui/PageLoader/PageLoader";
 
 import styles from "./Cabinet.module.scss";
@@ -32,15 +33,13 @@ export default function CabinetLayout() {
   }, [location.pathname, isAuth]);
 
   if (!isAuth) {
-    if (!checked && localStorage.getItem("token")) return <PageLoader label={t("general.loading")} />;
+    if (!checked && hasSession()) return <PageLoader label={t("general.loading")} />;
     return <Navigate to="/auth/login" replace state={{ from: location.pathname }} />;
   }
 
   const fullName = [userInfo.firstName, userInfo.lastName].filter(Boolean).join(" ");
 
   const handleLogout = () => {
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
     dispatch(logout());
   };
 

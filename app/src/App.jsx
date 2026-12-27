@@ -7,6 +7,7 @@ import PageLoader from "./ui/PageLoader/PageLoader";
 import { TEXTS } from "./content/texts";
 import { useDispatch, useSelector } from "react-redux";
 import { checkAuth, setLoading } from "./store/ReduxStore/authSlice";
+import { hasSession } from "./http/session";
 import { fetchContent } from "./store/ReduxStore/contentSlice";
 
 const CoursesPage = lazy(() => import("./Pages/Courses/CoursesPage"));
@@ -36,7 +37,6 @@ const NotFoundPage = lazy(() => import("./Pages/NotFound/NotFoundPage"));
 
 function App() {
   const dispatch = useDispatch();
-  const isAuth = useSelector((state) => state.auth.isAuth);
   const isLoading = useSelector((state) => state.auth.isLoading);
 
   useEffect(() => {
@@ -44,13 +44,9 @@ function App() {
   }, [dispatch]);
 
   useEffect(() => {
-    if (localStorage.getItem("token")) {
-      dispatch(checkAuth());
-      dispatch(setLoading(false));
-    } else {
-      dispatch(setLoading(false));
-    }
-  }, [isAuth]);
+    if (hasSession()) dispatch(checkAuth());
+    dispatch(setLoading(false));
+  }, [dispatch]);
 
   if (isLoading) {
     return <PageLoader label={TEXTS["general.loading"].value} fullScreen />;
