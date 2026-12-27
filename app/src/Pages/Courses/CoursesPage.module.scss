@@ -9,15 +9,32 @@
 
 .intro {
   @include mx.container(var(--container-max));
+  display: grid;
+  gap: var(--space-24);
+  padding-top: var(--space-48);
+
+  @include bp.up("lg") {
+    grid-template-columns: minmax(0, 1fr) 520px;
+    align-items: center;
+    gap: 64px;
+  }
+}
+
+.introText {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 14px;
-  padding-top: var(--space-48);
+  min-width: 0;
+}
 
-  @include bp.up("lg") {
-    padding-top: var(--space-64);
-  }
+.introImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-20);
+  object-fit: cover;
 }
 
 .eyebrow {

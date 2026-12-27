@@ -10,6 +10,9 @@ import { buttonClassName } from "../../ui/Button/Button";
 import PageLoader from "../../ui/PageLoader/PageLoader";
 import { ArrowRightIcon } from "../../assets/icons";
 
+import kitchen560 from "../../assets/images/courses/training-kitchen-560.webp";
+import kitchen1120 from "../../assets/images/courses/training-kitchen-1120.webp";
+
 import styles from "./CoursesPage.module.scss";
 
 type State = { status: "loading" } | { status: "error" } | { status: "ready"; items: PublicCourse[] };
@@ -31,11 +34,23 @@ export default function CoursesPage() {
   return (
     <div className={styles.page}>
       <section className={styles.intro} aria-labelledby="courses-title">
-        <p className={styles.eyebrow}>{t("courses.eyebrow")}</p>
-        <h1 id="courses-title" className={styles.title}>
-          {t("courses.title")}
-        </h1>
-        <p className={styles.lead}>{t("courses.lead")}</p>
+        <div className={styles.introText}>
+          <p className={styles.eyebrow}>{t("courses.eyebrow")}</p>
+          <h1 id="courses-title" className={styles.title}>
+            {t("courses.title")}
+          </h1>
+          <p className={styles.lead}>{t("courses.lead")}</p>
+        </div>
+        <img
+          className={styles.introImage}
+          src={kitchen560}
+          srcSet={`${kitchen560} 560w, ${kitchen1120} 1120w`}
+          sizes="(min-width: 1024px) 520px, 100vw"
+          width={1120}
+          height={896}
+          alt=""
+          decoding="async"
+        />
       </section>
 
       <section className={styles.catalog} aria-label={t("courses.list-label")}>

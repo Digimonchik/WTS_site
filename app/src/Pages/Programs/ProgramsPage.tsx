@@ -4,6 +4,9 @@ import CourseCard from "../../ui/CourseCard/CourseCard";
 import { ArrowUpRightIcon } from "../../assets/icons";
 import FinalCta from "../Home/FinalCta/FinalCta";
 
+import cuisines560 from "../../assets/images/programs/world-cuisines-560.webp";
+import cuisines1120 from "../../assets/images/programs/world-cuisines-1120.webp";
+
 import styles from "../Courses/CoursesPage.module.scss";
 
 export default function ProgramsPage() {
@@ -12,11 +15,23 @@ export default function ProgramsPage() {
   return (
     <div className={styles.page}>
       <section className={styles.intro} aria-labelledby="programs-title">
-        <p className={styles.eyebrow}>{t("programs.eyebrow")}</p>
-        <h1 id="programs-title" className={styles.title}>
-          {t("programs.title")}
-        </h1>
-        <p className={styles.lead}>{t("programs.lead")}</p>
+        <div className={styles.introText}>
+          <p className={styles.eyebrow}>{t("programs.eyebrow")}</p>
+          <h1 id="programs-title" className={styles.title}>
+            {t("programs.title")}
+          </h1>
+          <p className={styles.lead}>{t("programs.lead")}</p>
+        </div>
+        <img
+          className={styles.introImage}
+          src={cuisines560}
+          srcSet={`${cuisines560} 560w, ${cuisines1120} 1120w`}
+          sizes="(min-width: 1024px) 520px, 100vw"
+          width={1120}
+          height={896}
+          alt=""
+          decoding="async"
+        />
       </section>
 
       <section className={styles.catalog} aria-label={t("programs.list-label")}>
