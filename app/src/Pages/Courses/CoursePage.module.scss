@@ -135,8 +135,12 @@
   @include bp.up("lg") {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 440px;
+    grid-template-areas:
+      "main form"
+      "extra form";
+    grid-template-rows: auto 1fr;
     align-items: start;
-    gap: 64px;
+    gap: var(--space-32) 64px;
   }
 }
 
@@ -146,6 +150,22 @@
   align-items: flex-start;
   gap: var(--space-32);
   min-width: 0;
+
+  @include bp.up("lg") {
+    grid-area: main;
+  }
+}
+
+.extra {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-32);
+  min-width: 0;
+  order: 2;
+
+  @include bp.up("lg") {
+    grid-area: extra;
+  }
 }
 
 .facts {
@@ -223,6 +243,129 @@
   height: 20px;
 }
 
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+  width: 100%;
+}
+
+.stepList {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include bp.up("md") {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-16);
+  }
+}
+
+.step {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: start;
+  gap: 4px var(--space-16);
+  padding: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-20);
+}
+
+.stepNumber {
+  grid-row: span 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: var(--text-body);
+  font-weight: var(--weight-bold);
+}
+
+.stepTitle {
+  padding-top: 2px;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: var(--weight-semibold);
+  color: var(--color-heading);
+}
+
+.stepText {
+  font-size: var(--text-ui);
+  line-height: 22px;
+  color: var(--color-text);
+}
+
+.doc {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  padding: var(--space-24) 20px;
+  border-radius: var(--radius-20);
+  background-color: var(--color-surface-muted);
+
+  @include bp.up("md") {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-32);
+    padding: var(--space-32);
+  }
+}
+
+.docImage {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  border-radius: 4px;
+  background-color: var(--neutral-0);
+  box-shadow: 0 12px 24px rgba(23, 45, 67, 0.16);
+  transform: rotate(-3deg);
+
+  @include bp.up("md") {
+    flex: 0 0 240px;
+  }
+}
+
+.docBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+
+.docText {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+  color: var(--color-text);
+}
+
+.docLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-ui);
+  line-height: 22px;
+  font-weight: var(--weight-semibold);
+  color: var(--color-accent);
+  cursor: pointer;
+
+  @include mx.focus-ring;
+
+  @include bp.hover-supported {
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
 .formCard {
   box-sizing: border-box;
   display: flex;
@@ -231,8 +374,11 @@
   padding: var(--space-24) 20px;
   border-radius: var(--radius-20);
   background-color: var(--color-surface-muted);
+  order: 1;
 
   @include bp.up("lg") {
+    grid-area: form;
+    align-self: start;
     position: sticky;
     top: var(--space-24);
     padding: var(--space-32);

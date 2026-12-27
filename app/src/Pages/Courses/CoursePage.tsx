@@ -15,7 +15,9 @@ import Field from "../../ui/Field/Field";
 import TextArea from "../../ui/TextArea/TextArea";
 import Modal from "../../ui/Modal/Modal";
 import PageLoader from "../../ui/PageLoader/PageLoader";
-import { ArrowUpRightIcon } from "../../assets/icons";
+import { ArrowRightIcon, ArrowUpRightIcon } from "../../assets/icons";
+import certificate640 from "../../assets/images/home/certificate-landscape-640.webp";
+import certificate1280 from "../../assets/images/home/certificate-landscape-1280.webp";
 
 import styles from "./CoursePage.module.scss";
 
@@ -92,8 +94,15 @@ export default function CoursePage() {
   const facts = [
     { label: t("course.schedule"), value: course.schedule },
     { label: t("course.format"), value: course.format },
-    { label: t("course.price"), value: course.price },
+    { label: t("course.price"), value: course.price || t("course.price-fallback") },
   ].filter((fact) => fact.value);
+
+  const steps = [
+    { title: t("course.step-1-title"), text: t("course.step-1-text") },
+    { title: t("course.step-2-title"), text: t("course.step-2-text") },
+    { title: t("course.step-3-title"), text: t("course.step-3-text") },
+    { title: t("course.step-4-title"), text: t("course.step-4-text") },
+  ];
 
   const update = (name: keyof typeof form, value: string) => {
     setForm((prev) => ({ ...prev, [name]: value }));
@@ -202,6 +211,51 @@ export default function CoursePage() {
               </span>
             </a>
           ) : null}
+        </div>
+
+        <div className={styles.extra}>
+          <section className={styles.steps} aria-labelledby="course-steps">
+            <h2 id="course-steps" className={styles.sectionTitle}>
+              {t("course.steps-title")}
+            </h2>
+            <ol className={styles.stepList}>
+              {steps.map((step, index) => (
+                <li key={step.title} className={styles.step}>
+                  <span className={`${styles.stepNumber} ${TONE_CLASS[course.tone]}`} aria-hidden="true">
+                    {index + 1}
+                  </span>
+                  <span className={styles.stepTitle}>{step.title}</span>
+                  <span className={styles.stepText}>{step.text}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
+
+          <section className={styles.doc} aria-labelledby="course-doc">
+            <img
+              className={styles.docImage}
+              src={certificate640}
+              srcSet={`${certificate640} 640w, ${certificate1280} 1280w`}
+              sizes="(min-width: 768px) 240px, 100vw"
+              width={1280}
+              height={905}
+              alt={t("course.doc-image-alt")}
+              loading="lazy"
+              decoding="async"
+            />
+            <div className={styles.docBody}>
+              <h2 id="course-doc" className={styles.sectionTitle}>
+                {t("course.doc-title")}
+              </h2>
+              <p className={styles.docText}>{t("course.doc-text")}</p>
+              <Link to="/sertificates" className={styles.docLink}>
+                {t("course.doc-link")}
+                <span className={styles.programIcon} aria-hidden="true">
+                  <ArrowRightIcon />
+                </span>
+              </Link>
+            </div>
+          </section>
         </div>
 
         <section className={styles.formCard} aria-labelledby="course-form-title">
