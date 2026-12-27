@@ -27,6 +27,7 @@ export default function ArticleLayout({ id, title, lead, children }: ArticleLayo
     <TextPage
       title={title}
       lead={lead}
+      image={ARTICLES[index]?.image}
       eyebrow={index >= 0 ? `${t("library.article-label")} ${pad(index + 1)}` : undefined}
       breadcrumbsLabel={t("library.breadcrumbs-label")}
       breadcrumbs={[

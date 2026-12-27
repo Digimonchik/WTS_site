@@ -174,6 +174,7 @@
     inset: 0 0 auto;
     height: 6px;
     background-color: var(--tone);
+    z-index: 1;
   }
 
   @include bp.hover-supported {
@@ -198,6 +199,16 @@
 
 .green {
   --tone: var(--brand-green);
+}
+
+.cardImage {
+  display: block;
+  width: calc(100% + 2 * var(--space-24));
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin: -28px calc(var(--space-24) * -1) var(--space-8);
+  object-fit: cover;
 }
 
 .cardMeta {

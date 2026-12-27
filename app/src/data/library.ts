@@ -1,11 +1,19 @@
 import type { MaterialTone } from "./materials";
 
+import serving560 from "../assets/images/articles/serving-dishes-560.webp";
+import serving1120 from "../assets/images/articles/serving-dishes-1120.webp";
+import temperature560 from "../assets/images/articles/temperature-control-560.webp";
+import temperature1120 from "../assets/images/articles/temperature-control-1120.webp";
+import cleaning560 from "../assets/images/articles/cleaning-supplies-560.webp";
+import cleaning1120 from "../assets/images/articles/cleaning-supplies-1120.webp";
+
 export interface LibraryArticle {
   id: string;
   title: string;
   description: string;
   href: string;
   tone: MaterialTone;
+  image: { src: string; srcSet: string };
 }
 
 export interface LibraryDocument {
@@ -23,6 +31,7 @@ export const ARTICLES: LibraryArticle[] = [
       "Для офіціантів, працівників служби доставки, обслуговуючого персоналу та інших працівників, які не мають прямого контакту з продуктами харчування або процесом їх приготування.",
     href: "/articles/article-basics",
     tone: "blue",
+    image: { src: serving560, srcSet: `${serving560} 560w, ${serving1120} 1120w` },
   },
   {
     id: "haccp-advanced",
@@ -30,6 +39,7 @@ export const ARTICLES: LibraryArticle[] = [
     description: "Для працівників, які розробляють і впроваджують систему харчової безпеки на підприємстві.",
     href: "/articles/article-advanced",
     tone: "orange",
+    image: { src: temperature560, srcSet: `${temperature560} 560w, ${temperature1120} 1120w` },
   },
   {
     id: "toxics",
@@ -38,6 +48,7 @@ export const ARTICLES: LibraryArticle[] = [
       "Для працівників, які мають справу з токсичними сполуками: мийними та дезінфекційними засобами, приманками для шкідників, реагентами тощо.",
     href: "/articles/article-toxics",
     tone: "plum",
+    image: { src: cleaning560, srcSet: `${cleaning560} 560w, ${cleaning1120} 1120w` },
   },
 ];
 

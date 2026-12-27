@@ -44,6 +44,16 @@ export default function LibraryPage() {
           {ARTICLES.map((article, index) => (
             <li key={article.id} className={styles.cardItem}>
               <Link to={article.href} className={`${styles.card} ${styles[article.tone]}`}>
+                <img
+                  className={styles.cardImage}
+                  src={article.image.src}
+                  srcSet={article.image.srcSet}
+                  sizes="(min-width: 1024px) 430px, (min-width: 768px) 50vw, 100vw"
+                  width={1120}
+                  height={896}
+                  alt=""
+                  decoding="async"
+                />
                 <span className={styles.cardMeta}>
                   {t("library.article-label")} {pad(index + 1)}
                 </span>
