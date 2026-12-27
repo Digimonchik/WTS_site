@@ -14,8 +14,8 @@ import {
   PeopleIcon,
 } from "../../assets/icons";
 
-import aboutService560 from "../../assets/images/about/about-service-560.webp";
-import aboutService976 from "../../assets/images/about/about-service-976.webp";
+import classroom560 from "../../assets/images/about/classroom-560.webp";
+import classroom1120 from "../../assets/images/about/classroom-1120.webp";
 
 import styles from "./AboutPage.module.scss";
 
@@ -48,11 +48,11 @@ export default function AboutPage() {
         </div>
         <img
           className={styles.introImage}
-          src={aboutService976}
-          srcSet={`${aboutService560} 560w, ${aboutService976} 976w`}
+          src={classroom560}
+          srcSet={`${classroom560} 560w, ${classroom1120} 1120w`}
           sizes="(min-width: 1024px) 520px, 100vw"
-          width={976}
-          height={780}
+          width={1120}
+          height={896}
           alt=""
           decoding="async"
         />
