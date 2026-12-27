@@ -1,4 +1,5 @@
 Options -Indexes
+ErrorDocument 404 /pages/404.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -7,11 +8,27 @@ Options -Indexes
   RewriteRule ^server(/|$) - [L]
   RewriteRule ^\.well-known/ - [L]
 
+  RewriteCond %{HTTP_HOST} ^www\. [NC]
+  RewriteRule ^(.*)$ https://w-ts.com.ua/$1 [R=301,L]
+
+  RewriteRule ^(course/.*|tests?(/.*)?)$ /courses [R=301,L]
+  RewriteRule ^createPdf/?$ /sertificates [R=301,L]
+
+  RewriteRule ^$ index.html [L]
+
   RewriteCond %{REQUEST_FILENAME} -f
   RewriteRule ^ - [L]
 
-  RewriteRule ^assets/ - [R=404,L]
-  RewriteRule ^ index.html [L]
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+  RewriteCond %{DOCUMENT_ROOT}/pages/$1.html -f
+  RewriteRule ^(.+)$ pages/$1.html [L]
+
+  RewriteRule ^courses/[1-9][0-9]*$ pages/course.html [L]
+  RewriteRule ^(auth|cabinet|admin|ui-kit|certificates/add)(/|$) pages/app.html [L]
+
+  RewriteRule ^ - [R=404,L]
 </IfModule>
 
 <IfModule mod_headers.c>
@@ -19,19 +36,19 @@ Options -Indexes
   Header set Referrer-Policy "strict-origin-when-cross-origin"
   Header set X-Frame-Options "SAMEORIGIN"
 
-  <FilesMatch "\.html$">
+  <FilesMatch "\.(html|xml|txt|webmanifest)$">
     Header set Cache-Control "no-cache"
   </FilesMatch>
-  <FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css|webp|svg|pdf|woff2?|jpg|png)$">
-    Header set Cache-Control "public, max-age=31536000, immutable"
-  </FilesMatch>
+  SetEnvIf Request_URI "^/assets/" hashed
+  Header set Cache-Control "public, max-age=31536000, immutable" env=hashed
 </IfModule>
 
 <IfModule mod_mime.c>
   AddType image/webp .webp
   AddType text/javascript .js
+  AddType application/manifest+json .webmanifest
 </IfModule>
 
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml application/xml
 </IfModule>

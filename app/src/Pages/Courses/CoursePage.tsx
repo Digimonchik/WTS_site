@@ -5,6 +5,8 @@ import { Link, useParams } from "react-router-dom";
 import axios from "axios";
 
 import { useTexts } from "../../content/useText";
+import { applyHead } from "../../seo/applyHead";
+import { COURSE_NOT_FOUND_PAGE, pageForCourse } from "../../seo/pages";
 import { courseIcon } from "../../data/courseIcons";
 import { CoursesService } from "../../services/CoursesService";
 import type { PublicCourse } from "../../services/CoursesService";
@@ -72,6 +74,11 @@ export default function CoursePage() {
       alive = false;
     };
   }, [id]);
+
+  useEffect(() => {
+    if (state.status === "ready") applyHead(pageForCourse(state.course));
+    if (state.status === "missing") applyHead(COURSE_NOT_FOUND_PAGE);
+  }, [state]);
 
   if (state.status === "loading") return <PageLoader label={t("general.loading")} />;
 

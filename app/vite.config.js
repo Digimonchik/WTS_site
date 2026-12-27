@@ -2,8 +2,10 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import svgr from "vite-plugin-svgr";
 
+import seoPages from "./scripts/seo-plugin.js";
+
 export default defineConfig({
-  plugins: [react(), svgr()],
+  plugins: [react(), svgr(), seoPages()],
 
   server: {
     port: 3000,
