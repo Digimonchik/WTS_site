@@ -26,7 +26,7 @@ export default function Steps() {
           {STEPS.map((step, index) => (
             <li key={step.title} className={styles.item}>
               <span className={styles.number} aria-hidden="true">
-                {index + 1}.
+                {index + 1}
               </span>
               <h3 className={styles.itemTitle}>{t(step.title)}</h3>
               <p className={styles.itemText}>{t(step.text)}</p>
