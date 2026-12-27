@@ -53,7 +53,7 @@ export const TEXTS = define({
   "home.hero-play": { value: "Увімкнути автопрокрутку банерів", section: "home", note: "Підказка для кнопки відтворення" },
   "home.hero-next": { value: "Наступний банер", section: "home", note: "Підказка для стрілки" },
   "home.hero-1-eyebrow": { value: "WTS School · Підвищення кваліфікації", section: "home", note: "Банер 1, напис над заголовком" },
-  "home.hero-1-title": { value: "Нові знання.\nБільше можливостей у професії.", section: "home", note: "Банер 1. Перенос рядка зберігається" },
+  "home.hero-1-title": { value: "Нові знання.\nБільше можливостей у\u00a0професії.", section: "home", note: "Банер 1. Перенос рядка зберігається" },
   "home.hero-1-text": {
     value: "Розвивайте професійні навички. Обирайте програму під свої інтереси, досвід і робочі завдання.",
     section: "home",

@@ -7,8 +7,10 @@ import type { TextKey } from "../../../content/texts";
 import { buttonClassName, buttonIconClassName } from "../../../ui/Button/Button";
 import { ArrowLeftIcon, ArrowRightIcon, PauseIcon, PlayIcon } from "../../../assets/icons";
 
-import kitchen700 from "../../../assets/images/home/hero-kitchen-700.webp";
-import kitchen1400 from "../../../assets/images/home/hero-kitchen-1400.webp";
+import desk1024 from "../../../assets/images/home/hero-desk-1024.webp";
+import desk1536 from "../../../assets/images/home/hero-desk-1536.webp";
+import deskMobile448 from "../../../assets/images/home/hero-desk-mobile-448.webp";
+import deskMobile896 from "../../../assets/images/home/hero-desk-mobile-896.webp";
 import culinary1024 from "../../../assets/images/home/hero-culinary-1024.webp";
 import culinary1536 from "../../../assets/images/home/hero-culinary-1536.webp";
 import service1024 from "../../../assets/images/home/hero-service-1024.webp";
@@ -22,7 +24,7 @@ interface Slide {
   id: string;
   layout: SlideLayout;
   href: string;
-  image: { src: string; srcSet: string; width: number; height: number };
+  image: { src: string; srcSet: string; width: number; height: number; mobile?: string };
   eyebrow: TextKey;
   title: TextKey;
   text: TextKey;
@@ -40,10 +42,11 @@ const SLIDES: Slide[] = [
     layout: "full",
     href: "/courses",
     image: {
-      src: kitchen1400,
-      srcSet: `${kitchen700} 700w, ${kitchen1400} 1400w`,
-      width: 1400,
-      height: 756,
+      src: desk1536,
+      srcSet: `${desk1024} 1024w, ${desk1536} 1536w`,
+      width: 1536,
+      height: 864,
+      mobile: `${deskMobile448} 448w, ${deskMobile896} 896w`,
     },
     eyebrow: "home.hero-1-eyebrow",
     title: "home.hero-1-title",
@@ -181,17 +184,22 @@ export default function HeroCarousel() {
               inert={!isActive}
             >
               <div className={styles.media}>
-                <img
-                  className={styles.image}
-                  src={slide.image.src}
-                  srcSet={slide.image.srcSet}
-                  sizes={SIZES[slide.layout]}
-                  width={slide.image.width}
-                  height={slide.image.height}
-                  alt=""
-                  decoding="async"
-                  fetchPriority={index === 0 ? "high" : "low"}
-                />
+                <picture>
+                  {slide.image.mobile ? (
+                    <source media="(max-width: 1023.98px)" srcSet={slide.image.mobile} sizes="100vw" />
+                  ) : null}
+                  <img
+                    className={styles.image}
+                    src={slide.image.src}
+                    srcSet={slide.image.srcSet}
+                    sizes={SIZES[slide.layout]}
+                    width={slide.image.width}
+                    height={slide.image.height}
+                    alt=""
+                    decoding="async"
+                    fetchPriority={index === 0 ? "high" : "low"}
+                  />
+                </picture>
               </div>
 
               <div className={styles.content}>

@@ -49,11 +49,10 @@
 .full {
   --hero-shade: linear-gradient(
     90deg,
-    #fff 0%,
-    rgba(255, 255, 255, 0.98) 21%,
-    rgba(255, 255, 255, 0.92) 39%,
-    rgba(255, 255, 255, 0.45) 58%,
-    rgba(255, 255, 255, 0) 77%
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(255, 255, 255, 0.8) 30%,
+    rgba(255, 255, 255, 0.4) 46%,
+    rgba(255, 255, 255, 0) 60%
   );
 }
 
@@ -96,10 +95,18 @@
 }
 
 .full .image {
-  object-position: center top;
-
   @include bp.up("lg") {
-    object-position: right top;
+    object-position: right 60%;
+  }
+}
+
+.full .title {
+  @include bp.up("lg") {
+    max-width: 480px;
+  }
+
+  @include bp.up("xl") {
+    max-width: 620px;
   }
 }
 
