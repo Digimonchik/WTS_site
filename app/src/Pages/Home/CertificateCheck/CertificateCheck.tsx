@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 
 import { useTexts } from "../../../content/useText";
 import { buttonClassName } from "../../../ui/Button/Button";
-import { CheckIcon } from "../../../assets/icons";
 
 import certificates360 from "../../../assets/images/home/certificates-360.webp";
 import certificates700 from "../../../assets/images/home/certificates-700.webp";
@@ -17,31 +16,26 @@ export default function CertificateCheck() {
   return (
     <section className={styles.section} aria-labelledby="home-check-title">
       <figure className={styles.figure}>
-        <span className={styles.frame}>
-          <picture>
-            <source
-              media="(min-width: 1024px)"
-              srcSet={`${landscape640} 640w, ${landscape1280} 1280w`}
-              sizes="600px"
-              width={1280}
-              height={905}
-            />
-            <img
-              className={styles.image}
-              src={certificates700}
-              srcSet={`${certificates360} 360w, ${certificates700} 700w`}
-              sizes="(min-width: 768px) 340px, 288px"
-              width={700}
-              height={700}
-              alt={t("home.check-image-alt")}
-              loading="lazy"
-              decoding="async"
-            />
-          </picture>
-          <span className={styles.seal} aria-hidden="true">
-            <CheckIcon />
-          </span>
-        </span>
+        <picture className={styles.picture}>
+          <source
+            media="(min-width: 1024px)"
+            srcSet={`${landscape640} 640w, ${landscape1280} 1280w`}
+            sizes="600px"
+            width={1280}
+            height={905}
+          />
+          <img
+            className={styles.image}
+            src={certificates700}
+            srcSet={`${certificates360} 360w, ${certificates700} 700w`}
+            sizes="(min-width: 768px) 340px, 288px"
+            width={700}
+            height={700}
+            alt={t("home.check-image-alt")}
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
         <figcaption className={styles.caption}>{t("home.check-caption")}</figcaption>
       </figure>
 
