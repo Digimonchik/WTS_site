@@ -117,6 +117,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  flex: 1 1 auto;
   gap: 10px;
   padding: var(--space-24) var(--container-gutter) 0;
 
@@ -174,6 +175,10 @@
 .cta {
   gap: 12px;
   box-shadow: var(--shadow-raised);
+
+  @include bp.down("lg") {
+    margin-top: auto;
+  }
 
   @include bp.down("md") {
     align-self: stretch;
@@ -248,11 +253,16 @@
 
 .counter {
   padding-right: var(--space-4);
+  white-space: nowrap;
   font-size: 12px;
   line-height: 20px;
   font-weight: var(--weight-semibold);
   color: var(--color-text);
   font-variant-numeric: tabular-nums;
+
+  @include bp.down("md") {
+    display: none;
+  }
 
   @include bp.up("lg") {
     display: inline-flex;
