@@ -64,6 +64,7 @@
   display: grid;
   grid-template-columns: 40px minmax(0, 1fr);
   align-items: start;
+  align-content: start;
   gap: 4px var(--space-16);
   padding: 20px;
   border-radius: var(--radius-20);
