@@ -5,8 +5,8 @@ import type { TextKey } from "../../../content/texts";
 import { FACEBOOK_URL, INSTAGRAM_URL } from "../../../data/socials";
 import { ArrowUpRightIcon, FacebookIcon, InstagramIcon } from "../../../assets/icons";
 
-import collage430 from "../../../assets/images/home/socials-collage-430.webp";
-import collage860 from "../../../assets/images/home/socials-collage-860.webp";
+import phone450 from "../../../assets/images/home/socials-phone-450.webp";
+import phone900 from "../../../assets/images/home/socials-phone-900.webp";
 
 import styles from "./Socials.module.scss";
 
@@ -59,20 +59,17 @@ export default function Socials() {
           </ul>
         </div>
 
-        <figure className={styles.figure}>
-          <img
-            className={styles.image}
-            src={collage860}
-            srcSet={`${collage430} 430w, ${collage860} 860w`}
-            sizes="(min-width: 768px) 430px, 340px"
-            width={860}
-            height={800}
-            alt={t("home.social-image-alt")}
-            loading="lazy"
-            decoding="async"
-          />
-          <figcaption className={styles.caption}>{t("home.social-image-caption")}</figcaption>
-        </figure>
+        <img
+          className={styles.image}
+          src={phone450}
+          srcSet={`${phone450} 450w, ${phone900} 900w`}
+          sizes="(min-width: 768px) 450px, 100vw"
+          width={900}
+          height={720}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
       </div>
     </section>
   );

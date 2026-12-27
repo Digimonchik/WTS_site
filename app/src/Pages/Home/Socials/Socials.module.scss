@@ -144,30 +144,13 @@
   color: var(--color-ink);
 }
 
-.figure {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-  width: 100%;
-  max-width: 340px;
-  margin: 0 auto;
-  padding-top: 12px;
-
-  @include bp.up("md") {
-    max-width: 430px;
-    padding-top: 18px;
-  }
-}
-
 .image {
   display: block;
   width: 100%;
+  max-width: 450px;
   height: auto;
-}
-
-.caption {
-  font-size: var(--text-ui);
-  line-height: var(--leading-ui);
-  text-align: center;
+  aspect-ratio: 5 / 4;
+  margin-inline: auto;
+  border-radius: var(--radius-20);
+  object-fit: cover;
 }
