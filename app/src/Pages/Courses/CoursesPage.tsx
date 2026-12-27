@@ -11,7 +11,7 @@ import PageLoader from "../../ui/PageLoader/PageLoader";
 import { ArrowRightIcon } from "../../assets/icons";
 
 import kitchen560 from "../../assets/images/courses/training-kitchen-560.webp";
-import kitchen1120 from "../../assets/images/courses/training-kitchen-1120.webp";
+import kitchen1280 from "../../assets/images/courses/training-kitchen-1280.webp";
 
 import styles from "./CoursesPage.module.scss";
 
@@ -41,16 +41,18 @@ export default function CoursesPage() {
           </h1>
           <p className={styles.lead}>{t("courses.lead")}</p>
         </div>
-        <img
-          className={styles.introImage}
-          src={kitchen560}
-          srcSet={`${kitchen560} 560w, ${kitchen1120} 1120w`}
-          sizes="(min-width: 1024px) 520px, 100vw"
-          width={1120}
-          height={896}
-          alt=""
-          decoding="async"
-        />
+        <div className={styles.introMedia}>
+          <img
+            className={styles.introImage}
+            src={kitchen560}
+            srcSet={`${kitchen560} 560w, ${kitchen1280} 1280w`}
+            sizes="(min-width: 1400px) 960px, (min-width: 1024px) 69vw, 100vw"
+            width={1280}
+            height={1024}
+            alt=""
+            decoding="async"
+          />
+        </div>
       </section>
 
       <section className={styles.catalog} aria-label={t("courses.list-label")}>
